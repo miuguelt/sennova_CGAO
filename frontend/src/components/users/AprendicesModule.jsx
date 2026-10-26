@@ -142,7 +142,7 @@ const AprendizCard = ({
                 </span>
               )}
             </div>
-            <h3 className="font-black text-slate-900 text-base leading-tight group-hover:text-indigo-600 transition-colors line-clamp-1">
+            <h3 className="font-black text-slate-900 text-base leading-tight group-hover:text-indigo-600 transition-colors">
               {user.nombre}
             </h3>
           </div>
@@ -160,19 +160,19 @@ const AprendizCard = ({
               </span>
             )}
           </div>
-          <p className="text-xs font-bold text-slate-700 leading-snug line-clamp-2" title={user.programa_formacion || 'Sin Programa de Formación'}>
+          <p className="text-xs font-bold text-slate-700 leading-snug" title={user.programa_formacion || 'Sin Programa de Formación'}>
             {user.programa_formacion || 'Programa no especificado'}
           </p>
         </div>
 
         {/* Datos de Contacto */}
         <div className="space-y-1.5 text-xs text-slate-600">
-          <div className="flex items-center gap-2 truncate">
+          <div className="flex items-center gap-2">
             <Mail size={13} className="text-slate-400 shrink-0" />
-            <span className="truncate font-medium text-slate-600 hover:text-indigo-600" title={user.email}>{user.email}</span>
+            <span className="font-medium text-slate-600 hover:text-indigo-600" title={user.email}>{user.email}</span>
           </div>
           {user.celular && (
-            <div className="flex items-center gap-2 truncate">
+            <div className="flex items-center gap-2">
               <Phone size={13} className="text-emerald-500 shrink-0" />
               <a 
                 href={`https://wa.me/57${user.celular.replace(/\D/g, '')}`} 
@@ -201,11 +201,11 @@ const AprendizCard = ({
                 Cambiar
               </button>
             </div>
-            <p className="text-xs font-black text-slate-900 line-clamp-1">
+            <p className="text-xs font-black text-slate-900">
               {semilleroAsignado?.sigla ? `${semilleroAsignado.sigla} — ` : ''}{semilleroAsignado?.nombre}
             </p>
             {semilleroAsignado?.linea_investigacion && (
-              <p className="text-[10px] font-medium text-indigo-800/80 mt-0.5 line-clamp-1">
+              <p className="text-[10px] font-medium text-indigo-800/80 mt-0.5">
                 📍 {semilleroAsignado.linea_investigacion}
               </p>
             )}
@@ -614,7 +614,7 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight mb-4">
               Semilleros de <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-indigo-100">Talento</span> CGAO
             </h1>
-            <p className="text-slate-300 font-normal max-w-2xl text-sm sm:text-base leading-relaxed mb-8">
+            <p className="text-slate-300 font-normal text-sm sm:text-base leading-relaxed mb-8">
               Gestión formativa y seguimiento integral a los aprendices semilleristas vinculados a los proyectos I+D+i en las sedes Vélez, Barbosa y provincia de Vélez.
             </p>
 
@@ -774,19 +774,19 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
                     </span>
                   </div>
 
-                  <h4 className="text-sm font-black text-white line-clamp-2 leading-snug group-hover:text-indigo-200 transition-colors mb-2">
+                  <h4 className="text-sm font-black text-white leading-snug group-hover:text-indigo-200 transition-colors mb-2">
                     {s.nombre}
                   </h4>
 
                   {s.linea_investigacion && (
-                    <p className="text-[11px] text-slate-300 font-medium line-clamp-2 flex items-start gap-1 leading-relaxed">
+                    <p className="text-[11px] text-slate-300 font-medium flex items-start gap-1 leading-relaxed">
                       <Target size={12} className="text-indigo-400 shrink-0 mt-0.5" />
                       {s.linea_investigacion}
                     </p>
                   )}
 
                   {s.lider_nombre && (
-                    <p className="text-[10px] text-indigo-300/90 font-bold mt-3 truncate border-t border-white/10 pt-2">
+                    <p className="text-[10px] text-indigo-300/90 font-bold mt-3 border-t border-white/10 pt-2">
                       Líder: <span className="text-white">{s.lider_nombre}</span>
                     </p>
                   )}
@@ -946,7 +946,7 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
             <Users size={36} />
           </div>
           <h3 className="text-lg font-black text-slate-900">No se encontraron aprendices semilleristas</h3>
-          <p className="text-slate-500 text-sm mt-1 max-w-sm mx-auto font-medium">
+          <p className="text-slate-500 text-sm mt-1 mx-auto font-medium">
             Intenta cambiar los filtros de búsqueda o registra un nuevo aprendiz en el Centro de Gestión Empresarial del Oriente.
           </p>
           <div className="mt-6 flex justify-center gap-3">
@@ -1021,7 +1021,7 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
                         <h4 className="text-xs font-black text-slate-900">{s.nombre}</h4>
                       </div>
                       {s.linea_investigacion && (
-                        <p className="text-[11px] text-slate-500 mt-1 line-clamp-1">📍 {s.linea_investigacion}</p>
+                        <p className="text-[11px] text-slate-500 mt-1">📍 {s.linea_investigacion}</p>
                       )}
                     </div>
                     {isSelected && (

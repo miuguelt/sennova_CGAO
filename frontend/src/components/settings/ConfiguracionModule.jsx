@@ -24,7 +24,7 @@ const SidebarItem = ({ id, label, icon: Icon, active, onClick }) => (
     }`}
   >
     <Icon size={18} strokeWidth={active ? 2.5 : 2} className="shrink-0" />
-    <span className="truncate">{label}</span>
+    <span className="whitespace-normal break-words">{label}</span>
   </button>
 );
 

@@ -347,7 +347,7 @@ const GruposModule = ({ currentUser, onNotify }) => {
                 <h3 className="text-xl font-black text-slate-900 group-hover:text-indigo-600 transition-colors leading-tight mb-2">
                   {grupo.nombre}
                 </h3>
-                <p className="text-xs text-slate-500 font-medium line-clamp-2 mb-6">
+                <p className="text-xs text-slate-500 font-medium mb-6">
                   {grupo.nombre_completo || 'Sin nombre institucional registrado.'}
                 </p>
 
@@ -725,8 +725,8 @@ const GruposModule = ({ currentUser, onNotify }) => {
                           {u.nombre.charAt(0)}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-[11px] font-black text-slate-700 truncate">{u.nombre}</p>
-                          <p className="text-[9px] text-slate-400 font-bold truncate opacity-0 group-hover:opacity-100 transition-opacity">Click para vincular</p>
+                          <p className="text-[11px] font-black text-slate-700">{u.nombre}</p>
+                          <p className="text-[9px] text-slate-400 font-bold opacity-0 group-hover:opacity-100 transition-opacity">Click para vincular</p>
                         </div>
                       </div>
                       <Plus size={14} className="text-slate-300 group-hover:text-emerald-500" />

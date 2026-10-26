@@ -499,7 +499,7 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                   className="flex-shrink-0 px-4 py-2 bg-white border border-indigo-200 rounded-xl shadow-sm cursor-grab active:cursor-grabbing hover:border-indigo-400 transition-all flex items-center gap-2"
                 >
                   <div className="w-2 h-2 rounded-full bg-indigo-500" />
-                  <span className="text-xs font-bold text-slate-700 truncate max-w-[150px]">{p.nombre_corto || p.nombre}</span>
+                  <span className="text-xs font-bold text-slate-700 max-w-[150px]">{p.nombre_corto || p.nombre}</span>
                 </div>
               ))}
             </div>
@@ -550,7 +550,7 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                     </Badge>
                   </div>
 
-                  <h3 className="font-black text-slate-900 text-lg leading-tight mb-4 group-hover:text-indigo-700 transition-colors line-clamp-2">
+                  <h3 className="font-black text-slate-900 text-lg leading-tight mb-4 group-hover:text-indigo-700 transition-colors">
                     {p.nombre}
                   </h3>
 
@@ -559,11 +559,11 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                       <div className="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center border border-slate-200 flex-shrink-0">
                         <User size={12} className="text-slate-400" />
                       </div>
-                      <span className="text-xs font-bold text-slate-600 truncate">{p.owner_nombre}</span>
+                      <span className="text-xs font-bold text-slate-600">{p.owner_nombre}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Folder size={14} className="text-indigo-400" />
-                      <span className="text-xs font-bold text-slate-500 truncate">{p.proyecto_nombre}</span>
+                      <span className="text-xs font-bold text-slate-500">{p.proyecto_nombre}</span>
                     </div>
                   </div>
                 </div>
@@ -732,7 +732,7 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                     <h3 className="text-[10px] font-black text-slate-700 uppercase tracking-widest mb-1 flex items-center gap-1.5">
                       <LinkIcon size={12} className="text-rose-600" /> DOI / Registro
                     </h3>
-                    <p className="text-xs font-bold text-slate-900 truncate">{selectedProducto.doi}</p>
+                    <p className="text-xs font-bold text-slate-900">{selectedProducto.doi}</p>
                   </div>
                 )}
               </section>

@@ -66,7 +66,7 @@ export default function ProjectTimelineGantt({ activities = [], today: suppliedT
                 <div className="relative min-h-12 rounded-lg bg-slate-100">
                   {model.todayPosition !== null && <span aria-hidden="true" className="absolute inset-y-0 z-10 w-0.5 bg-rose-800" style={{ left: `${model.todayPosition}%` }} />}
                   <span aria-hidden="true" className={`absolute inset-y-2 flex min-w-[3px] items-center overflow-hidden rounded-md px-2 text-[10px] font-semibold text-white ${barClasses[activity.phase || 'unassigned']}${activity.activeNow ? ' ring-2 ring-rose-900 ring-offset-1' : ''}`} style={{ left: `${activity.left}%`, width: `${activity.width}%` }}>
-                    <span className="truncate">{activity.actividad || 'Actividad planeada'}</span>
+                    <span className="whitespace-normal break-words">{activity.actividad || 'Actividad planeada'}</span>
                   </span>
                 </div>
               </article>;

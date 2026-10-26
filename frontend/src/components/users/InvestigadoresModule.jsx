@@ -67,7 +67,7 @@ const UserCard = ({ user, onEdit, onDelete, onToggleActive, onViewActivity }) =>
       </div>
 
       <div>
-        <h3 className="font-black text-slate-900 line-clamp-1 group-hover:text-emerald-700 transition-colors">{user.nombre}</h3>
+        <h3 className="font-black text-slate-900 group-hover:text-emerald-700 transition-colors">{user.nombre}</h3>
         <p className="text-[11px] font-medium text-slate-500 flex items-center gap-1.5 mt-1">
           <Mail size={12} className="text-slate-400" /> {user.email}
         </p>
@@ -76,11 +76,11 @@ const UserCard = ({ user, onEdit, onDelete, onToggleActive, onViewActivity }) =>
       <div className="space-y-2.5 mt-auto">
         <div className="flex items-center gap-2 text-[11px] font-bold text-slate-600">
           <MapPin size={12} className="text-slate-400" />
-          <span className="truncate">{user.sede || 'Sin Sede'} / {user.regional || 'CGAO'}</span>
+          <span className="">{user.sede || 'Sin Sede'} / {user.regional || 'CGAO'}</span>
         </div>
         <div className="flex items-center gap-2 text-[11px] font-bold text-slate-600">
           <GradIcon size={12} className="text-slate-400" />
-          <span className="truncate">{user.nivel_academico || 'No definido'}</span>
+          <span className="">{user.nivel_academico || 'No definido'}</span>
         </div>
       </div>
 
@@ -236,7 +236,7 @@ const InvestigadoresModule = ({ onNotify }) => {
           <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
           <div className="relative z-10">
             <h1 className="text-4xl font-black text-slate-900 tracking-tight leading-none mb-4">Talento SENNOVA</h1>
-            <p className="text-slate-500 font-medium max-w-lg leading-relaxed">
+            <p className="text-slate-500 font-medium leading-relaxed">
               Gestione el capital intelectual del Centro. Supervise los perfiles de investigadores, asigne roles y audite su impacto formativo y científico.
             </p>
             <div className="flex flex-wrap gap-3 mt-8">

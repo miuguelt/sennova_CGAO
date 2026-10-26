@@ -883,11 +883,11 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
                             {(a.nombre || '?').charAt(0)}
                           </div>
                           <div className="min-w-0">
-                            <p className="text-sm font-black text-slate-900 group-hover:text-indigo-700 transition-colors flex items-center gap-1.5 truncate">
+                            <p className="text-sm font-black text-slate-900 group-hover:text-indigo-700 transition-colors flex items-center gap-1.5">
                               {a.nombre}
                               {currentUser?.rol !== 'aprendiz' && <ChevronRight size={14} className="text-slate-300 group-hover:text-indigo-500 opacity-0 group-hover:opacity-100 transition-all shrink-0" />}
                             </p>
-                            <p className="text-[10px] text-slate-500 font-bold uppercase truncate">{a.programa || 'Sin programa'} • Ficha: {a.ficha || 'N/A'}</p>
+                            <p className="text-[10px] text-slate-500 font-bold uppercase">{a.programa || 'Sin programa'} • Ficha: {a.ficha || 'N/A'}</p>
                           </div>
                         </div>
                         <div className="flex gap-2 shrink-0">
@@ -941,11 +941,11 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
                             {(inv.nombre || '?').charAt(0)}
                           </div>
                           <div className="min-w-0">
-                            <p className="text-sm font-black text-slate-900 group-hover:text-emerald-700 transition-colors flex items-center gap-1.5 truncate">
+                            <p className="text-sm font-black text-slate-900 group-hover:text-emerald-700 transition-colors flex items-center gap-1.5">
                               {inv.nombre}
                               {currentUser?.rol !== 'aprendiz' && <ChevronRight size={14} className="text-slate-300 group-hover:text-emerald-500 opacity-0 group-hover:opacity-100 transition-all shrink-0" />}
                             </p>
-                            <p className="text-[10px] text-slate-500 font-bold uppercase truncate">{inv.rol_en_semillero}{currentUser?.rol !== 'aprendiz' && ` • ${inv.email}`}</p>
+                            <p className="text-[10px] text-slate-500 font-bold uppercase">{inv.rol_en_semillero}{currentUser?.rol !== 'aprendiz' && ` • ${inv.email}`}</p>
                           </div>
                         </div>
                         {canManageSelectedMembers && (
@@ -1045,7 +1045,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
                           </span>
                           <span className="text-[10px] font-bold text-slate-500">• Estado: {p.estado}</span>
                         </div>
-                        <p className="text-sm font-black text-slate-900 truncate">{p.nombre_corto || p.nombre}</p>
+                        <p className="text-sm font-black text-slate-900">{p.nombre_corto || p.nombre}</p>
                         <p className="text-xs text-slate-500 font-medium">Presupuesto: ${(p.presupuesto_total || 0).toLocaleString('es-CO')}</p>
                       </div>
 

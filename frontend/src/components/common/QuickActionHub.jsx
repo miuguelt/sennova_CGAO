@@ -95,7 +95,7 @@ const QuickActionHub = ({ isOpen, currentUser, onClose, onAction }) => {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-bold text-slate-900 text-sm sm:text-base group-hover:text-emerald-800 transition-colors">{label}</p>
-                <p className="text-xs text-slate-600 font-medium mt-0.5 line-clamp-1">{desc}</p>
+                <p className="text-xs text-slate-600 font-medium mt-0.5">{desc}</p>
               </div>
               <ChevronRight
                 size={16}

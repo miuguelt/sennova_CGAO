@@ -728,7 +728,7 @@ export default function MensajeriaModule({
                     {/* Contenido de la conversación */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1 mb-1">
-                        <h4 className="text-xs font-black text-slate-900 truncate">
+                        <h4 className="text-xs font-black text-slate-900">
                           {partner.nombre}
                         </h4>
                         <span className="text-[10px] text-slate-600 font-bold flex-shrink-0">
@@ -755,7 +755,7 @@ export default function MensajeriaModule({
                             Tú:
                           </span>
                         )}
-                        <span className="truncate">{conv.ultimo_mensaje?.contenido || 'Sin mensajes'}</span>
+                        <span className="">{conv.ultimo_mensaje?.contenido || 'Sin mensajes'}</span>
                       </p>
                     </div>
 
@@ -793,14 +793,14 @@ export default function MensajeriaModule({
 
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-sm font-black text-slate-900 truncate">
+                      <h3 className="text-sm font-black text-slate-900">
                         {selectedUser.nombre}
                       </h3>
                       <Badge variant={(ROLE_CONFIG[selectedUser.rol] || ROLE_CONFIG.investigador).badgeVariant} className="text-[10px] py-0 px-2">
                         {(ROLE_CONFIG[selectedUser.rol] || ROLE_CONFIG.investigador).label}
                       </Badge>
                     </div>
-                    <p className="text-[11px] text-slate-600 font-medium truncate flex items-center gap-2">
+                    <p className="text-[11px] text-slate-600 font-medium flex items-center gap-2">
                       {partnerTyping ? (
                         <span className="text-emerald-700 font-bold animate-pulse">
                           escribiendo...
@@ -858,7 +858,7 @@ export default function MensajeriaModule({
                       <Sparkles size={28} />
                     </div>
                     <h4 className="text-sm font-bold text-slate-700">Inicio de la conversación</h4>
-                    <p className="text-xs text-slate-400 max-w-xs mt-1">
+                    <p className="text-xs text-slate-400 mt-1">
                       Envía un mensaje para comenzar a colaborar con <span className="font-semibold text-slate-600">{selectedUser.nombre}</span>.
                     </p>
                   </div>
@@ -1039,14 +1039,14 @@ export default function MensajeriaModule({
                         {dest.nombre.charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-slate-900 group-hover:text-emerald-700 truncate">
+                        <p className="text-xs font-bold text-slate-900 group-hover:text-emerald-700">
                           {dest.nombre}
                         </p>
-                        <p className="text-[10px] text-slate-400 truncate">
+                        <p className="text-[10px] text-slate-400">
                           {dest.email}
                         </p>
                         {dest.programa_formacion && (
-                          <p className="text-[10px] text-amber-700 font-medium truncate">
+                          <p className="text-[10px] text-amber-700 font-medium">
                             {dest.programa_formacion} {dest.ficha ? `(${dest.ficha})` : ''}
                           </p>
                         )}

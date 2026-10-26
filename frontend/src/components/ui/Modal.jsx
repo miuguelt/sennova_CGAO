@@ -186,7 +186,7 @@ export const Modal = ({
                   {title && (
                     <h2
                       id={titleId}
-                      className={`text-lg sm:text-xl font-black leading-tight tracking-tight truncate ${headerStyle.text}`}
+                      className={`text-lg sm:text-xl font-black leading-tight tracking-tight whitespace-normal break-words ${headerStyle.text}`}
                     >
                       {title}
                     </h2>
@@ -196,7 +196,7 @@ export const Modal = ({
                   )}
                 </div>
                 {subtitle && (
-                  <p className={`text-xs font-semibold tracking-wide mt-0.5 truncate ${headerStyle.subtitle}`}>
+                  <p className={`text-xs font-semibold tracking-wide mt-0.5 whitespace-normal break-words ${headerStyle.subtitle}`}>
                     {subtitle}
                   </p>
                 )}

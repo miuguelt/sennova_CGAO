@@ -720,7 +720,7 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                 onDragStart={(e) => e.dataTransfer.setData('retoId', r.id)}
                 className="flex-shrink-0 px-4 py-3 bg-white border border-amber-200 rounded-xl shadow-sm cursor-grab active:cursor-grabbing hover:shadow-md transition-all max-w-[200px]"
               >
-                <p className="text-xs font-bold text-slate-800 line-clamp-1">{r.titulo}</p>
+                <p className="text-xs font-bold text-slate-800">{r.titulo}</p>
                 <p className="text-[9px] text-slate-400 mt-1">{r.empresa_solicitante || 'Sector Productivo'}</p>
               </div>
             ))}
@@ -905,7 +905,7 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                             {p.semillero_nombre}
                           </span>
                         )}
-                        <span className="hidden sm:inline text-[10px] text-slate-400 font-medium truncate max-w-[180px]">{p.linea_investigacion}</span>
+                        <span className="hidden sm:inline text-[10px] text-slate-400 font-medium max-w-[180px]">{p.linea_investigacion}</span>
                       </div>
                       <p className="mt-1 text-[10px] text-slate-500">
                         Investigador responsable: {p.owner?.nombre || 'Pendiente de asignación'}

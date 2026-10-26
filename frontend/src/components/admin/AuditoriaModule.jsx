@@ -229,7 +229,7 @@ const AuditoriaModule = ({ onNotify }) => {
                                 <div className={`shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-black ${idx % 2 === 0 ? 'bg-indigo-100 text-indigo-900' : 'bg-emerald-100 text-emerald-900'}`}>
                                   {item.user_nombre?.charAt(0) || '?'}
                                 </div>
-                                <span className="text-sm font-bold text-slate-900 truncate max-w-[120px]">{item.user_nombre}</span>
+                                <span className="text-sm font-bold text-slate-900 max-w-[120px]">{item.user_nombre}</span>
                               </div>
                             </td>
                             {activeTab === 'actividades' ? (
@@ -238,7 +238,7 @@ const AuditoriaModule = ({ onNotify }) => {
                                   <Badge variant="outline" className="border-slate-300 text-[9px] font-black uppercase text-slate-800">{item.tipo_accion}</Badge>
                                 </td>
                                 <td className="px-6 py-4">
-                                  <p className="text-xs text-slate-700 font-medium max-w-[200px] lg:max-w-xs truncate" title={item.descripcion}>{item.descripcion}</p>
+                                  <p className="text-xs text-slate-700 font-medium" title={item.descripcion}>{item.descripcion}</p>
                                 </td>
                               </>
                             ) : (
@@ -246,7 +246,7 @@ const AuditoriaModule = ({ onNotify }) => {
                                 <td className="px-6 py-4">
                                   <div className="flex items-center gap-2">
                                     {getMethodBadge(item.method)}
-                                    <span className="text-[10px] font-mono text-slate-700 font-semibold truncate max-w-[120px]">{item.endpoint}</span>
+                                    <span className="text-[10px] font-mono text-slate-700 font-semibold max-w-[120px]">{item.endpoint}</span>
                                   </div>
                                 </td>
                                 <td className="px-6 py-4 font-mono text-sm">
@@ -351,7 +351,7 @@ const AuditoriaModule = ({ onNotify }) => {
                 {stats?.actividades_resumen && Object.entries(stats.actividades_resumen).map(([tipo, count]) => (
                   <div key={tipo} className="space-y-1.5">
                     <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-tighter">
-                      <span className="truncate max-w-[180px]">{tipo.replace('_', ' ')}</span>
+                      <span className="max-w-[180px]">{tipo.replace('_', ' ')}</span>
                       <span>{count}</span>
                     </div>
                     <div className="h-1.5 bg-white/20 rounded-full overflow-hidden">

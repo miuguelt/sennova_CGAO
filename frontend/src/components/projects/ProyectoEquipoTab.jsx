@@ -122,7 +122,7 @@ export default function ProyectoEquipoTab({
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="text-xs font-bold text-slate-900 truncate">{member.nombre}</p>
+                    <p className="text-xs font-bold text-slate-900">{member.nombre}</p>
                     {member.sede && (
                       <span className="text-[10px] text-slate-400 font-medium bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100">
                         {member.sede}
@@ -130,14 +130,14 @@ export default function ProyectoEquipoTab({
                     )}
                   </div>
                   <div className="flex items-center gap-2 text-[11px] text-slate-500 mt-0.5">
-                    <span className="flex items-center gap-1 truncate text-slate-500">
+                    <span className="flex items-center gap-1 text-slate-500">
                       <Mail size={12} className="text-slate-400 shrink-0" />
                       {member.email}
                     </span>
                     {member.rol_sennova && (
                       <>
                         <span className="text-slate-300">•</span>
-                        <span className="text-emerald-600 font-medium truncate">{member.rol_sennova}</span>
+                        <span className="text-emerald-600 font-medium">{member.rol_sennova}</span>
                       </>
                     )}
                   </div>

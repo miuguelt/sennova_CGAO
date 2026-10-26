@@ -136,7 +136,7 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
             <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight">
               Hola, {currentUser?.nombre || 'Aprendiz'} 👋
             </h1>
-            <p className="text-emerald-100/90 text-sm sm:text-base font-medium max-w-xl leading-relaxed">
+            <p className="text-emerald-100/90 text-sm sm:text-base font-medium leading-relaxed">
               {currentUser?.programa_formacion
                 ? `${currentUser.programa_formacion} • Ficha ${currentUser?.ficha || 'SENA'}`
                 : 'Bienvenido a tu panel de semillerista. Consulta tus proyectos y entregables, y participa en los retos de innovación regional.'}
@@ -395,7 +395,7 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-none">
             Panel Institucional • {currentUser?.nombre || 'Administrador'}
           </h1>
-          <p className="text-slate-600 mt-3 font-medium max-w-xl leading-relaxed text-sm">
+          <p className="text-slate-600 mt-3 font-medium leading-relaxed text-sm">
             Supervisión global de convocatorias, productos Minciencias, proyectos en ejecución y talento científico del Centro de Gestión Agroempresarial del Oriente (CGAO) — Subsede Vélez, Regional Santander.
           </p>
         </div>
@@ -680,7 +680,7 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-none">
             Hola, {(currentUser?.nombre || '').split(' ')[0]} 👋
           </h1>
-          <p className="text-slate-600 mt-3 font-medium max-w-md leading-relaxed text-sm">
+          <p className="text-slate-600 mt-3 font-medium leading-relaxed text-sm">
             Tienes <span className="text-indigo-700 font-bold">{stats?.tareas_criticas?.proximas?.length || 0} entregables</span> programados para esta etapa. Sigue impulsando la ciencia en el CGAO.
           </p>
         </div>

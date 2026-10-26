@@ -100,7 +100,7 @@ const LoginScreen = ({ onLogin, onRegister, apiError: externalApiError }) => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 flex items-center justify-center p-4">
-      <div className="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div className="w-full max-w-none grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         
         {/* Left Side: Info and User Types */}
         <div className="hidden lg:block space-y-10">
@@ -112,7 +112,7 @@ const LoginScreen = ({ onLogin, onRegister, apiError: externalApiError }) => {
               Ecosistema de <br />
               <span className="text-emerald-600">Investigación</span>
             </h1>
-            <p className="text-lg text-slate-500 font-medium max-w-md leading-relaxed">
+            <p className="text-lg text-slate-500 font-medium leading-relaxed">
               Plataforma integral para gestionar proyectos, semilleros y producción científica del Centro de Gestión Agroempresarial del Oriente.
             </p>
           </div>

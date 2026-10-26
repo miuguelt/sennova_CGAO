@@ -211,7 +211,7 @@ export const ScrollableTabs = ({
               title={tab.label}
             >
               {TabIcon && <TabIcon size={size === 'sm' ? 13 : 15} className="shrink-0" />}
-              <span className="truncate">{tab.label}</span>
+              <span className="whitespace-normal break-words">{tab.label}</span>
               {typeof tab.count !== 'undefined' && (
                 <span
                   className={`text-[10px] px-1.5 py-0.5 rounded-full font-black ml-0.5 shrink-0 ${

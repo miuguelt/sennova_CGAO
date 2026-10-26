@@ -83,7 +83,7 @@ function Documento({ adjunto, url }) {
       </div>
       <div className="min-w-0 flex-1">
         {/* El nombre se envuelve en dos líneas antes que perderse tras una elipsis */}
-        <p className="font-semibold text-slate-900 leading-tight line-clamp-2">
+        <p className="font-semibold text-slate-900 leading-tight">
           {adjunto.nombre_archivo}
         </p>
         <p className="text-[10px] text-slate-500 mt-0.5">{formatBytes(adjunto.tamano_bytes)}</p>

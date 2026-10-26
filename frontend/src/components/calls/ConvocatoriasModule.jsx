@@ -90,7 +90,7 @@ const ProyectoVinculadoItem = ({ proyecto, onUnlink, onNavigate, isDraggable = t
           <Badge variant="emerald" className="text-[9px] font-black uppercase px-2 py-0.5 shrink-0">
             {proyecto.codigo_sgps || 'SGPS'}
           </Badge>
-          <h4 className="text-xs font-bold text-slate-800 truncate group-hover/item:text-emerald-700 transition-colors">
+          <h4 className="text-xs font-bold text-slate-800 group-hover/item:text-emerald-700 transition-colors">
             {proyecto.nombre}
           </h4>
         </div>
@@ -104,9 +104,9 @@ const ProyectoVinculadoItem = ({ proyecto, onUnlink, onNavigate, isDraggable = t
       </div>
 
       <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 text-[10px] text-slate-500">
-        <span className="flex items-center gap-1 truncate max-w-[140px]">
+        <span className="flex items-center gap-1 max-w-[140px]">
           <User size={11} className="text-slate-400 shrink-0" />
-          <span className="truncate">{proyecto.owner?.nombre || proyecto.responsable_nombre || 'Investigador CGAO'}</span>
+          <span className="">{proyecto.owner?.nombre || proyecto.responsable_nombre || 'Investigador CGAO'}</span>
         </span>
         <span className="font-bold text-slate-700">{formatCurrency(proyecto.presupuesto_total)}</span>
       </div>
@@ -208,7 +208,7 @@ const ConvocatoriaCard = ({
         </div>
 
         {/* Title */}
-        <h3 className="text-lg font-bold text-slate-900 mb-2 line-clamp-2 leading-snug group-hover:text-emerald-700 transition-colors">
+        <h3 className="text-lg font-bold text-slate-900 mb-2 leading-snug group-hover:text-emerald-700 transition-colors">
           {convocatoria.nombre}
         </h3>
         
@@ -726,11 +726,11 @@ const ConvocatoriasModule = ({ currentUser, onNotify, onModuleAction, onNavigate
                     </Badge>
                     <Target size={13} className="text-emerald-400" />
                   </div>
-                  <p className="text-xs font-black text-white line-clamp-2 leading-snug group-hover:text-emerald-300 transition-colors">
+                  <p className="text-xs font-black text-white leading-snug group-hover:text-emerald-300 transition-colors">
                     {p.nombre}
                   </p>
                   <div className="text-[9px] text-slate-400 mt-2 flex items-center justify-between font-medium">
-                    <span className="truncate max-w-[120px]">{p.linea_investigacion || 'Investigación Aplicada'}</span>
+                    <span className="max-w-[120px]">{p.linea_investigacion || 'Investigación Aplicada'}</span>
                     <span className="text-emerald-400 font-bold">{formatCurrency(p.presupuesto_total)}</span>
                   </div>
                 </div>
@@ -884,7 +884,7 @@ const ConvocatoriasModule = ({ currentUser, onNotify, onModuleAction, onNavigate
                       <div className="grid grid-cols-2 gap-2 text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">
                         <div>
                           <span className="text-[10px] font-bold text-slate-700 block uppercase">Línea Investigación</span>
-                          <span className="font-semibold text-slate-900 truncate block">{p.linea_investigacion || 'Investigación Aplicada'}</span>
+                          <span className="font-semibold text-slate-900 block">{p.linea_investigacion || 'Investigación Aplicada'}</span>
                         </div>
                         <div>
                           <span className="text-[10px] font-bold text-slate-700 block uppercase">Presupuesto</span>

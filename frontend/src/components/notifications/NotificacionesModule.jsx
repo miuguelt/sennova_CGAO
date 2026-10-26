@@ -321,7 +321,7 @@ const NotificacionesModule = ({ currentUser, onNotify, onNavigate, onModuleActio
                   
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2 mb-1">
-                      <h3 className={`font-bold text-sm truncate ${!n.leida ? 'text-slate-900 font-black' : 'text-slate-700'}`}>
+                      <h3 className={`font-bold text-sm whitespace-normal break-words ${!n.leida ? 'text-slate-900 font-black' : 'text-slate-700'}`}>
                         {n.titulo}
                       </h3>
                       {!n.leida && (
@@ -339,7 +339,7 @@ const NotificacionesModule = ({ currentUser, onNotify, onNavigate, onModuleActio
                       )}
                     </div>
 
-                    <p className={`text-xs leading-relaxed line-clamp-2 ${!n.leida ? 'text-slate-700' : 'text-slate-500'}`}>
+                    <p className={`text-xs leading-relaxed whitespace-normal break-words ${!n.leida ? 'text-slate-700' : 'text-slate-500'}`}>
                       {n.mensaje}
                     </p>
 
@@ -398,7 +398,7 @@ const NotificacionesModule = ({ currentUser, onNotify, onNavigate, onModuleActio
               <Bell size={32} />
             </div>
             <h3 className="text-slate-800 font-bold text-base">No hay notificaciones</h3>
-            <p className="text-slate-500 text-sm mt-1 max-w-sm mx-auto">
+            <p className="text-slate-500 text-sm mt-1 mx-auto">
               No tienes alertas con los filtros seleccionados.
             </p>
           </div>

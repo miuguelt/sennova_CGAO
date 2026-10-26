@@ -25,7 +25,7 @@ export function AttachmentTray({ adjuntos = [], onQuitar }) {
             className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 max-w-[16rem]"
           >
             <Icono size={14} className="text-emerald-600 flex-shrink-0" />
-            <span className="min-w-0 leading-tight line-clamp-1">{adjunto.nombre_archivo}</span>
+            <span className="min-w-0 leading-tight whitespace-normal break-words">{adjunto.nombre_archivo}</span>
             <button
               type="button"
               onClick={() => onQuitar?.(adjunto)}

@@ -226,7 +226,7 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
             <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
               Repositorio documental SENNOVA
             </h1>
-            <p className="text-slate-300 text-sm sm:text-base font-normal max-w-2xl leading-relaxed">
+            <p className="text-slate-300 text-sm sm:text-base font-normal leading-relaxed">
               Gestione evidencias y soportes institucionales. La documentación de cada proyecto se construye desde su espacio documental.
             </p>
           </div>
@@ -386,11 +386,11 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
                       </div>
 
                       <div className="p-5 space-y-2">
-                        <p className="text-sm font-bold text-slate-900 line-clamp-2" title={doc.nombre_archivo}>
+                        <p className="text-sm font-bold text-slate-900" title={doc.nombre_archivo}>
                           {doc.nombre_archivo}
                         </p>
                         {doc.descripcion && (
-                          <p className="text-xs text-slate-600 line-clamp-2" title={doc.descripcion}>
+                          <p className="text-xs text-slate-600" title={doc.descripcion}>
                             {doc.descripcion}
                           </p>
                         )}
@@ -398,7 +398,7 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
                         <div className="flex items-center gap-1.5 pt-1">
                           <span className="text-[10px] font-bold text-slate-600 uppercase">
                             {proyectoAsociado ? (
-                              <span className="text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md line-clamp-1 border border-emerald-200">
+                              <span className="text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
                                 {proyectoAsociado.codigo_sgps || proyectoAsociado.nombre.slice(0, 20)}
                               </span>
                             ) : (
@@ -465,7 +465,7 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
                           <td className="px-6 py-4">
                             {proyectoAsociado ? (
                               <div className="flex flex-col">
-                                <span className="text-xs font-bold text-emerald-900 line-clamp-1">{proyectoAsociado.nombre}</span>
+                                <span className="text-xs font-bold text-emerald-900">{proyectoAsociado.nombre}</span>
                                 <span className="text-[10px] text-slate-600 font-mono font-semibold">SGPS: {proyectoAsociado.codigo_sgps || 'N/A'}</span>
                               </div>
                             ) : (
@@ -506,7 +506,7 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
                 <ShieldCheck size={32} />
               </div>
               <h3 className="text-lg font-bold text-slate-800">No se encontraron evidencias</h3>
-              <p className="text-xs text-slate-500 max-w-md mx-auto mt-1.5 leading-relaxed">
+              <p className="text-xs text-slate-500 mx-auto mt-1.5 leading-relaxed">
                 No hay documentos que coincidan con los filtros aplicados. Puedes cargar actas, informes de avance o soportes técnicos de tus proyectos.
               </p>
               <Button 

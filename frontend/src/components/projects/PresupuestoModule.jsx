@@ -186,7 +186,7 @@ const PresupuestoModule = ({ currentUser, onNotify, initialAction, onActionHandl
 
       {/* ── Project Selector ── */}
       <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col md:flex-row items-center gap-4">
-        <label className="text-xs font-black text-slate-700 uppercase tracking-widest whitespace-nowrap">Proyecto:</label>
+        <label className="text-xs font-black text-slate-700 uppercase tracking-widest">Proyecto:</label>
         <select 
           className="flex-1 w-full px-4 py-2.5 bg-white border-0 ring-1 ring-slate-300 rounded-xl text-sm font-bold text-slate-800 outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
           value={selectedProjectId}
@@ -284,8 +284,8 @@ const PresupuestoModule = ({ currentUser, onNotify, initialAction, onActionHandl
                       <div className="flex items-center gap-2 mb-1">
                         <span className={`text-[9px] font-black uppercase tracking-widest ${info.color}`}>{item.categoria}</span>
                       </div>
-                      <h4 className="font-black text-slate-900 truncate">{item.item}</h4>
-                      <p className="text-xs text-slate-500 font-medium truncate">{item.descripcion || 'Sin descripción técnica'}</p>
+                      <h4 className="font-black text-slate-900">{item.item}</h4>
+                      <p className="text-xs text-slate-500 font-medium">{item.descripcion || 'Sin descripción técnica'}</p>
                     </div>
                     <div className="text-right px-4 border-l border-slate-50">
                       <p className="text-lg font-black text-slate-900 tabular-nums">{formatMoney(item.valor)}</p>
@@ -304,7 +304,7 @@ const PresupuestoModule = ({ currentUser, onNotify, initialAction, onActionHandl
                 <BarChart3 size={32} />
               </div>
               <h3 className="text-slate-900 font-bold text-lg">Sin Rubros Definidos</h3>
-              <p className="text-slate-500 text-sm mt-1 max-w-xs mx-auto">
+              <p className="text-slate-500 text-sm mt-1 mx-auto">
                 No se ha registrado el presupuesto detallado para este proyecto. Puedes cargar rubros de referencia y ajustar los conceptos según el formato institucional vigente.
               </p>
               <Button onClick={handleGenerateTemplate} variant="outline" className="mt-6">

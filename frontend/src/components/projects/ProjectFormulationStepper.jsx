@@ -63,7 +63,7 @@ export default function ProjectFormulationStepper({ steps = [], activeStepId, on
                     stepNumber
                   )}
                 </span>
-                <span className="truncate max-w-[120px] font-medium leading-tight">
+                <span className="whitespace-normal break-words font-medium leading-tight">
                   {stepNumber}. {shortTitle}
                 </span>
               </button>

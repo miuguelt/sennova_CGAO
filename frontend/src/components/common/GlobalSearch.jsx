@@ -195,10 +195,10 @@ const GlobalSearch = ({ isOpen, onClose, onNavigate }) => {
                       {TYPE_ICONS[result.type] ?? <Search size={18} className="text-slate-600" />}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className={`font-black text-sm truncate ${isSelected ? 'text-emerald-950' : 'text-slate-900'}`}>
+                      <p className={`font-black text-sm whitespace-normal break-words ${isSelected ? 'text-emerald-950' : 'text-slate-900'}`}>
                         {result.title}
                       </p>
-                      <p className="text-xs text-slate-600 font-medium truncate">{result.subtitle}</p>
+                      <p className="text-xs text-slate-600 font-medium">{result.subtitle}</p>
                     </div>
                     <ArrowRight
                       size={16}

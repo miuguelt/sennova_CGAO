@@ -81,7 +81,7 @@ export default function ProjectSourceDocuments({ projectId }) {
 
       {!loading && documents.map(source => (
         <div key={source.id} className="flex flex-col gap-2 rounded-lg bg-slate-50 p-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="break-all text-xs font-semibold text-slate-800">{source.nombre_archivo || 'Formulación DOCX'}</p>
+          <p className="break-words text-xs font-semibold text-slate-800">{source.nombre_archivo || 'Formulación DOCX'}</p>
           <button
             type="button"
             onClick={() => void downloadSource(source)}

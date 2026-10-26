@@ -205,7 +205,7 @@ const RetosModule = ({ currentUser, onNotify, onModuleAction, initialAction, onA
             <span className="text-[10px] font-bold uppercase tracking-widest">Semillero de Oportunidades</span>
           </div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">Banco de Retos</h1>
-          <p className="text-sm text-slate-500 max-w-xl">Identificación de necesidades del sector productivo para transformarlas en proyectos de investigación e innovación.</p>
+          <p className="text-sm text-slate-500">Identificación de necesidades del sector productivo para transformarlas en proyectos de investigación e innovación.</p>
         </div>
         <Button onClick={handleOpenCreate} variant="primary" className="bg-amber-600 hover:bg-amber-700 h-11 px-6 shadow-lg shadow-amber-200/50 border-0">
           <Plus size={18} className="mr-2" /> Publicar Reto
@@ -303,11 +303,11 @@ const RetosModule = ({ currentUser, onNotify, onModuleAction, initialAction, onA
                     </Badge>
                   </div>
 
-                  <h3 className="font-black text-slate-900 text-lg mb-2 line-clamp-2 leading-tight group-hover:text-amber-700 transition-colors">
+                  <h3 className="font-black text-slate-900 text-lg mb-2 leading-tight group-hover:text-amber-700 transition-colors">
                     {reto.titulo}
                   </h3>
                   
-                  <p className="text-sm text-slate-700 line-clamp-3 mb-6 flex-1 italic font-medium">
+                  <p className="text-sm text-slate-700 mb-6 flex-1 italic font-medium">
                     "{reto.descripcion}"
                   </p>
 
@@ -315,7 +315,7 @@ const RetosModule = ({ currentUser, onNotify, onModuleAction, initialAction, onA
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-xs text-slate-700 font-bold">
                         <Building size={14} className="text-slate-600" />
-                        <span className="truncate max-w-[150px]">{reto.empresa_solicitante || 'Empresa Privada'}</span>
+                        <span className="max-w-[150px]">{reto.empresa_solicitante || 'Empresa Privada'}</span>
                       </div>
                       <span className="text-[10px] font-bold text-slate-600">{new Date(reto.created_at).toLocaleDateString('es-CO')}</span>
                     </div>
@@ -341,7 +341,7 @@ const RetosModule = ({ currentUser, onNotify, onModuleAction, initialAction, onA
                 <Target size={40} className="text-amber-300" />
               </div>
               <h3 className="text-xl font-black text-slate-900 mb-2">No encontramos lo que buscas</h3>
-              <p className="text-slate-500 max-w-sm mx-auto">Ajusta los filtros o busca con palabras más generales para encontrar retos de investigación.</p>
+              <p className="text-slate-500 mx-auto">Ajusta los filtros o busca con palabras más generales para encontrar retos de investigación.</p>
               <Button variant="outline" className="mt-6" onClick={() => { setSearchTerm(''); setSectorFilter(''); setEstadoFilter(''); }}>
                 Limpiar Filtros
               </Button>

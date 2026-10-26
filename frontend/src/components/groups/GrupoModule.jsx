@@ -923,7 +923,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
         <section className="rounded-3xl bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-900 p-6 sm:p-8 text-white shadow-lg">
           <p className="text-xs font-black uppercase tracking-widest text-emerald-200">SENNOVA · Formación</p>
           <h1 className="mt-2 text-2xl sm:text-3xl font-black">Mi espacio de aprendizaje</h1>
-          <p className="mt-2 max-w-2xl text-sm text-emerald-50">
+          <p className="mt-2 text-sm text-emerald-50">
             Consulta tus semilleros y proyectos formativos vinculados a tu usuario.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
@@ -1008,7 +1008,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                 <h1 className="text-2xl sm:text-4xl font-black leading-tight mb-1 tracking-tight">
                   {grupo?.nombre || 'GRUPO DE INVESTIGACIÓN CGAO'}
                 </h1>
-                <p className="text-emerald-100 font-medium text-xs sm:text-sm opacity-90 max-w-3xl mb-3">
+                <p className="text-emerald-100 font-medium text-xs sm:text-sm opacity-90 mb-3">
                   {grupo?.nombre_completo || 'Centro de Gestión Agroempresarial del Oriente • SENNOVA Regional Santander'}
                 </p>
                 <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-emerald-200">
@@ -1147,7 +1147,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                 onClick={() => onNavigate?.('dashboard')}
                 variant="sena"
                 size="sm"
-                className="text-xs font-bold whitespace-nowrap shadow-sm self-start sm:self-auto"
+                className="text-xs font-bold shadow-sm self-start sm:self-auto"
               >
                 <BarChart3 size={14} className="mr-1.5" /> Ir al Dashboard Operativo
               </Button>
@@ -1318,7 +1318,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                           className="bg-white hover:bg-emerald-50/50 p-3.5 rounded-xl border border-slate-200/60 flex items-center justify-between gap-4 cursor-pointer transition-all hover:border-emerald-300 shadow-xs"
                         >
                           <div className="min-w-0 flex-1">
-                            <p className="text-xs font-bold text-slate-800 truncate">{linea}</p>
+                            <p className="text-xs font-bold text-slate-800">{linea}</p>
                             <div className="w-full bg-slate-100 h-1.5 rounded-full mt-2 overflow-hidden">
                               <div
                                 className="bg-emerald-600 h-full rounded-full transition-all duration-500"
@@ -1548,7 +1548,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                             {p.nombre_corto || p.nombre}
                           </h4>
                           {p.nombre_corto && p.nombre && (
-                            <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">{p.nombre}</p>
+                            <p className="text-xs text-slate-500 mt-0.5">{p.nombre}</p>
                           )}
                         </div>
 
@@ -1678,7 +1678,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                       </h3>
 
                       {sem.descripcion && (
-                        <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed mb-3">
+                        <p className="text-xs text-slate-500 leading-relaxed mb-3">
                           {sem.descripcion}
                         </p>
                       )}
@@ -1875,7 +1875,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                       <p className="text-xs font-bold text-emerald-900 flex items-center gap-2">
                         <CheckCircle2 size={15} className="text-emerald-600" /> Documento vigente cargado
                       </p>
-                      <p className="text-[11px] text-emerald-700 font-mono mt-1 truncate">
+                      <p className="text-[11px] text-emerald-700 font-mono mt-1">
                         {grupo.plan_operativo_path}
                       </p>
                     </div>
@@ -2008,8 +2008,8 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                             {inv.nombre?.charAt(0) || 'I'}
                           </div>
                           <div className="min-w-0">
-                            <p className="text-xs font-bold text-slate-900 group-hover:text-emerald-700 transition-colors truncate">{inv.nombre}</p>
-                            <p className="text-[11px] text-slate-500 font-medium truncate">{inv.email} • {inv.rol_sennova || inv.rol}</p>
+                            <p className="text-xs font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">{inv.nombre}</p>
+                            <p className="text-[11px] text-slate-500 font-medium">{inv.email} • {inv.rol_sennova || inv.rol}</p>
                           </div>
                         </div>
 
@@ -2356,11 +2356,11 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                             {(apr.nombre || 'A').charAt(0)}
                           </div>
                           <div className="min-w-0">
-                            <p className="text-xs font-bold text-slate-900 group-hover:text-emerald-700 transition-colors flex items-center gap-1.5 truncate">
+                            <p className="text-xs font-bold text-slate-900 group-hover:text-emerald-700 transition-colors flex items-center gap-1.5">
                               {apr.nombre}
                               <ChevronRight size={12} className="text-slate-300 group-hover:text-emerald-500 opacity-0 group-hover:opacity-100 transition-all shrink-0" />
                             </p>
-                            <p className="text-[11px] text-slate-500 font-medium truncate">
+                            <p className="text-[11px] text-slate-500 font-medium">
                               {apr.programa || apr.programa_formacion || 'Programa no especificado'} • Ficha: {apr.ficha || 'S/N'}
                             </p>
                           </div>
@@ -2466,7 +2466,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                           handleOpenProjectDetail(p);
                         }}
                       >
-                        <p className="text-xs font-bold text-slate-900 group-hover:text-emerald-700 transition-colors truncate">
+                        <p className="text-xs font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
                           {p.nombre_corto || p.nombre}
                         </p>
                         <p className="text-[10px] text-slate-400 font-mono mt-0.5">SGPS: {p.codigo_sgps || 'S/C'} • {p.estado}</p>
@@ -2810,11 +2810,11 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                       {(a.nombre || 'A').charAt(0)}
                     </div>
                     <div className="min-w-0">
-                      <p className="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors flex items-center gap-1.5 truncate">
+                      <p className="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors flex items-center gap-1.5">
                         {a.nombre}
                         <ChevronRight size={12} className="text-slate-300 group-hover:text-emerald-500 opacity-0 group-hover:opacity-100 transition-all shrink-0" />
                       </p>
-                      <p className="text-[11px] text-slate-500 truncate">
+                      <p className="text-[11px] text-slate-500">
                         Doc: {a.documento || 'S/N'} • Ficha: <span className="font-mono font-bold">{a.ficha || 'S/N'}</span> • {a.programa_formacion || a.programa || 'Programa no asignado'}
                       </p>
                     </div>
@@ -2931,7 +2931,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                       )}
                       <span className="text-[10px] font-mono text-slate-400">{prod.año || 2026}</span>
                     </div>
-                    <h5 className="text-xs font-bold text-slate-900 truncate">{prod.titulo}</h5>
+                    <h5 className="text-xs font-bold text-slate-900">{prod.titulo}</h5>
                     {prod.autores && <p className="text-[11px] text-slate-500">Autores: {prod.autores}</p>}
                   </div>
 

@@ -64,11 +64,11 @@ const DevLoginPanel = ({ onSelect }) => {
                 <div className={`p-1.5 rounded-lg border ${u.badgeColor}`}>
                   <Icon size={14} />
                 </div>
-                <div className="truncate">
-                  <div className="font-bold text-slate-900 text-[11px] truncate leading-tight">
+                <div className="whitespace-normal break-words">
+                  <div className="font-bold text-slate-900 text-[11px] whitespace-normal break-words leading-tight">
                     {u.name}
                   </div>
-                  <div className="text-[10px] text-slate-600 font-mono font-semibold truncate">
+                  <div className="text-[10px] text-slate-600 font-mono font-semibold whitespace-normal break-words">
                     {u.email}
                   </div>
                 </div>

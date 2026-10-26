@@ -344,7 +344,7 @@ const PerfilModule = ({ currentUser, onUpdateUser, onNotify }) => {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 min-w-0">
                         <FileText size={16} className="text-emerald-600 flex-shrink-0" aria-hidden="true" />
-                        <span className="text-sm text-emerald-700 truncate">{cvDocument.nombre_archivo}</span>
+                        <span className="text-sm text-emerald-700 whitespace-normal break-words">{cvDocument.nombre_archivo}</span>
                       </div>
                       <div className="flex items-center gap-1 flex-shrink-0 ml-2">
                         <a
@@ -395,7 +395,7 @@ const PerfilModule = ({ currentUser, onUpdateUser, onNotify }) => {
               {(user.lineas_investigacion || []).map((linea, idx) => (
                 <div key={idx} className="flex items-center gap-2 p-2 bg-slate-50 rounded-lg border border-slate-100">
                   <Hash size={13} className="text-slate-400 flex-shrink-0" aria-hidden="true" />
-                  <span className="text-sm flex-1 min-w-0 truncate">{linea}</span>
+                  <span className="text-sm flex-1 min-w-0 whitespace-normal break-words">{linea}</span>
                   {editing && (
                     <button
                       onClick={() => setUser({ ...user, lineas_investigacion: user.lineas_investigacion.filter((_, i) => i !== idx) })}

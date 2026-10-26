@@ -884,7 +884,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight truncate">{user.nombre}</h2>
+                    <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">{user.nombre}</h2>
                     <Badge variant={user.is_active !== false ? "success" : "default"} className="font-black text-[9px] uppercase tracking-wider px-2.5 py-0.5">
                       {user.is_active !== false ? 'Verificado' : 'Inactivo'}
                     </Badge>
@@ -897,7 +897,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                       title="Haz clic para copiar correo"
                     >
                       <Mail size={13} className="text-slate-400 group-hover:text-emerald-600" />
-                      <span className="truncate max-w-[200px]">{user.email}</span>
+                      <span className="max-w-[200px]">{user.email}</span>
                       {copiedEmail ? (
                         <Check size={12} className="text-emerald-600 animate-bounce ml-0.5" />
                       ) : (
@@ -1183,7 +1183,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                           href={user.cv_lac_url} 
                           target="_blank" 
                           rel="noreferrer" 
-                          className="font-bold text-emerald-700 hover:underline inline-flex items-center gap-1 truncate text-sm"
+                          className="font-bold text-emerald-700 hover:underline inline-flex items-center gap-1 text-sm"
                         >
                           Ver Perfil <ExternalLink size={11} />
                         </a>
@@ -1317,7 +1317,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                         </div>
                         <p className="text-xs text-slate-500 mt-0.5">Hoja de vida MinCiencias</p>
                         {user.cv_lac_url ? (
-                          <p className="text-[10px] text-emerald-600 truncate mt-2 font-mono">{user.cv_lac_url}</p>
+                          <p className="text-[10px] text-emerald-600 mt-2 font-mono">{user.cv_lac_url}</p>
                         ) : (
                           <p className="text-[10px] text-slate-400 italic mt-2">Sin URL vinculada</p>
                         )}
@@ -1352,7 +1352,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                         </div>
                         <p className="text-xs text-slate-500 mt-0.5">Documento de identidad (PDF)</p>
                         {identityDoc ? (
-                          <p className="text-[10px] text-rose-600 truncate mt-2 font-mono">{identityDoc.nombre_archivo}</p>
+                          <p className="text-[10px] text-rose-600 mt-2 font-mono">{identityDoc.nombre_archivo}</p>
                         ) : (
                           <p className="text-[10px] text-slate-400 italic mt-2">Sin soporte digital</p>
                         )}

@@ -56,19 +56,19 @@ const SemilleroCard = ({
         )}
       </div>
 
-      <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mb-1.5 line-clamp-1">
+      <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mb-1.5">
         {semillero.nombre}
       </h3>
 
       {semillero.descripcion && (
-        <p className="text-xs text-slate-700 line-clamp-2 leading-relaxed mb-3 font-medium">
+        <p className="text-xs text-slate-700 leading-relaxed mb-3 font-medium">
           {semillero.descripcion}
         </p>
       )}
 
       {semillero.linea_investigacion && (
         <div className="mb-3">
-          <span className="text-[10px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-md inline-block max-w-full truncate">
+          <span className="text-[10px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-md inline-block max-w-full">
             📍 {semillero.linea_investigacion}
           </span>
         </div>

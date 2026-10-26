@@ -89,7 +89,7 @@ const FileUpload = ({
       {preview && (
         <div className="flex items-center gap-2 px-3 py-2 bg-emerald-50 rounded-lg border border-emerald-100">
           <FileText size={16} className="text-emerald-600 flex-shrink-0" aria-hidden="true" />
-          <span className="text-sm text-emerald-800 font-medium truncate flex-1">{preview.name}</span>
+          <span className="text-sm text-emerald-800 font-medium whitespace-normal break-words flex-1">{preview.name}</span>
           <CheckCircle2 size={16} className="text-emerald-600 flex-shrink-0" aria-hidden="true" />
           <button
             type="button"

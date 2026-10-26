@@ -288,12 +288,12 @@ const CronogramaModule = ({ currentUser, onNotify, initialAction, onActionHandle
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-black text-slate-900 text-base truncate">{e.titulo}</h3>
+                        <h3 className="font-black text-slate-900 text-base">{e.titulo}</h3>
                         <Badge variant="outline" className={`text-[10px] uppercase tracking-widest ${est.bg} ${est.color}`}>
                           {est.label}
                         </Badge>
                       </div>
-                      <p className="text-xs text-slate-700 line-clamp-2 mb-3 font-medium">{e.descripcion || 'Sin descripción detallada.'}</p>
+                      <p className="text-xs text-slate-700 mb-3 font-medium">{e.descripcion || 'Sin descripción detallada.'}</p>
                       
                       <div className="flex flex-wrap items-center gap-4 text-[11px] font-bold">
                         <span className="flex items-center gap-1 text-slate-700">

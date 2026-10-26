@@ -376,7 +376,7 @@ const Navbar = ({ currentUser, onLogout, onNavigate, onModuleAction, currentModu
                                   }`}>
                                     <Icon size={15} />
                                   </div>
-                                  <span className="truncate">{label}</span>
+                                  <span className="">{label}</span>
                                 </button>
                               );
                             })}
@@ -500,14 +500,14 @@ const Navbar = ({ currentUser, onLogout, onNavigate, onModuleAction, currentModu
                                 </div>
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center justify-between gap-1">
-                                    <p className={`text-xs font-black truncate ${!n.leida ? 'text-slate-950' : 'text-slate-800'}`}>
+                                    <p className={`text-xs font-black whitespace-normal break-words ${!n.leida ? 'text-slate-950' : 'text-slate-800'}`}>
                                       {n.titulo}
                                     </p>
                                     {!n.leida && (
                                       <span className="w-2 h-2 rounded-full bg-emerald-600 flex-shrink-0 animate-pulse" />
                                     )}
                                   </div>
-                                  <p className="text-[11px] text-slate-600 font-medium line-clamp-2 mt-0.5 leading-relaxed">
+                                  <p className="text-[11px] text-slate-600 font-medium mt-0.5 leading-relaxed">
                                     {n.mensaje || n.titulo}
                                   </p>
                                   <div className="flex items-center justify-between mt-2">
@@ -580,7 +580,7 @@ const Navbar = ({ currentUser, onLogout, onNavigate, onModuleAction, currentModu
             <button onClick={() => setMenuOpen(false)} className="absolute top-4 right-4 p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white hover:text-white transition-colors"><X size={18} /></button>
             <div className="relative z-10">
               <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-xl font-black text-emerald-800 shadow-xl mb-3">{(currentUser?.nombre || '?').charAt(0)}</div>
-              <h2 className="font-bold text-base leading-tight truncate text-white">{currentUser?.nombre}</h2>
+              <h2 className="font-bold text-base leading-tight text-white">{currentUser?.nombre}</h2>
               <p className="text-emerald-300 text-[11px] font-bold uppercase tracking-wider mt-0.5">
                 {getRoleLabel()}
               </p>
@@ -606,7 +606,7 @@ const Navbar = ({ currentUser, onLogout, onNavigate, onModuleAction, currentModu
                         <div className={`p-2 rounded-lg ${active ? 'bg-emerald-200 text-emerald-900' : 'bg-slate-100 text-slate-600'}`}>
                           <Icon size={18} />
                         </div>
-                        <span className="truncate">{label}</span>
+                        <span className="">{label}</span>
                       </button>
                     );
                   })}

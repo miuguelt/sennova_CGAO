@@ -149,10 +149,10 @@ export default function VincularInvestigadorModal({
                         {user.nombre?.charAt(0) || 'U'}
                       </div>
                       <div className="min-w-0">
-                        <p className={`text-xs font-bold truncate ${isSelected ? 'text-emerald-950' : 'text-slate-800'}`}>
+                        <p className={`text-xs font-bold whitespace-normal break-words ${isSelected ? 'text-emerald-950' : 'text-slate-800'}`}>
                           {user.nombre}
                         </p>
-                        <p className="text-[10px] text-slate-400 truncate">
+                        <p className="text-[10px] text-slate-400">
                           {user.email} {user.rol_sennova ? `• ${user.rol_sennova}` : ''}
                         </p>
                       </div>
@@ -217,10 +217,10 @@ export default function VincularInvestigadorModal({
                 {selectedUserObj.nombre?.charAt(0) || 'U'}
               </div>
               <div className="min-w-0 text-left">
-                <p className="text-xs font-bold text-emerald-950 truncate">
+                <p className="text-xs font-bold text-emerald-950">
                   {selectedUserObj.nombre}
                 </p>
-                <p className="text-[10px] text-emerald-700 font-medium truncate">
+                <p className="text-[10px] text-emerald-700 font-medium">
                   Se vinculará como <strong className="font-black">{rolEnProyecto}</strong> ({horasDedicadas}h/semana)
                 </p>
               </div>
