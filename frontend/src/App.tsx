@@ -31,7 +31,7 @@ import { canAccessModule, canStartModuleAction, canUseGlobalSearch, getHomeModul
 function AppContent() {
   const { currentUser, loading, login, register, logout, updateUser, apiError } = useAuth();
   const guard = useUnsavedChangesGuard();
-  const [currentView, setCurrentView] = useState('grupos');
+  const [currentView, setCurrentView] = useState(() => getHomeModule(currentUser?.rol));
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isQuickActionsOpen, setIsQuickActionsOpen] = useState(false);
   const [pendingAction, setPendingAction] = useState(null);
@@ -187,8 +187,9 @@ function AppContent() {
         onModuleAction={handleModuleAction}
         onLogout={() => guard.requestLeave(logout)}
         onOpenSearch={() => setIsSearchOpen(true)}
+        onOpenQuickActions={() => setIsQuickActionsOpen(true)}
       />
-      <main id="main-content" tabIndex={-1} className="w-full max-w-none mx-0 px-4 sm:px-6 lg:px-8 pt-24 pb-12 print:max-w-none print:p-0 print:m-0 print:pt-0">
+      <main id="main-content" tabIndex={-1} className="w-full max-w-none mx-0 px-4 sm:px-6 lg:px-8 pt-6 pb-12 print:max-w-none print:p-0 print:m-0 print:pt-0">
         <React.Fragment key={`view-${currentView}-${['grupos', 'proyectos', 'mis-proyectos'].includes(currentView) ? 'persistente' : dataVersion}`}>
           {renderView()}
         </React.Fragment>

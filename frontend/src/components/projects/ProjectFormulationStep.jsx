@@ -120,17 +120,13 @@ export default function ProjectFormulationStep({
       </div>
     </div>
     {didacticCard && (
-      <aside role="region" aria-label="Orientación didáctica institucional" className="formulation-didactic-card rounded-2xl border border-emerald-200/90 bg-emerald-50/70 p-4 text-emerald-950 mb-4 shadow-sm">
-        <div className="flex items-start gap-3">
-          <div className="p-2 rounded-xl bg-emerald-100 text-emerald-800 shrink-0 mt-0.5">
-            <GraduationCap size={18} aria-hidden="true" />
-          </div>
-          <div className="space-y-1">
-            <h5 className="font-semibold text-sm text-emerald-900 leading-snug">{didacticCard.titulo}</h5>
-            <p className="text-xs text-emerald-900/90 leading-relaxed">{didacticCard.texto}</p>
-          </div>
-        </div>
-      </aside>
+      <details role="region" aria-label="Orientación didáctica institucional" className="formulation-didactic-card rounded-2xl border border-emerald-200/90 bg-emerald-50/70 px-4 py-2 text-emerald-950 shadow-sm">
+        <summary className="min-h-[40px] cursor-pointer flex items-center gap-2.5 text-sm font-semibold text-emerald-900 select-none">
+          <GraduationCap size={17} className="text-emerald-800 shrink-0" aria-hidden="true" />
+          <span>{didacticCard.titulo}</span>
+        </summary>
+        <p className="pb-2 pl-7 text-xs text-emerald-900/90 leading-relaxed">{didacticCard.texto}</p>
+      </details>
     )}
     {!step.bloques?.length && step.proposito && <p className="formulation-writing-instruction">{step.proposito}</p>}
     {step.advertencias?.length > 0 && <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">

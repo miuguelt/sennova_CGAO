@@ -99,6 +99,10 @@ export default forwardRef(function ProjectFormulationWizard({
     if (busy || saving || !activeStep) return;
     if (await saveSource(activeStep.fuente)) selectStep(ruta.pasos[currentStepIndex + 1].id);
   };
+  const activeStepDirty = activeStep?.fuente === 'proyecto' ? projectDirty : activeStep?.fuente === 'comunes' ? dirty.comunes : activeStep?.fuente === 'formulacion' ? dirty.formulacion_proyecto : hasUnsavedChanges;
+  const saveBadgeLabel = busy || saving
+    ? 'Guardando borrador...'
+    : (hasUnsavedChanges || projectDirty ? 'Cambios pendientes por guardar' : 'Borrador guardado');
   if (!ruta || !activeStep) return null;
   return <section aria-label="Asistente de formulación de proyectos" className="formulation-workspace space-y-4">
     <div className="formulation-toolbar formulation-toolbar--compact">
@@ -110,17 +114,17 @@ export default forwardRef(function ProjectFormulationWizard({
           {busy || saving ? (
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
               <Loader2 className="animate-spin" size={14} aria-hidden="true" />
-              Guardando borrador...
+              {saveBadgeLabel}
             </span>
           ) : hasUnsavedChanges || projectDirty ? (
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
               <AlertCircle size={14} aria-hidden="true" />
-              Cambios pendientes por guardar
+              {saveBadgeLabel}
             </span>
           ) : (
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
               <CheckCircle2 size={14} aria-hidden="true" />
-              Borrador guardado
+              {saveBadgeLabel}
             </span>
           )}
         </div>
@@ -149,11 +153,16 @@ export default forwardRef(function ProjectFormulationWizard({
       onProjectChange={handleProjectFieldChange} onCommonChange={(field, value) => onChange('comunes', field, value)} onDraftChange={(field, value) => onChange('formulacion_proyecto', field, value)}
       onSaveProject={handleSaveProject} onSaveCommon={saveCommon} onSaveDraft={saveDraft}
       onGenerate={onGenerate} onDownload={onDownload} onNotify={onNotify} />
-    <div className="formulation-bottom-actions">
-      <button type="button" disabled={currentStepIndex === 0 || saving} onClick={() => selectStep(ruta.pasos[currentStepIndex - 1].id)} className={documentationButtonClass}><ChevronLeft size={17} aria-hidden="true" />Paso anterior</button>
-      <span>Paso {currentStepIndex + 1} de {ruta.pasos.length}</span>
-      {canEdit && currentStepIndex < ruta.pasos.length - 1 && <button type="button" disabled={busy || saving} onClick={saveAndContinue} className={documentationButtonClass + ' documentation-save-button'}>{saving ? 'Guardando…' : 'Guardar y continuar'}</button>}
-      <button type="button" disabled={currentStepIndex === ruta.pasos.length - 1 || saving} onClick={() => selectStep(ruta.pasos[currentStepIndex + 1].id)} className={documentationButtonClass}>Siguiente paso<ChevronRight size={17} aria-hidden="true" /></button>
+    <div className="space-y-2">
+      <p className="text-xs text-slate-600 text-center">
+        Puedes cambiar de paso sin perder tu edición en esta pantalla; guarda para registrar los cambios en el servidor.
+      </p>
+      <div className="formulation-bottom-actions">
+        <button type="button" disabled={currentStepIndex === 0 || saving} onClick={() => selectStep(ruta.pasos[currentStepIndex - 1].id)} className={documentationButtonClass}><ChevronLeft size={17} aria-hidden="true" />Paso anterior</button>
+        <span>Paso {currentStepIndex + 1} de {ruta.pasos.length}</span>
+        {canEdit && currentStepIndex < ruta.pasos.length - 1 && <button type="button" disabled={busy || saving} onClick={saveAndContinue} className={documentationButtonClass + ' documentation-save-button'}>{saving ? 'Guardando…' : 'Guardar y continuar'}</button>}
+        <button type="button" disabled={currentStepIndex === ruta.pasos.length - 1 || saving} onClick={() => selectStep(ruta.pasos[currentStepIndex + 1].id)} title={activeStepDirty ? 'Avanzar al siguiente paso sin guardar todavía' : 'Ir al siguiente paso'} className={documentationButtonClass}>Siguiente paso<ChevronRight size={17} aria-hidden="true" /></button>
+      </div>
     </div>
     <ProjectFormulationNavigation open={dialog === 'route'} route={ruta} activeStepId={activeStep.id} onSelect={selectStep} onClose={closeDialog} />
     <Modal isOpen={dialog === 'upload'} onClose={closeDialog} title="Cargar formato Word" variant="clean" size="xl" className="documentation-dialog"

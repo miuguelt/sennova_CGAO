@@ -111,6 +111,11 @@ export default function ProjectEvidenceFile({ projectId, currentUser, onNotify, 
       <div className="space-y-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 sm:p-5">
         <h3 className="flex items-center gap-2 text-lg font-bold text-emerald-950"><FolderOpen size={22} aria-hidden="true" />Expediente del proyecto</h3>
         <p className="w-full text-sm leading-relaxed text-emerald-950">Consulte los requisitos de las seis etapas, adjunte sus soportes y descargue el expediente. Construya y genere los documentos desde la sección Documentación.</p>
+        <ol aria-label="Flujo sugerido del expediente" className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-semibold text-emerald-950">
+          <li className="rounded-xl border border-emerald-200 bg-white/80 px-3 py-2">1. Completa tus borradores en Documentación</li>
+          <li className="rounded-xl border border-emerald-200 bg-white/80 px-3 py-2">2. Adjunta soportes o importa un paquete ZIP</li>
+          <li className="rounded-xl border border-emerald-200 bg-white/80 px-3 py-2">3. Descarga el expediente consolidado</li>
+        </ol>
         {data && <>
           <p className="w-full text-sm font-semibold text-emerald-950">{data.completo ? 'Expediente completo' : 'Expediente en construcción'} · {data.porcentaje_completitud}% de requisitos cumplidos.</p>
           <progress aria-label="Completitud del expediente" aria-valuenow={data.porcentaje_completitud} max="100" value={data.porcentaje_completitud} className="h-3 w-full accent-emerald-700" />

@@ -4,7 +4,7 @@ import {
   Calendar, Award, FileText, Settings, Menu, Bell,
   User, LogOut, Lightbulb, Search, Command, X,
   Home, Briefcase, Book, Shield, MessageSquare,
-  ChevronDown, ArrowRight, CheckCheck
+  ChevronDown, ArrowRight, CheckCheck, Zap
 } from 'lucide-react';
 import { NotificacionesAPI } from '@/api/notificaciones';
 import { MensajesAPI } from '@/api/mensajes';
@@ -17,7 +17,7 @@ const PRIORIDAD_CLASS = {
   alta:    'bg-amber-100 text-amber-700',
 };
 
-const Navbar = ({ currentUser, onLogout, onNavigate, onModuleAction, currentModule, onOpenSearch }) => {
+const Navbar = ({ currentUser, onLogout, onNavigate, onModuleAction, currentModule, onOpenSearch, onOpenQuickActions }) => {
   const [menuOpen, setMenuOpen]                           = useState(false);
   const [notificacionesPendientes, setNotificacionesPendientes] = useState(0);
   const [mensajesPendientes, setMensajesPendientes]       = useState(0);
@@ -73,11 +73,23 @@ const Navbar = ({ currentUser, onLogout, onNavigate, onModuleAction, currentModu
   }, [showNotificaciones, menuOpen]);
 
   useEffect(() => {
+    const onKeydown = (e) => {
+      if (e.key !== 'Escape') return;
+      if (activeDropdown) setActiveDropdown(null);
+      if (showNotificaciones) setShowNotificaciones(false);
+      if (menuOpen) setMenuOpen(false);
+    };
+    document.addEventListener('keydown', onKeydown);
+    return () => document.removeEventListener('keydown', onKeydown);
+  }, [activeDropdown, showNotificaciones, menuOpen]);
+
+  useEffect(() => {
     if (menuOpen) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
     }
+    return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
 
   const handleDropdownEnter = (label) => {
@@ -288,6 +300,7 @@ const Navbar = ({ currentUser, onLogout, onNavigate, onModuleAction, currentModu
     switch (currentUser?.rol) {
       case 'admin': return 'Líder SENNOVA';
       case 'aprendiz': return 'Aprendiz Semillerista';
+      case 'instructor': return 'Instructor';
       default: return 'Investigador SENNOVA';
     }
   };
@@ -318,6 +331,26 @@ const Navbar = ({ currentUser, onLogout, onNavigate, onModuleAction, currentModu
                 {menuGroups.map((group) => {
                   const hasActive = isModuleInGroup(group);
                   const isOpen = activeDropdown === group.label;
+                  if (group.items.length === 1) {
+                    const { id, label, icon: Icon } = group.items[0];
+                    const active = currentModule === id;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        aria-current={active ? 'page' : undefined}
+                        onClick={() => onNavigate(id)}
+                        className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
+                          active
+                            ? 'bg-emerald-50 text-emerald-800 font-black ring-1 ring-emerald-300'
+                            : 'text-slate-700 font-bold hover:text-slate-950 hover:bg-slate-100'
+                        }`}
+                      >
+                        <Icon size={15} aria-hidden="true" />
+                        <span>{label}</span>
+                      </button>
+                    );
+                  }
                   return (
                     <div 
                       key={group.label} 
@@ -338,6 +371,7 @@ const Navbar = ({ currentUser, onLogout, onNavigate, onModuleAction, currentModu
                         <span>{group.label}</span>
                         <ChevronDown 
                           size={14} 
+                          aria-hidden="true"
                           className={`transition-transform duration-200 ${
                             isOpen ? 'rotate-180 text-emerald-700' : 'text-slate-500 group-hover/btn:text-slate-800'
                           }`} 
@@ -346,8 +380,9 @@ const Navbar = ({ currentUser, onLogout, onNavigate, onModuleAction, currentModu
 
                       {/* Dropdown Container with Hover Bridge */}
                       <div 
+                        aria-hidden={!isOpen}
                         className={`absolute top-full left-0 pt-1.5 w-64 z-50 transition-all duration-200 origin-top-left ${
-                          isOpen ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto' : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
+                          isOpen ? 'visible opacity-100 scale-100 translate-y-0 pointer-events-auto' : 'invisible opacity-0 scale-95 -translate-y-2 pointer-events-none'
                         }`}
                       >
                         <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200/80 p-2 ring-1 ring-slate-900/5 max-h-[85vh] overflow-y-auto scrollbar-thin">
@@ -361,6 +396,9 @@ const Navbar = ({ currentUser, onLogout, onNavigate, onModuleAction, currentModu
                               return (
                                 <button 
                                   key={id} 
+                                  type="button"
+                                  tabIndex={isOpen ? 0 : -1}
+                                  aria-current={active ? 'page' : undefined}
                                   onClick={() => { onNavigate(id); setActiveDropdown(null); }} 
                                   title={label}
                                   className={`w-full group/item flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-left transition-all ${
@@ -374,7 +412,7 @@ const Navbar = ({ currentUser, onLogout, onNavigate, onModuleAction, currentModu
                                       ? 'bg-white/20 text-white' 
                                       : 'bg-slate-100 text-slate-700 group-hover/item:bg-emerald-100 group-hover/item:text-emerald-800'
                                   }`}>
-                                    <Icon size={15} />
+                                    <Icon size={15} aria-hidden="true" />
                                   </div>
                                   <span className="">{label}</span>
                                 </button>
@@ -411,6 +449,18 @@ const Navbar = ({ currentUser, onLogout, onNavigate, onModuleAction, currentModu
                 >
                   <Search size={20} aria-hidden="true" />
                 </button>}
+
+                {onOpenQuickActions && (
+                  <button
+                    type="button"
+                    onClick={onOpenQuickActions}
+                    className="p-2.5 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                    title="Acciones rápidas (Ctrl+J)"
+                    aria-label="Acciones rápidas"
+                  >
+                    <Zap size={20} aria-hidden="true" />
+                  </button>
+                )}
                 
                 {/* Botón de Mensajes con Badge */}
                 <button
@@ -624,13 +674,13 @@ const Navbar = ({ currentUser, onLogout, onNavigate, onModuleAction, currentModu
       </div>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-[55] px-2 py-1.5 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.05)] flex items-center justify-around">
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-[55] px-2 py-1.5 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.05)] flex items-center justify-around" aria-label="Navegación móvil">
         {bottomNavItems.map(({ id, label, icon: Icon, badge, isToggle }) => {
           const active = isToggle ? menuOpen : currentModule === id;
-          const handleClick = () => { if (isToggle) setMenuOpen(!menuOpen); else if (id === 'notificaciones') handleToggleNotificaciones(); else onNavigate(id); };
+          const handleClick = () => { if (isToggle) setMenuOpen(!menuOpen); else onNavigate(id); };
           return (
-            <button key={id} onClick={handleClick} className={`relative flex flex-col items-center gap-1 p-2 rounded-xl transition-all flex-1 max-w-[70px] ${active ? 'text-emerald-800' : 'text-slate-600 hover:text-slate-900'}`}>
-              <div className={`transition-transform duration-200 ${active ? 'scale-110' : 'scale-100'}`}><Icon size={22} strokeWidth={active ? 2.5 : 2} /></div>
+            <button key={id} type="button" aria-current={!isToggle && active ? 'page' : undefined} onClick={handleClick} className={`relative flex flex-col items-center gap-1 p-2 rounded-xl transition-all flex-1 max-w-[70px] ${active ? 'text-emerald-800' : 'text-slate-600 hover:text-slate-900'}`}>
+              <div className={`transition-transform duration-200 ${active ? 'scale-110' : 'scale-100'}`}><Icon size={22} strokeWidth={active ? 2.5 : 2} aria-hidden="true" /></div>
               <span className={`text-[10px] font-bold tracking-tight transition-colors ${active ? 'text-emerald-900 font-black' : 'text-slate-600'}`}>{label}</span>
               {badge > 0 && <span className="absolute top-1.5 right-4 min-w-[15px] h-[15px] bg-rose-600 text-white text-[10px] font-black rounded-full flex items-center justify-center border-2 border-white leading-none">{badge > 9 ? '!' : badge}</span>}
               {active && !isToggle && <div className="absolute -bottom-1.5 w-1 h-1 bg-emerald-700 rounded-full shadow-[0_0_8px_rgba(5,150,105,0.6)]" />}

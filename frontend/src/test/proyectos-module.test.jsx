@@ -551,13 +551,14 @@ describe('ProyectosModule', () => {
     expect(within(detail).queryByText(/Reportes de gestión del proyecto/i)).not.toBeInTheDocument();
   });
 
-  it('opens guided methodology from the project detail header action', async () => {
+  it('opens guided methodology from the project detail documentation tab without duplicate header action', async () => {
     render(<ProyectosModule currentUser={mockUser} onNotify={vi.fn()} />);
     await waitFor(() => expect(screen.getByText('SENNOVA Core')).toBeInTheDocument());
     fireEvent.click(screen.getByText('SENNOVA Core'));
 
     const detail = await screen.findByRole('dialog');
-    fireEvent.click(within(detail).getByRole('button', { name: /^Documentación/i }));
+    expect(within(detail).queryByRole('button', { name: /^Documentación/i })).not.toBeInTheDocument();
+    fireEvent.click(within(detail).getByRole('tab', { name: /^Documentación$/i }));
 
     expect(await within(detail).findByText('Construye la documentación de tu proyecto')).toBeInTheDocument();
   });

@@ -110,6 +110,14 @@ export default function ProjectFileImport({ projectId, projectName, maxPeriods, 
     } finally { if (active.current) setBusy(''); }
   }
 
+  const currentStep = success ? 4 : result ? 3 : files.length > 0 ? 2 : 1;
+  const importSteps = [
+    { id: 1, label: '1. Seleccionar' },
+    { id: 2, label: '2. Analizar' },
+    { id: 3, label: '3. Revisar' },
+    { id: 4, label: '4. Guardar' },
+  ];
+
   return (
     <section aria-label="Importar archivos al proyecto" className="min-w-0 space-y-4 rounded-2xl border border-emerald-200 bg-white p-4 shadow-sm sm:p-5">
       <div className="flex min-w-0 items-start gap-3">
@@ -119,6 +127,27 @@ export default function ProjectFileImport({ projectId, projectName, maxPeriods, 
           <p className="w-full text-sm font-semibold text-emerald-900 [overflow-wrap:anywhere]">Proyecto de destino: {projectName || projectId}</p>
         </div>
       </div>
+      <ol aria-label="Pasos de importación" className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-semibold">
+        {importSteps.map(step => {
+          const isCurrent = step.id === currentStep;
+          const isDone = step.id < currentStep || Boolean(success);
+          return (
+            <li
+              key={step.id}
+              aria-current={isCurrent ? 'step' : undefined}
+              className={`rounded-xl border px-3 py-2 text-center transition-colors ${
+                isCurrent
+                  ? 'border-emerald-400 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-300'
+                  : isDone
+                  ? 'border-emerald-200 bg-emerald-50/50 text-emerald-800'
+                  : 'border-slate-200 bg-slate-50 text-slate-600'
+              }`}
+            >
+              {step.label}
+            </li>
+          );
+        })}
+      </ol>
       <p className="w-full text-sm leading-relaxed text-slate-700">Cargue un ZIP con las carpetas del proyecto o seleccione archivos individuales. El sistema conservará los originales y propondrá los datos que reconozca en los formatos compatibles. Revise los resultados antes de guardarlos en este proyecto.</p>
       <label className="block space-y-2 text-sm font-semibold text-slate-800">ZIP o archivos individuales
         <input ref={inputRef} type="file" multiple accept={`.zip,.${importExtensions.join(',.')}`} disabled={Boolean(busy)} onChange={changeFiles} className={importFieldClass} />

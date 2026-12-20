@@ -187,11 +187,7 @@ describe('comportamientos pendientes del Navbar', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Mensajes' }));
     expect(onNavigate).toHaveBeenCalledWith('mensajes');
-    await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: /Notif\./ }));
-      await Promise.resolve();
-      await Promise.resolve();
-    });
-    expect(screen.getByText('Alerta realtime')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: /Notif\./ }));
+    expect(onNavigate).toHaveBeenCalledWith('notificaciones');
   });
 });

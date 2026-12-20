@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Plus, Search, FolderOpen, X, Users, Calendar, Trash2,
-  DollarSign, ChevronRight, Clock, Send, CheckCircle2, AlertCircle, User, Loader2,
+  DollarSign, ChevronRight, ChevronLeft, Clock, Send, CheckCircle2, AlertCircle, User, Loader2,
   LayoutGrid, List as ListIcon, MoreVertical, Edit2, Filter, ArrowRight, Award, FileText,
   MapPin, Package, Settings, Zap, Target, Clock3, CheckCircle, ShieldCheck, Check, Trophy,
   Sparkles, GraduationCap, Info, Activity
@@ -30,6 +30,7 @@ import Drawer from '../ui/Drawer';
 import ScrollableTabs from '../ui/ScrollableTabs';
 import ConfirmDialog from '../ui/ConfirmDialog';
 import EmptyState from '../ui/EmptyState';
+import ErrorBanner from '../ui/ErrorBanner';
 import useClickOutside from '../../hooks/useClickOutside';
 import { PDFGenerator } from '../../utils/pdfGenerator';
 import ProyectoEquipoTab from './ProyectoEquipoTab';
@@ -146,6 +147,7 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
   const [semilleros,       setSemilleros]       = useState([]);
   const [grupos,           setGrupos]           = useState([]);
   const [loading,          setLoading]          = useState(true);
+  const [loadError,        setLoadError]        = useState('');
   const [viewMode,         setViewMode]         = useState('kanban');
   const [showLiquidation,  setShowLiquidation]  = useState(false);
   const [liqChecklist,     setLiqChecklist]     = useState(null);
@@ -246,6 +248,7 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
 
   const loadData = async (showLoading = false) => {
     if (showLoading) setLoading(true);
+    setLoadError('');
     try {
       const [p, u, r, s, c, g] = await Promise.all([
         ProyectosAPI.list(),
@@ -270,6 +273,7 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
       });
     } catch (err) {
       console.error(err);
+      setLoadError(err?.message || 'No fue posible cargar la lista de proyectos. Verifica tu conexión e intenta de nuevo.');
     } finally {
       if (showLoading) setLoading(false);
     }
@@ -703,6 +707,15 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
         </div>
       </div>
 
+      {loadError && (
+        <ErrorBanner
+          title="No fue posible cargar los proyectos"
+          message={loadError}
+          onRetry={() => loadData(true)}
+          variant="danger"
+        />
+      )}
+
       {/* ── Retos Pool ── */}
       {isPoolVisible && (
         <div className="bg-amber-50 p-4 rounded-2xl border border-amber-100 animate-fadeIn">
@@ -1014,20 +1027,10 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => setActiveTab('guia')}
-                className="h-8 px-2.5 sm:px-3 text-[11px] font-black text-emerald-800 bg-emerald-50/80 hover:bg-emerald-100 border-emerald-300 shadow-sm flex items-center gap-1.5"
-              >
-                <Sparkles size={13} className="text-emerald-700" />
-                <span className="hidden sm:inline">Documentación</span>
-                <span className="sm:hidden">Guía</span>
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
                 onClick={() => handleOpenElaboracionDiagnostic(selectedProyecto)}
-                className="h-8 px-2.5 sm:px-3 text-[11px] font-black text-slate-700 bg-white hover:bg-slate-50 border-slate-200 shadow-sm flex items-center gap-1.5"
+                className="h-8 px-2.5 sm:px-3 text-xs font-bold text-slate-700 bg-white hover:bg-slate-50 border-slate-200 shadow-sm flex items-center gap-1.5"
               >
-                <Sparkles size={13} className="text-emerald-600" />
+                <Sparkles size={13} className="text-emerald-600" aria-hidden="true" />
                 <span className="hidden sm:inline">Diagnóstico</span> Elaboración
               </Button>
               <Button
@@ -1156,35 +1159,40 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                       );
                     })()}
                   </div>
-                  <div className="flex flex-wrap gap-2 pt-2 mb-8">
-                    <Button variant="outline" size="sm" className="h-8 text-[10px] font-black uppercase tracking-widest" onClick={handleGenerateCronograma}>
-                      <Calendar size={12} className="mr-1.5" /> Generar Cronograma
-                    </Button>
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      className="h-8 text-[10px] font-black uppercase tracking-widest border-emerald-200 text-emerald-700 hover:bg-emerald-50"
-                      onClick={async () => {
-                        try {
-                          await PDFGenerator.generateProjectPDF(selectedProyecto, teamMembers);
-                          onNotify?.('Ficha técnica exportada correctamente', 'success');
-                        } catch (err) {
-                          onNotify?.('Error al generar PDF: ' + err.message, 'error');
-                        }
-                      }}
-                    >
-                      <FileText size={12} className="mr-1.5" /> Ficha Técnica PDF
-                    </Button>
-                    {isOwnerOrAdmin(selectedProyecto) && (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="h-8 text-[10px] font-black uppercase tracking-widest"
-                        onClick={handleGenerateCertificates}
-                      >
-                        <Award size={12} className="mr-1.5" /> Certificados del Equipo
+                  <div className="space-y-2 pt-2 mb-8">
+                    <div className="flex flex-wrap gap-2">
+                      <Button variant="outline" size="sm" className="h-8 text-xs font-bold" onClick={handleGenerateCronograma}>
+                        <Calendar size={13} className="mr-1.5" aria-hidden="true" /> Generar Cronograma
                       </Button>
-                    )}
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="h-8 text-xs font-bold border-emerald-200 text-emerald-700 hover:bg-emerald-50"
+                        onClick={async () => {
+                          try {
+                            await PDFGenerator.generateProjectPDF(selectedProyecto, teamMembers);
+                            onNotify?.('Ficha técnica exportada correctamente', 'success');
+                          } catch (err) {
+                            onNotify?.('Error al generar PDF: ' + err.message, 'error');
+                          }
+                        }}
+                      >
+                        <FileText size={13} className="mr-1.5" aria-hidden="true" /> Ficha Técnica PDF
+                      </Button>
+                      {isOwnerOrAdmin(selectedProyecto) && (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="h-8 text-xs font-bold"
+                          onClick={handleGenerateCertificates}
+                        >
+                          <Award size={13} className="mr-1.5" aria-hidden="true" /> Certificados del Equipo
+                        </Button>
+                      )}
+                    </div>
+                    <p className="text-xs text-slate-600">
+                      Genera la plantilla base del cronograma, descarga la ficha técnica en PDF o emite certificados de participación para los integrantes del equipo.
+                    </p>
                   </div>
                 </section>
 
@@ -1286,9 +1294,20 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
       </Drawer>
 
       {/* ── Create / Edit Form Modal (Estandarizado en Pila) ── */}
+      {(() => {
+        const formSteps = ['basic', 'tech', 'budget'];
+        const formStepIndex = Math.max(0, formSteps.indexOf(formTab));
+        const missingRequired = [
+          !formData.nombre?.trim() && 'Nombre del proyecto',
+          !formData.semillero_id && 'Semillero de investigación',
+          !formData.investigador_responsable_id && 'Investigador responsable',
+        ].filter(Boolean);
+        const canSubmitProject = missingRequired.length === 0 && !isSavingProject;
+        const closeProjectForm = () => { setShowForm(false); setIsEditing(false); setFormulationFile(null); setFormData(EMPTY_FORM); };
+        return (
       <Modal
         isOpen={showForm}
-        onClose={() => { setShowForm(false); setIsEditing(false); setFormulationFile(null); setFormData(EMPTY_FORM); }}
+        onClose={closeProjectForm}
         closeOnEsc={!isSavingProject}
         closeOnBackdrop={!isSavingProject}
         showCloseButton={!isSavingProject}
@@ -1296,29 +1315,55 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
         variant="emerald"
         icon={isEditing ? Edit2 : Plus}
         title={isEditing ? 'Editar Proyecto' : 'Iniciar Proyecto'}
-        subtitle={isEditing ? `Actualizando ${formData.codigo_sgps || 'Proyecto'}` : 'Formulación técnica'}
+        subtitle={isEditing ? `Actualizando ${formData.codigo_sgps || 'Proyecto'}` : `Paso ${formStepIndex + 1} de 3 · Formulación técnica`}
         footer={
-          <>
-            <Button variant="secondary" onClick={() => { setShowForm(false); setIsEditing(false); setFormulationFile(null); setFormData(EMPTY_FORM); }} disabled={isSavingProject} className="w-full sm:w-auto justify-center">Cancelar</Button>
-            <Button variant="sena" onClick={handleSave} disabled={!formData.nombre?.trim() || !formData.semillero_id || !formData.investigador_responsable_id || isSavingProject} className="w-full sm:w-auto justify-center shadow-lg shadow-emerald-200">
-              {isSavingProject ? <><Loader2 size={14} className="mr-2 animate-spin" /> Guardando…</> : (isEditing ? 'Guardar Cambios' : 'Crear Proyecto')}
-            </Button>
-          </>
+          <div className="flex flex-col gap-2 w-full">
+            {missingRequired.length > 0 && (
+              <p role="status" className="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+                Para {isEditing ? 'guardar los cambios' : 'crear el proyecto'}, completa: {missingRequired.join(', ')}.
+              </p>
+            )}
+            <div className="flex flex-wrap items-center justify-between gap-2 w-full">
+              <div className="flex items-center gap-2">
+                <Button variant="secondary" onClick={closeProjectForm} disabled={isSavingProject} className="justify-center">Cancelar</Button>
+                {formStepIndex > 0 && (
+                  <Button variant="outline" onClick={() => setFormTab(formSteps[formStepIndex - 1])} disabled={isSavingProject} className="justify-center gap-1">
+                    <ChevronLeft size={15} aria-hidden="true" /> Anterior
+                  </Button>
+                )}
+              </div>
+              <div className="flex items-center gap-2">
+                {formStepIndex < formSteps.length - 1 && (
+                  <Button variant="outline" onClick={() => setFormTab(formSteps[formStepIndex + 1])} disabled={isSavingProject} className="justify-center gap-1">
+                    Siguiente <ChevronRight size={15} aria-hidden="true" />
+                  </Button>
+                )}
+                <Button variant="sena" onClick={handleSave} disabled={!canSubmitProject} loading={isSavingProject} className="justify-center shadow-lg shadow-emerald-200">
+                  {isSavingProject ? 'Guardando…' : (isEditing ? 'Guardar Cambios' : 'Crear Proyecto')}
+                </Button>
+              </div>
+            </div>
+          </div>
         }
       >
         <div className="space-y-6">
-          <ScrollableTabs
-            tabs={[
-              { id: 'basic', label: 'Básicos', icon: FileText },
-              { id: 'tech', label: 'Técnicos', icon: Target },
-              { id: 'budget', label: 'Finanzas', icon: DollarSign },
-            ]}
-            activeTab={formTab}
-            onTabChange={setFormTab}
-            variant="sena"
-            size="sm"
-            ariaLabel="Secciones del formulario de proyecto"
-          />
+          <div className="space-y-2">
+            <p className="text-xs font-semibold text-slate-600">
+              Paso {formStepIndex + 1} de 3: {formTab === 'basic' ? 'Datos básicos y vinculación' : formTab === 'tech' ? 'Alcance y objetivos' : 'Presupuesto estimado'}
+            </p>
+            <ScrollableTabs
+              tabs={[
+                { id: 'basic', label: '1. Básicos', icon: FileText },
+                { id: 'tech', label: '2. Técnicos', icon: Target },
+                { id: 'budget', label: '3. Finanzas', icon: DollarSign },
+              ]}
+              activeTab={formTab}
+              onTabChange={setFormTab}
+              variant="sena"
+              size="sm"
+              ariaLabel="Secciones del formulario de proyecto"
+            />
+          </div>
           {!isEditing && formTab === 'basic' && (
             <ProjectFormulationImport onAnalysis={handleFormulationAnalysis} onFileChange={setFormulationFile} />
           )}
@@ -1391,13 +1436,19 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                     ]}
                     disabled={!formData.semillero_id}
                   />
+                  {!formData.semillero_id && (
+                    <p className="mt-1 text-xs text-slate-600">
+                      Selecciona primero un semillero de investigación para listar sus investigadores.
+                    </p>
+                  )}
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:col-span-2">
                   <div className="space-y-1">
-                    <label className="text-xs font-bold text-slate-700 ml-1 flex items-center gap-1.5">
-                      <Calendar size={12} className="text-emerald-500" /> Año Inicio
+                    <label htmlFor="project-year-start" className="text-xs font-bold text-slate-700 ml-1 flex items-center gap-1.5">
+                      <Calendar size={12} className="text-emerald-600" aria-hidden="true" /> Año Inicio
                     </label>
                     <input
+                      id="project-year-start"
                       type="number"
                       value={formData.año}
                       onChange={patch('año')}
@@ -1405,10 +1456,11 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-xs font-bold text-slate-700 ml-1 flex items-center gap-1.5">
-                      <Calendar size={12} className="text-slate-500" /> Año Fin
+                    <label htmlFor="project-year-end" className="text-xs font-bold text-slate-700 ml-1 flex items-center gap-1.5">
+                      <Calendar size={12} className="text-slate-600" aria-hidden="true" /> Año Fin
                     </label>
                     <input
+                      id="project-year-end"
                       type="number"
                       value={formData.año_fin}
                       onChange={patch('año_fin')}
@@ -1526,25 +1578,25 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {RUBROS.map(r => (
-                  <div key={r.id} className="p-4 bg-white border border-slate-100 rounded-2xl shadow-sm hover:border-emerald-200 transition-all group">
-                    <label className="text-[10px] font-black text-slate-400 uppercase mb-3 flex items-center gap-2 group-hover:text-emerald-600 transition-colors">
-                      <r.icon size={12} className={r.color} /> {r.label}
+                  <div key={r.id} className="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm hover:border-emerald-300 transition-all group">
+                    <label className="text-xs font-bold text-slate-700 uppercase mb-3 flex items-center gap-2 group-hover:text-emerald-700 transition-colors">
+                      <r.icon size={13} className={r.color} aria-hidden="true" /> {r.label}
                     </label>
                     <div className="relative">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 font-bold">$</span>
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600 font-bold" aria-hidden="true">$</span>
                       <input
                         type="number"
                         value={formData.presupuesto_detallado[r.id]}
                         onChange={(e) => updateRubro(r.id, e.target.value)}
-                        className="w-full pl-7 pr-3 py-2 bg-slate-50 border border-transparent rounded-xl text-sm focus:bg-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 outline-none transition-all font-black tabular-nums text-slate-700"
+                        className="w-full pl-7 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 outline-none transition-all font-black tabular-nums text-slate-800"
                       />
                     </div>
                   </div>
                 ))}
               </div>
-              <div className="p-4 bg-amber-50 rounded-2xl border border-amber-100 flex gap-3">
-                <AlertCircle size={18} className="text-amber-500 shrink-0 mt-0.5" />
-                <p className="text-[10px] text-amber-700 font-medium leading-relaxed">
+              <div className="p-4 bg-amber-50 rounded-2xl border border-amber-200 flex gap-3">
+                <AlertCircle size={18} className="text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
+                <p className="text-xs text-amber-900 font-medium leading-relaxed">
                   Asegúrate de que los valores coincidan con los rubros aprobados en el Plan de Adquisiciones institucional.
                 </p>
               </div>
@@ -1552,6 +1604,8 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
           )}
         </div>
       </Modal>
+        );
+      })()}
 
       {/* ── Liquidation Checklist Modal (Estandarizado en Pila) ── */}
       <Modal
