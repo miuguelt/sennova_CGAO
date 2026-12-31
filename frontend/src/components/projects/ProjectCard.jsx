@@ -47,7 +47,7 @@ const ProjectCard = ({ proyecto: p, isDragging, onDragStart, onDragEnd, onClick,
         {isMenuOpen && (
           <div className="absolute right-0 mt-2 w-60 bg-white/95 backdrop-blur-md rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.15)] border border-white/20 z-[60] py-2 animate-in fade-in zoom-in slide-in-from-top-2 duration-200 ring-1 ring-slate-900/5">
             <div className="px-3 py-2 mb-1 border-b border-slate-50">
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Acciones del Proyecto</p>
+              <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide">Acciones del Proyecto</p>
             </div>
             <button
               onClick={(e) => { e.stopPropagation(); onElaboracion(p); }}

@@ -64,7 +64,7 @@ export default function ProyectoEquipoTab({
       {/* ── Header de Sección ── */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-100">
         <div>
-          <h3 className="text-xs font-black text-slate-800 uppercase tracking-wider flex items-center gap-2">
+          <h3 className="text-xs font-semibold text-slate-800 uppercase tracking-normal flex items-center gap-2">
             <Users size={16} className="text-emerald-600" />
             Equipo del proyecto
           </h3>
@@ -93,7 +93,7 @@ export default function ProyectoEquipoTab({
       </div>
 
       <div className="rounded-xl border border-emerald-100 bg-emerald-50/60 px-4 py-3">
-        <p className="text-[10px] font-black uppercase tracking-wide text-emerald-800">Investigador responsable</p>
+        <p className="text-[10px] font-semibold uppercase tracking-wide text-emerald-800">Investigador responsable</p>
         <p className="mt-0.5 text-sm font-bold text-slate-900">{proyecto?.owner?.nombre || 'Pendiente de asignación'}</p>
       </div>
 
@@ -117,7 +117,7 @@ export default function ProyectoEquipoTab({
               className="p-4 bg-white rounded-2xl border border-slate-100 hover:border-emerald-200/80 shadow-sm transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100/60 text-emerald-800 flex items-center justify-center font-black text-sm shrink-0 border border-emerald-200/50 shadow-sm">
+                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100/60 text-emerald-800 flex items-center justify-center font-semibold text-sm shrink-0 border border-emerald-200/50 shadow-sm">
                   {initials}
                 </div>
                 <div className="min-w-0">
@@ -223,7 +223,7 @@ export default function ProyectoEquipoTab({
               <AlertCircle size={24} />
             </div>
             <div>
-              <h4 id="confirm-remove-title" className="text-sm font-black text-slate-900">
+              <h4 id="confirm-remove-title" className="text-sm font-semibold text-slate-900">
                 ¿Desvincular Investigador?
               </h4>
               <p className="text-xs text-slate-500 mt-1">

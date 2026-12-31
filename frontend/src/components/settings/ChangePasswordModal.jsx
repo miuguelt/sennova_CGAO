@@ -92,7 +92,7 @@ const ChangePasswordModal = ({ isOpen, onClose, onNotify }) => {
         <button
           type="button"
           onClick={() => setShowPassword(p => !p)}
-          className="text-[10px] font-black text-indigo-600 hover:text-indigo-800 uppercase tracking-widest flex items-center gap-1.5"
+          className="text-[10px] font-semibold text-indigo-600 hover:text-indigo-800 uppercase tracking-wide flex items-center gap-1.5"
         >
           {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
           {showPassword ? 'Ocultar contraseñas' : 'Mostrar contraseñas'}

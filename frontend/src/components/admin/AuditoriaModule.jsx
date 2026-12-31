@@ -57,18 +57,18 @@ const AuditoriaModule = ({ onNotify }) => {
 
   const getMethodBadge = (method) => {
     switch (method) {
-      case 'POST': return <Badge variant="success" className="font-black text-[9px] px-1.5">POST</Badge>;
-      case 'PUT': return <Badge variant="warning" className="font-black text-[9px] px-1.5">PUT</Badge>;
-      case 'DELETE': return <Badge variant="destructive" className="font-black text-[9px] px-1.5">DEL</Badge>;
-      case 'PATCH': return <Badge variant="indigo" className="font-black text-[9px] px-1.5">PATCH</Badge>;
-      default: return <Badge variant="default" className="font-black text-[9px] px-1.5">{method}</Badge>;
+      case 'POST': return <Badge variant="success" className="font-semibold text-[9px] px-1.5">POST</Badge>;
+      case 'PUT': return <Badge variant="warning" className="font-semibold text-[9px] px-1.5">PUT</Badge>;
+      case 'DELETE': return <Badge variant="destructive" className="font-semibold text-[9px] px-1.5">DEL</Badge>;
+      case 'PATCH': return <Badge variant="indigo" className="font-semibold text-[9px] px-1.5">PATCH</Badge>;
+      default: return <Badge variant="default" className="font-semibold text-[9px] px-1.5">{method}</Badge>;
     }
   };
 
   const getStatusBadge = (code) => {
-    if (code >= 200 && code < 300) return <span className="text-emerald-700 font-black">{code}</span>;
-    if (code >= 400) return <span className="text-rose-700 font-black">{code}</span>;
-    return <span className="text-amber-800 font-black">{code}</span>;
+    if (code >= 200 && code < 300) return <span className="text-emerald-700 font-semibold">{code}</span>;
+    if (code >= 400) return <span className="text-rose-700 font-semibold">{code}</span>;
+    return <span className="text-amber-800 font-semibold">{code}</span>;
   };
 
   const handleExport = () => {
@@ -116,7 +116,7 @@ const AuditoriaModule = ({ onNotify }) => {
               <Shield size={32} className="text-slate-950 hidden md:block" />
             </div>
             <div>
-              <h1 className="text-xl md:text-3xl font-black tracking-tight text-white">Centro de Control y Auditoría</h1>
+              <h1 className="text-xl md:text-3xl font-semibold tracking-tight text-white">Centro de Control y Auditoría</h1>
               <p className="text-slate-200 text-xs md:text-sm font-semibold flex items-center gap-2 mt-1">
                 <Terminal size={14} className="hidden sm:block text-emerald-400" /> Monitorización en tiempo real del ecosistema
               </p>
@@ -144,15 +144,15 @@ const AuditoriaModule = ({ onNotify }) => {
             { label: 'Tasa de Error', value: `${stats?.tasa_error !== undefined ? stats.tasa_error.toFixed(2) : '0.0'}%`, valueCls: stats?.tasa_error > 5 ? 'text-rose-300' : 'text-emerald-300' },
           ].map(s => (
             <div key={s.label} className="space-y-1">
-              <p className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-300">{s.label}</p>
-              <p className={`text-xl md:text-2xl font-black text-white ${s.valueCls || ''}`}>{s.value}</p>
+              <p className="text-[9px] md:text-[10px] font-semibold uppercase tracking-wide text-slate-300">{s.label}</p>
+              <p className={`text-xl md:text-2xl font-semibold text-white ${s.valueCls || ''}`}>{s.value}</p>
             </div>
           ))}
           <div className="space-y-1 col-span-1">
-            <p className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-300">Sistema</p>
+            <p className="text-[9px] md:text-[10px] font-semibold uppercase tracking-wide text-slate-300">Sistema</p>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <p className="text-sm font-black text-emerald-300 uppercase tracking-tighter">Operativo</p>
+              <p className="text-sm font-semibold text-emerald-300 uppercase tracking-tighter">Operativo</p>
             </div>
           </div>
         </div>
@@ -165,13 +165,13 @@ const AuditoriaModule = ({ onNotify }) => {
             <div className="flex p-1 bg-slate-100 rounded-2xl w-full sm:w-auto border border-slate-200">
               <button 
                 onClick={() => setActiveTab('actividades')}
-                className={`flex-1 sm:px-6 flex items-center justify-center gap-2 py-2.5 rounded-xl text-[9px] md:text-[10px] font-black uppercase tracking-widest transition-all ${activeTab === 'actividades' ? 'bg-white text-emerald-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:text-slate-950'}`}
+                className={`flex-1 sm:px-6 flex items-center justify-center gap-2 py-2.5 rounded-xl text-[9px] md:text-[10px] font-semibold uppercase tracking-wide transition-all ${activeTab === 'actividades' ? 'bg-white text-emerald-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:text-slate-950'}`}
               >
                 <Activity size={14} /> Actividades
               </button>
               <button 
                 onClick={() => setActiveTab('técnicos')}
-                className={`flex-1 sm:px-6 flex items-center justify-center gap-2 py-2.5 rounded-xl text-[9px] md:text-[10px] font-black uppercase tracking-widest transition-all ${activeTab === 'técnicos' ? 'bg-white text-emerald-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:text-slate-950'}`}
+                className={`flex-1 sm:px-6 flex items-center justify-center gap-2 py-2.5 rounded-xl text-[9px] md:text-[10px] font-semibold uppercase tracking-wide transition-all ${activeTab === 'técnicos' ? 'bg-white text-emerald-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:text-slate-950'}`}
               >
                 <Terminal size={14} /> Logs Técnicos
               </button>
@@ -198,20 +198,20 @@ const AuditoriaModule = ({ onNotify }) => {
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="bg-slate-50/80 border-b border-slate-200">
-                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-slate-700">Usuario</th>
+                        <th className="px-6 py-4 text-[10px] font-semibold uppercase tracking-wide text-slate-700">Usuario</th>
                         {activeTab === 'actividades' ? (
                           <>
-                            <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-slate-700">Acción</th>
-                            <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-slate-700">Descripción</th>
+                            <th className="px-6 py-4 text-[10px] font-semibold uppercase tracking-wide text-slate-700">Acción</th>
+                            <th className="px-6 py-4 text-[10px] font-semibold uppercase tracking-wide text-slate-700">Descripción</th>
                           </>
                         ) : (
                           <>
-                            <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-slate-700">Método / Ruta</th>
-                            <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-slate-700">Status</th>
+                            <th className="px-6 py-4 text-[10px] font-semibold uppercase tracking-wide text-slate-700">Método / Ruta</th>
+                            <th className="px-6 py-4 text-[10px] font-semibold uppercase tracking-wide text-slate-700">Status</th>
                           </>
                         )}
-                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-slate-700">Origen</th>
-                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-slate-700 text-right">Fecha</th>
+                        <th className="px-6 py-4 text-[10px] font-semibold uppercase tracking-wide text-slate-700">Origen</th>
+                        <th className="px-6 py-4 text-[10px] font-semibold uppercase tracking-wide text-slate-700 text-right">Fecha</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -226,7 +226,7 @@ const AuditoriaModule = ({ onNotify }) => {
                           <tr key={`${item.id}-${idx}`} className="hover:bg-slate-50/80 transition-colors group">
                             <td className="px-6 py-4">
                               <div className="flex items-center gap-3">
-                                <div className={`shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-black ${idx % 2 === 0 ? 'bg-indigo-100 text-indigo-900' : 'bg-emerald-100 text-emerald-900'}`}>
+                                <div className={`shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-semibold ${idx % 2 === 0 ? 'bg-indigo-100 text-indigo-900' : 'bg-emerald-100 text-emerald-900'}`}>
                                   {item.user_nombre?.charAt(0) || '?'}
                                 </div>
                                 <span className="text-sm font-bold text-slate-900 max-w-[120px]">{item.user_nombre}</span>
@@ -235,7 +235,7 @@ const AuditoriaModule = ({ onNotify }) => {
                             {activeTab === 'actividades' ? (
                               <>
                                 <td className="px-6 py-4">
-                                  <Badge variant="outline" className="border-slate-300 text-[9px] font-black uppercase text-slate-800">{item.tipo_accion}</Badge>
+                                  <Badge variant="outline" className="border-slate-300 text-[9px] font-semibold uppercase text-slate-800">{item.tipo_accion}</Badge>
                                 </td>
                                 <td className="px-6 py-4">
                                   <p className="text-xs text-slate-700 font-medium" title={item.descripcion}>{item.descripcion}</p>
@@ -264,7 +264,7 @@ const AuditoriaModule = ({ onNotify }) => {
                                 <span className="text-xs font-bold text-slate-900">
                                   {item.created_at ? format(new Date(item.created_at), 'dd MMM, yyyy', { locale: es }) : 'N/A'}
                                 </span>
-                                <span className="text-[9px] text-slate-500 font-black uppercase tracking-tighter">
+                                <span className="text-[9px] text-slate-500 font-semibold uppercase tracking-tighter">
                                   {item.created_at ? format(new Date(item.created_at), 'HH:mm:ss') : 'N/A'}
                                 </span>
                               </div>
@@ -287,17 +287,17 @@ const AuditoriaModule = ({ onNotify }) => {
                   <Card key={`${item.id}-${idx}`} className="p-5 border-0 shadow-md bg-white space-y-4">
                     <div className="flex justify-between items-start">
                       <div className="flex items-center gap-3">
-                        <div className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-xs font-black ${idx % 2 === 0 ? 'bg-indigo-100 text-indigo-900' : 'bg-emerald-100 text-emerald-900'}`}>
+                        <div className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-xs font-semibold ${idx % 2 === 0 ? 'bg-indigo-100 text-indigo-900' : 'bg-emerald-100 text-emerald-900'}`}>
                           {item.user_nombre?.charAt(0) || '?'}
                         </div>
                         <div>
-                          <p className="text-sm font-black text-slate-900 leading-tight">{item.user_nombre}</p>
-                          <div className="flex items-center gap-2 mt-1 text-slate-600 text-[10px] font-bold uppercase tracking-widest">
+                          <p className="text-sm font-semibold text-slate-900 leading-tight">{item.user_nombre}</p>
+                          <div className="flex items-center gap-2 mt-1 text-slate-600 text-[10px] font-bold uppercase tracking-wide">
                             <Clock size={10} /> {item.created_at ? format(new Date(item.created_at), 'HH:mm:ss') : 'N/A'}
                           </div>
                         </div>
                       </div>
-                      <Badge variant="outline" className="border-slate-300 text-[9px] font-black text-slate-800">
+                      <Badge variant="outline" className="border-slate-300 text-[9px] font-semibold text-slate-800">
                         {activeTab === 'actividades' ? item.tipo_accion : item.method}
                       </Badge>
                     </div>
@@ -308,13 +308,13 @@ const AuditoriaModule = ({ onNotify }) => {
                       </p>
                       {activeTab === 'técnicos' && (
                         <div className="mt-2 pt-2 border-t border-slate-200 flex justify-between items-center">
-                          <span className="text-[10px] font-black uppercase text-slate-700">Response Code</span>
+                          <span className="text-[10px] font-semibold uppercase text-slate-700">Response Code</span>
                           {getStatusBadge(item.status_code)}
                         </div>
                       )}
                     </div>
 
-                    <div className="flex justify-between items-center text-[10px] font-black text-slate-600 uppercase tracking-widest pt-1">
+                    <div className="flex justify-between items-center text-[10px] font-semibold text-slate-600 uppercase tracking-wide pt-1">
                       <div className="flex items-center gap-1.5">
                         <Globe size={12} /> {item.ip_address || '0.0.0.0'}
                       </div>
@@ -332,7 +332,7 @@ const AuditoriaModule = ({ onNotify }) => {
                 <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4 border border-slate-200">
                   <Database size={32} className="text-slate-400" />
                 </div>
-                <h3 className="text-slate-900 font-black">No se encontraron registros</h3>
+                <h3 className="text-slate-900 font-semibold">No se encontraron registros</h3>
                 <p className="text-slate-600 text-sm font-semibold">
                   {searchTerm ? 'Ajusta los términos de búsqueda.' : 'No hay registros para la vista seleccionada.'}
                 </p>
@@ -346,11 +346,11 @@ const AuditoriaModule = ({ onNotify }) => {
           <Card className="p-6 border-0 shadow-lg bg-emerald-700 text-white relative overflow-hidden">
             <BarChart3 className="absolute bottom-0 right-0 -mb-6 -mr-6 w-32 h-32 opacity-15 rotate-12" />
             <div className="relative z-10">
-              <h3 className="text-[10px] font-black uppercase tracking-widest text-emerald-100">Distribución de Actividad</h3>
+              <h3 className="text-[10px] font-semibold uppercase tracking-wide text-emerald-100">Distribución de Actividad</h3>
               <div className="mt-6 space-y-4">
                 {stats?.actividades_resumen && Object.entries(stats.actividades_resumen).map(([tipo, count]) => (
                   <div key={tipo} className="space-y-1.5">
-                    <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-tighter">
+                    <div className="flex justify-between items-center text-[10px] font-semibold uppercase tracking-tighter">
                       <span className="max-w-[180px]">{tipo.replace('_', ' ')}</span>
                       <span>{count}</span>
                     </div>

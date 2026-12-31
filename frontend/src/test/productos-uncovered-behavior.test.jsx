@@ -215,15 +215,15 @@ describe('comportamientos pendientes de productos e innovación', () => {
   it('cierra la importación desde su ventana y limpia resultados, y descarta diálogos de confirmación', async () => {
     await renderLoaded();
     fireEvent.click(screen.getByRole('button', { name: 'Importar CVLAC' }));
-    let importDialog = screen.getByRole('dialog', { name: 'Importar desde CVLaC' });
+    let importDialog = screen.getByRole('dialog', { name: 'Importar desde CvLAC' });
     fireEvent.change(within(importDialog).getByLabelText('URL de CVLAC'), { target: { value: 'https://cvlac.example/investigadora' } });
     fireEvent.click(within(importDialog).getByRole('button', { name: 'Iniciar Sincronización' }));
     expect(await within(importDialog).findByText('Sincronización Exitosa')).toBeVisible();
     fireEvent.click(within(importDialog).getByRole('button', { name: 'Cerrar modal' }));
-    expect(screen.queryByRole('dialog', { name: 'Importar desde CVLaC' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: 'Importar desde CvLAC' })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Importar CVLAC' }));
-    importDialog = screen.getByRole('dialog', { name: 'Importar desde CVLaC' });
+    importDialog = screen.getByRole('dialog', { name: 'Importar desde CvLAC' });
     expect(within(importDialog).queryByText('Sincronización Exitosa')).not.toBeInTheDocument();
     expect(within(importDialog).getByLabelText('URL de CVLAC')).toHaveValue('https://cvlac.example/investigadora');
     fireEvent.click(within(importDialog).getByRole('button', { name: 'Cancelar' }));

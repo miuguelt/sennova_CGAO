@@ -65,8 +65,8 @@ const StatCard = ({ label, value, icon: Icon, colorCls, bgCls }) => (
         <Icon size={22} />
       </div>
       <div>
-        <p className="text-[10px] font-black uppercase tracking-widest text-slate-700">{label}</p>
-        <p className="text-2xl font-black text-slate-900 tabular-nums">{value}</p>
+        <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-700">{label}</p>
+        <p className="text-2xl font-semibold text-slate-900 tabular-nums">{value}</p>
       </div>
     </div>
   </Card>
@@ -501,7 +501,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
               <GraduationCap size={32} />
             </div>
             <div>
-              <h1 className="text-3xl font-black text-slate-900 tracking-tight">Semilleros de Investigación</h1>
+              <h1 className="text-3xl font-semibold text-slate-900 tracking-tight">Semilleros de Investigación</h1>
               <p className="text-slate-500 font-medium mt-1">Dinamizando el relevo generacional de la ciencia CGAO.</p>
             </div>
           </div>
@@ -510,7 +510,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
               <Button 
                 variant="ghost" 
                 size="sm" 
-                className={`text-[10px] font-black uppercase tracking-widest ${isGroupPoolVisible ? 'bg-indigo-100 text-indigo-700' : 'text-slate-400'}`}
+                className={`text-[10px] font-semibold uppercase tracking-wide ${isGroupPoolVisible ? 'bg-indigo-100 text-indigo-700' : 'text-slate-400'}`}
                 onClick={() => setIsGroupPoolVisible(!isGroupPoolVisible)}
               >
                 <Layers size={14} className="mr-1.5" /> Pool Grupos
@@ -527,7 +527,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
       {isGroupPoolVisible && (
         <div className="bg-indigo-50 p-4 rounded-2xl border border-indigo-100 animate-fadeIn">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-[10px] font-black text-indigo-800 uppercase tracking-widest flex items-center gap-2">
+            <p className="text-[10px] font-semibold text-indigo-800 uppercase tracking-wide flex items-center gap-2">
               <Layers size={14} /> Grupos de Investigación Disponibles
             </p>
             <span className="text-[9px] text-indigo-600 font-bold uppercase italic">Arrastra un grupo hacia un semillero para vincularlo</span>
@@ -573,7 +573,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
           <Button variant="outline" className="border-slate-200 bg-white" onClick={() => setShowAdvancedFilters(prev => !prev)} aria-expanded={showAdvancedFilters}>
             <Filter size={18} className="mr-2" /> Filtros Avanzados
             {estadoFilter || lineaFilter ? (
-              <span className="ml-2 min-w-[18px] h-[18px] px-1 bg-emerald-600 text-white text-[10px] font-black rounded-full flex items-center justify-center">
+              <span className="ml-2 min-w-[18px] h-[18px] px-1 bg-emerald-600 text-white text-[10px] font-semibold rounded-full flex items-center justify-center">
                 {[estadoFilter, lineaFilter].filter(Boolean).length}
               </span>
             ) : null}
@@ -583,7 +583,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
         {showAdvancedFilters && (
           <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-4 p-4 bg-white rounded-xl border border-slate-200 animate-fadeIn">
             <div className="flex-1 space-y-1.5">
-              <label htmlFor="semillero-estado-filter" className="text-[10px] font-black text-slate-600 uppercase tracking-widest">Estado</label>
+              <label htmlFor="semillero-estado-filter" className="text-[10px] font-semibold text-slate-600 uppercase tracking-wide">Estado</label>
               <select
                 id="semillero-estado-filter"
                 value={estadoFilter}
@@ -595,7 +595,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
               </select>
             </div>
             <div className="flex-1 space-y-1.5">
-              <label htmlFor="semillero-linea-filter" className="text-[10px] font-black text-slate-600 uppercase tracking-widest">Línea de Investigación</label>
+              <label htmlFor="semillero-linea-filter" className="text-[10px] font-semibold text-slate-600 uppercase tracking-wide">Línea de Investigación</label>
               <select
                 id="semillero-linea-filter"
                 value={lineaFilter}
@@ -649,7 +649,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
               canManageMembers={currentUser?.rol === 'admin' || (Boolean(currentUser?.id) && String(s.owner_id) === String(currentUser.id))}
             />
             {dragOverSemilleroId === s.id && (
-              <div className="mt-2 px-3 py-1.5 bg-emerald-600 text-white text-[9px] font-black uppercase tracking-widest text-center rounded-lg animate-pulse">
+              <div className="mt-2 px-3 py-1.5 bg-emerald-600 text-white text-[9px] font-semibold uppercase tracking-wide text-center rounded-lg animate-pulse">
                 Soltar para vincular al Semillero
               </div>
             )}
@@ -701,13 +701,13 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
         {selectedSemillero && activeTab === 'info' && (
           <div className="space-y-8 animate-fadeIn">
             <section>
-              <h3 className="text-[10px] font-black text-slate-700 uppercase tracking-widest mb-4 flex items-center gap-2">
+              <h3 className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide mb-4 flex items-center gap-2">
                 <Info size={14} className="text-emerald-600" /> Descripción y Línea
               </h3>
               <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200 text-slate-800 leading-relaxed text-sm font-medium">
                 {selectedSemillero.descripcion || 'Sin descripción técnica disponible.'}
                 <div className="mt-4 pt-4 border-t border-slate-200">
-                  <p className="text-[10px] font-black text-emerald-800 uppercase mb-1">Línea de Investigación</p>
+                  <p className="text-[10px] font-semibold text-emerald-800 uppercase mb-1">Línea de Investigación</p>
                   <p className="font-bold text-slate-900">{selectedSemillero.linea_investigacion || 'No definida'}</p>
                 </div>
               </div>
@@ -715,16 +715,16 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
 
             <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
-                <p className="text-[10px] font-black text-slate-700 uppercase mb-2">Grupo Matriz</p>
-                <p className="font-black text-slate-900 text-sm">{selectedSemillero.grupo_nombre || selectedSemillero.grupo?.nombre || 'No asignado'}</p>
+                <p className="text-[10px] font-semibold text-slate-700 uppercase mb-2">Grupo Matriz</p>
+                <p className="font-semibold text-slate-900 text-sm">{selectedSemillero.grupo_nombre || selectedSemillero.grupo?.nombre || 'No asignado'}</p>
               </div>
               <div className="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
-                <p className="text-[10px] font-black text-slate-700 uppercase mb-2">Aprendices</p>
+                <p className="text-[10px] font-semibold text-slate-700 uppercase mb-2">Aprendices</p>
                 <div className="flex items-center justify-between">
-                  <p className="font-black text-emerald-800 text-xl">{aprendices.length || selectedSemillero.total_aprendices || 0}</p>
+                  <p className="font-semibold text-emerald-800 text-xl">{aprendices.length || selectedSemillero.total_aprendices || 0}</p>
                   <button 
                     onClick={() => { setActiveTab('aprendices'); loadSemilleroMembers(selectedSemillero.id); }} 
-                    className="text-[10px] font-black text-indigo-700 hover:underline uppercase"
+                    className="text-[10px] font-semibold text-indigo-700 hover:underline uppercase"
                   >
                     Ver Todos
                   </button>
@@ -733,15 +733,15 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
             </section>
 
             <section>
-              <h3 className="text-[10px] font-black text-slate-700 uppercase tracking-widest mb-4 flex items-center gap-2">
+              <h3 className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide mb-4 flex items-center gap-2">
                 <TrendingUp size={14} className="text-emerald-600" /> Dedicación Semanal
               </h3>
               <div className="flex items-center justify-between p-5 bg-amber-50 rounded-2xl border border-amber-200">
                 <div className="flex items-center gap-4">
                   <div className="p-3 bg-amber-100 text-amber-800 rounded-xl"><Clock size={20} /></div>
                   <div>
-                    <p className="text-xl font-black text-slate-900">{selectedSemillero.horas_dedicadas || 0} Horas</p>
-                    <p className="text-[10px] font-black text-amber-800 uppercase">Tiempo de formación activa</p>
+                    <p className="text-xl font-semibold text-slate-900">{selectedSemillero.horas_dedicadas || 0} Horas</p>
+                    <p className="text-[10px] font-semibold text-amber-800 uppercase">Tiempo de formación activa</p>
                   </div>
                 </div>
               </div>
@@ -752,7 +752,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
         {selectedSemillero && activeTab === 'stats' && (
           <div className="space-y-10 animate-fadeIn">
             <section>
-              <h3 className="text-[10px] font-black text-slate-700 uppercase tracking-widest mb-6 flex items-center gap-2">
+              <h3 className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide mb-6 flex items-center gap-2">
                 <PieChart size={14} className="text-indigo-600" /> Logros del Semillero
               </h3>
               {loadingStats ? (
@@ -780,7 +780,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
             </section>
 
             <section>
-              <h3 className="text-[10px] font-black text-slate-700 uppercase tracking-widest mb-6 flex items-center gap-2">
+              <h3 className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide mb-6 flex items-center gap-2">
                 <BarChart3 size={14} className="text-emerald-600" /> Evolución de la Comunidad
               </h3>
               <div className="h-56 bg-slate-50 rounded-2xl p-6 border border-slate-200">
@@ -803,7 +803,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
             <div className="p-5 bg-emerald-50 rounded-2xl border border-emerald-100 flex gap-4">
               <Award className="text-emerald-600 shrink-0" size={24} />
               <p className="text-xs text-emerald-800 font-medium leading-relaxed">
-                Este semillero cuenta actualmente con <strong className="font-black">{aprendices.length} aprendices vinculados</strong> y <strong className="font-black">{investigadores.length} investigadores</strong>, adscrito al grupo {selectedSemillero?.grupo?.nombre || 'General CGAO'}.
+                Este semillero cuenta actualmente con <strong className="font-semibold">{aprendices.length} aprendices vinculados</strong> y <strong className="font-semibold">{investigadores.length} investigadores</strong>, adscrito al grupo {selectedSemillero?.grupo?.nombre || 'General CGAO'}.
               </p>
             </div>
           </div>
@@ -820,7 +820,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
               >
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <p className={`text-xs font-black uppercase tracking-widest flex items-center gap-2 ${isApprenticeTab ? 'text-indigo-900' : 'text-emerald-900'}`}>
+                    <p className={`text-xs font-semibold uppercase tracking-wide flex items-center gap-2 ${isApprenticeTab ? 'text-indigo-900' : 'text-emerald-900'}`}>
                       {isApprenticeTab ? <GraduationCap size={16} /> : <Shield size={16} />} Vincular {isApprenticeTab ? 'aprendiz' : 'investigador'} existente
                     </p>
                     <p className="mt-1 text-xs text-slate-600">Selecciona una persona del directorio CGAO.</p>
@@ -863,12 +863,12 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
 
             {activeTab === 'aprendices' ? (
               <div className="space-y-4">
-                <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                <h4 className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide flex items-center gap-2">
                   <GraduationCap size={14} className="text-indigo-500" /> Aprendices Vinculados ({aprendices.length})
                 </h4>
                 {aprendices.length === 0 ? (
                   <div className="p-8 bg-slate-50/50 rounded-[2rem] border-2 border-dashed border-slate-100 text-center">
-                    <p className="text-[10px] text-slate-400 font-black uppercase">Sin aprendices</p>
+                    <p className="text-[10px] text-slate-400 font-semibold uppercase">Sin aprendices</p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 gap-3">
@@ -879,11 +879,11 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
                         className={`group flex items-center justify-between p-4 bg-white border border-slate-100 rounded-3xl transition-all shadow-sm ${currentUser?.rol === 'aprendiz' ? 'cursor-default' : 'hover:border-indigo-300 hover:bg-indigo-50/30 cursor-pointer'}`}
                       >
                         <div className="flex items-center gap-4 min-w-0">
-                          <div className="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-black shrink-0 group-hover:scale-105 transition-transform">
+                          <div className="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-semibold shrink-0 group-hover:scale-105 transition-transform">
                             {(a.nombre || '?').charAt(0)}
                           </div>
                           <div className="min-w-0">
-                            <p className="text-sm font-black text-slate-900 group-hover:text-indigo-700 transition-colors flex items-center gap-1.5">
+                            <p className="text-sm font-semibold text-slate-900 group-hover:text-indigo-700 transition-colors flex items-center gap-1.5">
                               {a.nombre}
                               {currentUser?.rol !== 'aprendiz' && <ChevronRight size={14} className="text-slate-300 group-hover:text-indigo-500 opacity-0 group-hover:opacity-100 transition-all shrink-0" />}
                             </p>
@@ -921,12 +921,12 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
               </div>
             ) : (
               <div className="space-y-4">
-                <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                <h4 className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide flex items-center gap-2">
                   <Shield size={14} className="text-emerald-500" /> Investigadores ({investigadores.length})
                 </h4>
                 {investigadores.length === 0 ? (
                   <div className="p-8 bg-slate-50/50 rounded-[2rem] border-2 border-dashed border-slate-100 text-center">
-                    <p className="text-[10px] text-slate-400 font-black uppercase">Sin investigadores</p>
+                    <p className="text-[10px] text-slate-400 font-semibold uppercase">Sin investigadores</p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 gap-3">
@@ -937,11 +937,11 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
                         className={`group flex items-center justify-between p-4 bg-white border border-slate-100 rounded-3xl transition-all shadow-sm ${currentUser?.rol === 'aprendiz' ? 'cursor-default' : 'hover:border-emerald-300 hover:bg-emerald-50/30 cursor-pointer'}`}
                       >
                         <div className="flex items-center gap-4 min-w-0">
-                          <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-black shrink-0 group-hover:scale-105 transition-transform">
+                          <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-semibold shrink-0 group-hover:scale-105 transition-transform">
                             {(inv.nombre || '?').charAt(0)}
                           </div>
                           <div className="min-w-0">
-                            <p className="text-sm font-black text-slate-900 group-hover:text-emerald-700 transition-colors flex items-center gap-1.5">
+                            <p className="text-sm font-semibold text-slate-900 group-hover:text-emerald-700 transition-colors flex items-center gap-1.5">
                               {inv.nombre}
                               {currentUser?.rol !== 'aprendiz' && <ChevronRight size={14} className="text-slate-300 group-hover:text-emerald-500 opacity-0 group-hover:opacity-100 transition-all shrink-0" />}
                             </p>
@@ -979,7 +979,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
                 onDrop={(e) => handleDrop(e, selectedSemillero)}
               >
                 <div className="flex items-center justify-between mb-3">
-                  <p className="text-[10px] font-black text-slate-700 uppercase tracking-widest flex items-center gap-2">
+                  <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide flex items-center gap-2">
                     <Target size={14} className="text-emerald-600" /> Vincular / Mover Proyecto a este Semillero
                   </p>
                   <span className="text-[10px] text-slate-500 font-bold">
@@ -1025,7 +1025,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
             )}
 
             <section>
-              <h3 className="text-[10px] font-black text-slate-700 uppercase tracking-widest mb-4 flex items-center gap-2">
+              <h3 className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide mb-4 flex items-center gap-2">
                 <Target size={14} className="text-indigo-600" /> Proyectos Vinculados ({proyectos.filter(p => String(p.semillero_id) === String(selectedSemillero?.id)).length})
               </h3>
               {proyectos.filter(p => String(p.semillero_id) === String(selectedSemillero?.id)).length === 0 ? (
@@ -1045,7 +1045,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
                           </span>
                           <span className="text-[10px] font-bold text-slate-500">• Estado: {p.estado}</span>
                         </div>
-                        <p className="text-sm font-black text-slate-900">{p.nombre_corto || p.nombre}</p>
+                        <p className="text-sm font-semibold text-slate-900">{p.nombre_corto || p.nombre}</p>
                         <p className="text-xs text-slate-500 font-medium">Presupuesto: ${(p.presupuesto_total || 0).toLocaleString('es-CO')}</p>
                       </div>
 
@@ -1058,7 +1058,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
                               setProjectToMove(p);
                               setShowMoveProjectModal(true);
                             }}
-                            className="flex items-center gap-1.5 px-2.5 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-xl text-[11px] font-black transition-colors"
+                            className="flex items-center gap-1.5 px-2.5 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-xl text-[11px] font-semibold transition-colors"
                             title="Mover proyecto a otro semillero"
                           >
                             <ArrowRightLeft size={13} />

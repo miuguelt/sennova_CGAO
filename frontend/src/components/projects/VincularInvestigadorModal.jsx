@@ -76,7 +76,7 @@ export default function VincularInvestigadorModal({
               <UserPlus size={18} className="text-white" />
             </div>
             <div>
-              <h4 id="modal-add-member-title" className="text-sm font-black tracking-wide">
+              <h4 id="modal-add-member-title" className="text-sm font-semibold tracking-wide">
                 Vincular persona al equipo
               </h4>
               <p className="text-[11px] text-emerald-100">
@@ -143,7 +143,7 @@ export default function VincularInvestigadorModal({
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-black text-xs shrink-0 ${
+                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-semibold text-xs shrink-0 ${
                         isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'
                       }`}>
                         {user.nombre?.charAt(0) || 'U'}
@@ -213,7 +213,7 @@ export default function VincularInvestigadorModal({
           {/* Preview del Usuario Seleccionado */}
           {selectedUserObj && (
             <div className="p-3.5 bg-emerald-50/50 rounded-2xl border border-emerald-200/60 flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-black text-xs shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-semibold text-xs shrink-0">
                 {selectedUserObj.nombre?.charAt(0) || 'U'}
               </div>
               <div className="min-w-0 text-left">
@@ -221,7 +221,7 @@ export default function VincularInvestigadorModal({
                   {selectedUserObj.nombre}
                 </p>
                 <p className="text-[10px] text-emerald-700 font-medium">
-                  Se vinculará como <strong className="font-black">{rolEnProyecto}</strong> ({horasDedicadas}h/semana)
+                  Se vinculará como <strong className="font-semibold">{rolEnProyecto}</strong> ({horasDedicadas}h/semana)
                 </p>
               </div>
             </div>

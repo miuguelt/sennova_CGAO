@@ -223,7 +223,7 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
               <ShieldCheck size={14} className="text-emerald-400" />
               <span>SENA CGAO • Repositorio Institucional & Normatividad CTeI</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
               Repositorio documental SENNOVA
             </h1>
             <p className="text-slate-300 text-sm sm:text-base font-normal leading-relaxed">
@@ -235,13 +235,13 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <div className="flex items-center gap-4 px-6 py-3.5 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10 shadow-inner">
               <div className="text-center">
-                <p className="text-[10px] font-black text-emerald-300 uppercase tracking-widest">Evidencias</p>
-                <p className="text-2xl font-black text-white">{stats.totalDocs}</p>
+                <p className="text-[10px] font-semibold text-emerald-300 uppercase tracking-wide">Evidencias</p>
+                <p className="text-2xl font-semibold text-white">{stats.totalDocs}</p>
               </div>
               <div className="w-px h-8 bg-white/15" />
               <div className="text-center">
-                <p className="text-[10px] font-black text-emerald-300 uppercase tracking-widest">Proyectos</p>
-                <p className="text-2xl font-black text-white">{proyectos.length}</p>
+                <p className="text-[10px] font-semibold text-emerald-300 uppercase tracking-wide">Proyectos</p>
+                <p className="text-2xl font-semibold text-white">{proyectos.length}</p>
               </div>
             </div>
             
@@ -271,7 +271,7 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
         >
           <ShieldCheck size={16} />
           <span>Bóveda de Evidencias CGAO</span>
-          <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${activeTab === 'boveda' ? 'bg-emerald-500 text-white' : 'bg-slate-300 text-slate-700'}`}>
+          <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${activeTab === 'boveda' ? 'bg-emerald-500 text-white' : 'bg-slate-300 text-slate-700'}`}>
             {documents.length}
           </span>
         </button>
@@ -379,7 +379,7 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
                       <div className="h-28 bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center relative overflow-hidden border-b border-slate-100">
                         <FileIcon type={doc.content_type || doc.nombre_archivo} size={40} />
                         <div className="absolute top-2.5 right-2.5">
-                          <Badge variant="outline" className="text-[9px] font-black uppercase py-0.5 px-2 bg-white shadow-sm border-slate-300 text-slate-800">
+                          <Badge variant="outline" className="text-[9px] font-semibold uppercase py-0.5 px-2 bg-white shadow-sm border-slate-300 text-slate-800">
                             {doc.tipo ? doc.tipo.replace('_', ' ') : 'ARCHIVO'}
                           </Badge>
                         </div>
@@ -412,7 +412,7 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
                     </div>
 
                     <div className="px-5 pb-5 pt-2 border-t border-slate-100 flex items-center justify-between">
-                      <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest">
+                      <p className="text-[10px] font-semibold text-slate-600 uppercase tracking-wide">
                         {new Date(doc.created_at).toLocaleDateString('es-CO', { month: 'short', day: 'numeric', year: 'numeric' })}
                       </p>
                       <div className="flex items-center gap-1">
@@ -434,11 +434,11 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
                 <table className="w-full text-left">
                   <thead>
                     <tr className="bg-slate-50/80 border-b border-slate-200">
-                      <th className="px-6 py-4 text-[10px] font-black text-slate-700 uppercase tracking-wider">Documento</th>
-                      <th className="px-6 py-4 text-[10px] font-black text-slate-700 uppercase tracking-wider">Categoría</th>
-                      <th className="px-6 py-4 text-[10px] font-black text-slate-700 uppercase tracking-wider">Proyecto / Entidad</th>
-                      <th className="px-6 py-4 text-[10px] font-black text-slate-700 uppercase tracking-wider">Fecha Carga</th>
-                      <th className="px-6 py-4 text-[10px] font-black text-slate-700 uppercase tracking-wider text-right">Acciones</th>
+                      <th className="px-6 py-4 text-[10px] font-semibold text-slate-700 uppercase tracking-normal">Documento</th>
+                      <th className="px-6 py-4 text-[10px] font-semibold text-slate-700 uppercase tracking-normal">Categoría</th>
+                      <th className="px-6 py-4 text-[10px] font-semibold text-slate-700 uppercase tracking-normal">Proyecto / Entidad</th>
+                      <th className="px-6 py-4 text-[10px] font-semibold text-slate-700 uppercase tracking-normal">Fecha Carga</th>
+                      <th className="px-6 py-4 text-[10px] font-semibold text-slate-700 uppercase tracking-normal text-right">Acciones</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -529,10 +529,10 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
         <div className="space-y-8">
           <div className="bg-gradient-to-r from-teal-900 to-slate-900 p-8 rounded-3xl text-white shadow-xl">
             <div className="max-w-3xl space-y-2">
-              <span className="text-xs font-black uppercase tracking-widest text-teal-300 bg-teal-500/20 px-3 py-1 rounded-full border border-teal-400/30">
+              <span className="text-xs font-semibold uppercase tracking-wide text-teal-300 bg-teal-500/20 px-3 py-1 rounded-full border border-teal-400/30">
                 Modelo de Reconocimiento y Medición de Grupos de CTeI
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black">
+              <h2 className="text-2xl sm:text-3xl font-semibold">
                 Criterios de Homologación y Tipologías Minciencias
               </h2>
               <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
@@ -546,7 +546,7 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
             {/* GNC */}
             <Card className="p-6 bg-white rounded-3xl border border-slate-200 shadow-sm space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-black">
+                <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-semibold">
                   1
                 </div>
                 <div>
@@ -573,7 +573,7 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
             {/* DTI */}
             <Card className="p-6 bg-white rounded-3xl border border-slate-200 shadow-sm space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-black">
+                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-semibold">
                   2
                 </div>
                 <div>
@@ -600,7 +600,7 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
             {/* ASC */}
             <Card className="p-6 bg-white rounded-3xl border border-slate-200 shadow-sm space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-black">
+                <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-semibold">
                   3
                 </div>
                 <div>
@@ -627,7 +627,7 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
             {/* FRH */}
             <Card className="p-6 bg-white rounded-3xl border border-slate-200 shadow-sm space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-black">
+                <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-semibold">
                   4
                 </div>
                 <div>
@@ -650,7 +650,7 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
 
           {/* Accesos Rápidos a Plataformas */}
           <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-4">
-            <h3 className="text-sm font-black text-slate-800 uppercase tracking-wider">
+            <h3 className="text-sm font-semibold text-slate-800 uppercase tracking-normal">
               Enlaces Directos a Plataformas Oficiales de CTeI
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -850,11 +850,11 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
           <div className="space-y-5">
             <div className="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
               <div>
-                <p className="text-[10px] font-black text-slate-700 uppercase tracking-wider">Tipo de Documento</p>
+                <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-normal">Tipo de Documento</p>
                 <p className="text-xs font-bold text-slate-900 uppercase mt-0.5">{(previewDoc.tipo || 'Evidencia').replace('_', ' ')}</p>
               </div>
               <div>
-                <p className="text-[10px] font-black text-slate-700 uppercase tracking-wider">Entidad Vinculada</p>
+                <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-normal">Entidad Vinculada</p>
                 <p className="text-xs font-bold text-emerald-800 mt-0.5">
                   {previewDoc.entidad_tipo === 'proyecto' && proyectosMap[previewDoc.entidad_id]
                     ? proyectosMap[previewDoc.entidad_id].nombre
@@ -862,11 +862,11 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
                 </p>
               </div>
               <div>
-                <p className="text-[10px] font-black text-slate-700 uppercase tracking-wider">Formato MIME</p>
+                <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-normal">Formato MIME</p>
                 <p className="text-xs font-bold text-slate-800 mt-0.5">{previewDoc.content_type || 'Desconocido'}</p>
               </div>
               <div>
-                <p className="text-[10px] font-black text-slate-700 uppercase tracking-wider">Identificador Único (UUID)</p>
+                <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-normal">Identificador Único (UUID)</p>
                 <p className="text-xs font-mono text-slate-800 font-bold mt-0.5">{previewDoc.id}</p>
               </div>
             </div>

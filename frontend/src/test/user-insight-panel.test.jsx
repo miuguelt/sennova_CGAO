@@ -144,12 +144,12 @@ describe('UserInsightPanel Component', () => {
 
     // Modal title should appear
     expect(screen.getByText('Enviar Mensaje / Notificación')).toBeInTheDocument();
-    expect(screen.getByText('📝 Actualizar CVLaC')).toBeInTheDocument();
+    expect(screen.getByText('📝 Actualizar CvLAC')).toBeInTheDocument();
     expect(screen.getByText('📊 Avance de Proyecto')).toBeInTheDocument();
 
     // Clicking a template populates the form
-    fireEvent.click(screen.getByText('📝 Actualizar CVLaC'));
-    expect(screen.getByDisplayValue(/Recordatorio: Actualización de CVLaC/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByText('📝 Actualizar CvLAC'));
+    expect(screen.getByDisplayValue(/Recordatorio: Actualización de CvLAC/i)).toBeInTheDocument();
   });
 
   it('opens ResetModal with secure generator when clicking password change button', async () => {
@@ -190,7 +190,7 @@ describe('UserInsightPanel Component', () => {
     expect(screen.getByText('Investigador Principal')).toBeInTheDocument();
   });
 
-  it('edits profile details, saves CVLaC, uploads identity support and generates the certificate', async () => {
+  it('edits profile details, saves CvLAC, uploads identity support and generates the certificate', async () => {
     const onNotify = vi.fn();
     const user = { ...mockUser };
     DocumentosAPI.list.mockResolvedValue([{ id: 'doc-1', tipo: 'soporte_identidad', nombre_archivo: 'cedula.pdf' }]);
@@ -207,17 +207,17 @@ describe('UserInsightPanel Component', () => {
     fireEvent.change(screen.getByLabelText('Nivel Académico'), { target: { value: 'Doctorado' } });
     fireEvent.change(screen.getByLabelText('Número de Ficha'), { target: { value: '1234567' } });
     fireEvent.change(screen.getByLabelText('Programa de Formación'), { target: { value: 'Agroindustria' } });
-    fireEvent.change(screen.getByLabelText('URL CVLaC'), { target: { value: 'https://cvlac.example/perfil' } });
+    fireEvent.change(screen.getByLabelText('URL CvLAC'), { target: { value: 'https://cvlac.example/perfil' } });
     fireEvent.click(screen.getByText('Guardar Cambios'));
     expect(UsuariosAPI.update).toHaveBeenCalledWith(user.id, expect.objectContaining({ nombre: 'Jorge Castro actualizado', ficha: '1234567' }));
     expect(await screen.findByText(/Jorge Castro actualizado/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('tab', { name: 'Documentos' }));
     fireEvent.click(screen.getAllByRole('button', { name: 'Editar' })[1]);
-    fireEvent.change(screen.getByLabelText('URL CVLaC'), { target: { value: 'https://cvlac.example/actualizado' } });
+    fireEvent.change(screen.getByLabelText('URL CvLAC'), { target: { value: 'https://cvlac.example/actualizado' } });
     fireEvent.click(screen.getByText('Guardar Enlace'));
     expect(UsuariosAPI.update).toHaveBeenCalledWith(user.id, { cv_lac_url: 'https://cvlac.example/actualizado' });
-    await waitFor(() => expect(screen.queryByText('Enlace Perfil CVLaC')).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText('Enlace Perfil CvLAC')).not.toBeInTheDocument());
 
     fireEvent.click(screen.getByText('Ver PDF'));
     expect(open).toHaveBeenCalledWith('/documentos/doc-1', '_blank');
@@ -226,7 +226,7 @@ describe('UserInsightPanel Component', () => {
     fireEvent.change(fileInput, { target: { files: [new File(['id'], 'cedula.pdf', { type: 'application/pdf' })] } });
     expect(DocumentosAPI.upload).toHaveBeenCalledWith(expect.any(FormData));
 
-    fireEvent.click(screen.getByText('Abrir CVLaC'));
+    fireEvent.click(screen.getByText('Abrir CvLAC'));
     fireEvent.click(screen.getByText('Imprimir'));
     expect(open).toHaveBeenCalledWith('https://cvlac.example/actualizado', '_blank');
     expect(print).toHaveBeenCalled();
@@ -247,7 +247,7 @@ describe('UserInsightPanel Component', () => {
 
     fireEvent.click(screen.getByText('Enviar Notificación'));
     expect(onNotify).toHaveBeenCalledWith('Por favor ingresa el asunto del mensaje', 'warning');
-    fireEvent.click(screen.getByText('📝 Actualizar CVLaC'));
+    fireEvent.click(screen.getByText('📝 Actualizar CvLAC'));
     fireEvent.click(screen.getByText('Urgente'));
     fireEvent.click(screen.getByText('Enviar Notificación'));
     await waitFor(() => expect(screen.queryByText('Enviar Mensaje / Notificación')).not.toBeInTheDocument());
@@ -403,7 +403,7 @@ describe('UserInsightPanel Component', () => {
 
     fireEvent.click(screen.getByRole('tab', { name: 'Documentos' }));
     fireEvent.click(screen.getAllByRole('button', { name: 'Editar' })[1]);
-    fireEvent.change(screen.getByLabelText('URL CVLaC'), { target: { value: 'https://cvlac.example/pendiente' } });
+    fireEvent.change(screen.getByLabelText('URL CvLAC'), { target: { value: 'https://cvlac.example/pendiente' } });
     fireEvent.click(screen.getByText('Cancelar'));
     fireEvent.click(screen.getAllByRole('button', { name: 'Editar' })[1]);
     fireEvent.click(screen.getByLabelText('Cerrar ventana modal'));

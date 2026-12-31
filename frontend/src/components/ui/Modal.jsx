@@ -58,7 +58,7 @@ const VARIANT_HEADER_STYLES = {
   },
   clean: {
     bg: 'bg-white border-b border-slate-200',
-    text: 'text-slate-900 font-black',
+    text: 'text-slate-900 font-semibold',
     subtitle: 'text-slate-600 font-semibold',
     iconBg: 'bg-slate-100 text-slate-800',
     closeBtn: 'text-slate-600 hover:text-slate-950 hover:bg-slate-100',
@@ -186,7 +186,7 @@ export const Modal = ({
                   {title && (
                     <h2
                       id={titleId}
-                      className={`text-lg sm:text-xl font-black leading-tight tracking-tight whitespace-normal break-words ${headerStyle.text}`}
+                      className={`text-lg sm:text-xl font-semibold leading-tight tracking-tight whitespace-normal break-words ${headerStyle.text}`}
                     >
                       {title}
                     </h2>

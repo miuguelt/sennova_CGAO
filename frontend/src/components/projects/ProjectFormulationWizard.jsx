@@ -104,7 +104,7 @@ export default forwardRef(function ProjectFormulationWizard({
     ? 'Guardando borrador...'
     : (hasUnsavedChanges || projectDirty ? 'Cambios pendientes por guardar' : 'Borrador guardado');
   if (!ruta || !activeStep) return null;
-  return <section aria-label="Asistente de formulación de proyectos" className="formulation-workspace space-y-4">
+  return <section aria-label="Asistente de formulación de proyectos" className="formulation-workspace space-y-2.5">
     <div className="formulation-toolbar formulation-toolbar--compact">
       <div className="formulation-route-summary">
         <span className="text-xs font-medium text-slate-700">
@@ -140,8 +140,8 @@ export default forwardRef(function ProjectFormulationWizard({
       <span>{reviewSummary.revision_registrada ? 'Revisión registrada' : 'Revisión pendiente'}</span>
       {ruta.siguiente_accion && <p>{ruta.siguiente_accion}</p>}
     </div>}
-    <details className="formulation-reference-note">
-      <summary>Cómo usar el proyecto de ejemplo CAP-14</summary>
+    <details className="formulation-reference-note text-xs">
+      <summary className="cursor-pointer py-1">Cómo usar el proyecto de ejemplo CAP-14</summary>
       <p role="note">CAP-14 orienta el orden de las secciones. Los casos y archivos del ejemplo están preparados para aprender y no contienen registros reales. Registra los datos propios de este proyecto y verifica la autorización y vigencia antes de incluir nombres, identificaciones o contactos.</p>
     </details>
     <ProjectFormulationStep key={activeStep.id} projectId={projectId} currentUserId={currentUserId} step={activeStep} stepNumber={currentStepIndex + 1} stepCount={ruta.pasos.length}

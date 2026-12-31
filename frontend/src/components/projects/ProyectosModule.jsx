@@ -726,10 +726,10 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
       {isPoolVisible && (
         <div className="bg-amber-50 p-4 rounded-2xl border border-amber-100 animate-fadeIn">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-[10px] font-black text-amber-800 uppercase tracking-widest flex items-center gap-2">
+            <p className="text-[10px] font-semibold text-amber-800 uppercase tracking-wide flex items-center gap-2">
               <Target size={14} /> Banco de Retos Disponibles
             </p>
-            <span className="text-xs text-amber-900 font-bold uppercase tracking-wider">Arrastra un reto hacia un proyecto para vincularlo</span>
+            <span className="text-xs text-amber-900 font-bold uppercase tracking-normal">Arrastra un reto hacia un proyecto para vincularlo</span>
           </div>
           <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-thin">
             {retosDisponibles.filter(r => r.estado !== 'resuelto').map(r => (
@@ -807,11 +807,11 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
             const totalBudget = cards.reduce((sum, c) => sum + (Number(c.presupuesto_total) || 0), 0);
             
             const headerThemes = {
-              'En formulación': { border: 'border-amber-300', bg: 'bg-amber-50', badge: 'bg-amber-100 text-amber-950 font-black border border-amber-200', text: 'text-amber-950 font-black', dot: 'bg-amber-600' },
-              'Aprobado':     { border: 'border-blue-300', bg: 'bg-blue-50', badge: 'bg-blue-100 text-blue-950 font-black border border-blue-200', text: 'text-blue-950 font-black', dot: 'bg-blue-600' },
-              'En ejecución': { border: 'border-emerald-300', bg: 'bg-emerald-50', badge: 'bg-emerald-100 text-emerald-950 font-black border border-emerald-200', text: 'text-emerald-950 font-black', dot: 'bg-emerald-600' },
-              'Finalizado':   { border: 'border-slate-300', bg: 'bg-slate-100/80', badge: 'bg-slate-200 text-slate-950 font-black border border-slate-300', text: 'text-slate-950 font-black', dot: 'bg-slate-600' },
-              'Referencia':   { border: 'border-indigo-300', bg: 'bg-indigo-50', badge: 'bg-indigo-100 text-indigo-950 font-black border border-indigo-200', text: 'text-indigo-950 font-black', dot: 'bg-indigo-600' },
+              'En formulación': { border: 'border-amber-300', bg: 'bg-amber-50', badge: 'bg-amber-100 text-amber-950 font-semibold border border-amber-200', text: 'text-amber-950 font-semibold', dot: 'bg-amber-600' },
+              'Aprobado':     { border: 'border-blue-300', bg: 'bg-blue-50', badge: 'bg-blue-100 text-blue-950 font-semibold border border-blue-200', text: 'text-blue-950 font-semibold', dot: 'bg-blue-600' },
+              'En ejecución': { border: 'border-emerald-300', bg: 'bg-emerald-50', badge: 'bg-emerald-100 text-emerald-950 font-semibold border border-emerald-200', text: 'text-emerald-950 font-semibold', dot: 'bg-emerald-600' },
+              'Finalizado':   { border: 'border-slate-300', bg: 'bg-slate-100/80', badge: 'bg-slate-200 text-slate-950 font-semibold border border-slate-300', text: 'text-slate-950 font-semibold', dot: 'bg-slate-600' },
+              'Referencia':   { border: 'border-indigo-300', bg: 'bg-indigo-50', badge: 'bg-indigo-100 text-indigo-950 font-semibold border border-indigo-200', text: 'text-indigo-950 font-semibold', dot: 'bg-indigo-600' },
             };
             const theme = headerThemes[state] || headerThemes['Finalizado'];
 
@@ -822,13 +822,13 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                   <div className="flex items-center gap-2.5">
                     <div className={`w-3 h-3 rounded-full ${theme.dot} shadow-sm`} aria-hidden="true" />
                     <div>
-                      <h3 className={`font-black text-xs uppercase tracking-widest ${theme.text}`}>{state}</h3>
+                      <h3 className={`font-semibold text-xs uppercase tracking-wide ${theme.text}`}>{state}</h3>
                       <p className="text-[10px] font-bold text-slate-700 mt-0.5 tabular-nums">
                         ${totalBudget >= 1e6 ? `${(totalBudget / 1e6).toFixed(1)}M` : totalBudget.toLocaleString('es-CO')}
                       </p>
                     </div>
                   </div>
-                  <span className={`text-xs font-black px-2.5 py-1 rounded-xl tabular-nums ${theme.badge}`}>
+                  <span className={`text-xs font-semibold px-2.5 py-1 rounded-xl tabular-nums ${theme.badge}`}>
                     {cards.length} {cards.length === 1 ? 'proyecto' : 'proyectos'}
                   </span>
                 </div>
@@ -870,7 +870,7 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                         canEdit={isOwnerOrAdmin(p)}
                       />
                       {dragOverProjectId === p.id && (
-                        <div className="mt-2 px-3 py-1.5 bg-amber-600 text-white text-[9px] font-black uppercase tracking-widest text-center rounded-lg animate-pulse">
+                        <div className="mt-2 px-3 py-1.5 bg-amber-600 text-white text-[9px] font-semibold uppercase tracking-wide text-center rounded-lg animate-pulse">
                           Soltar para vincular Reto
                         </div>
                       )}
@@ -897,11 +897,11 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
             <table className="w-full text-left border-collapse" role="table">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-100">
-                  <th scope="col" className="px-4 md:px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Proyecto</th>
-                  <th scope="col" className="hidden md:table-cell px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Código</th>
-                  <th scope="col" className="px-4 md:px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Estado</th>
-                  <th scope="col" className="hidden lg:table-cell px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Documentación</th>
-                  <th scope="col" className="hidden sm:table-cell px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500 text-right">Presupuesto</th>
+                  <th scope="col" className="px-4 md:px-6 py-4 text-[10px] font-bold uppercase tracking-wide text-slate-500">Proyecto</th>
+                  <th scope="col" className="hidden md:table-cell px-6 py-4 text-[10px] font-bold uppercase tracking-wide text-slate-500">Código</th>
+                  <th scope="col" className="px-4 md:px-6 py-4 text-[10px] font-bold uppercase tracking-wide text-slate-500">Estado</th>
+                  <th scope="col" className="hidden lg:table-cell px-6 py-4 text-[10px] font-bold uppercase tracking-wide text-slate-500">Documentación</th>
+                  <th scope="col" className="hidden sm:table-cell px-6 py-4 text-[10px] font-bold uppercase tracking-wide text-slate-500 text-right">Presupuesto</th>
                   <th scope="col" className="px-4 py-4 w-10"></th>
                 </tr>
               </thead>
@@ -1128,8 +1128,8 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                           )}
                           {pieData.length > 0 && (
                             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                              <p className="text-[10px] font-black text-slate-400 uppercase tracking-tighter">Total</p>
-                              <p className="text-sm font-black text-slate-900 tabular-nums">
+                              <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-tighter">Total</p>
+                              <p className="text-sm font-semibold text-slate-900 tabular-nums">
                                 ${(selectedProyecto.presupuesto_total || 0).toLocaleString('es-CO')}
                               </p>
                             </div>
@@ -1177,18 +1177,18 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200">
-                    <p className="text-[10px] font-black text-slate-700 uppercase mb-1">Línea de Investigación</p>
+                    <p className="text-[10px] font-semibold text-slate-700 uppercase mb-1">Línea de Investigación</p>
                     <p className="text-sm font-bold text-slate-900">{selectedProyecto.linea_investigacion || 'No definida'}</p>
                   </div>
                   <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col justify-between">
                     <div>
-                      <p className="text-[10px] font-black text-slate-700 uppercase mb-1">Semillero Asociado</p>
+                      <p className="text-[10px] font-semibold text-slate-700 uppercase mb-1">Semillero Asociado</p>
                       <p className="text-sm font-bold text-slate-900">{selectedProyecto.semillero_nombre || selectedProyecto.semillero?.nombre || 'Pendiente de vincular a un semillero'}</p>
                     </div>
                     {isOwnerOrAdmin(selectedProyecto) && (
                       <button
                         onClick={() => handleOpenMoveSemillero(selectedProyecto)}
-                        className="mt-2 text-[10px] font-black text-indigo-700 hover:text-indigo-900 uppercase flex items-center gap-1 self-start cursor-pointer hover:underline"
+                        className="mt-2 text-[10px] font-semibold text-indigo-700 hover:text-indigo-900 uppercase flex items-center gap-1 self-start cursor-pointer hover:underline"
                       >
                         <GraduationCap size={12} />
                         <span>Cambiar / Mover Semillero</span>
@@ -1198,20 +1198,20 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                 </div>
 
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200">
-                  <p className="text-[10px] font-black text-slate-700 uppercase mb-1">Objetivo General</p>
+                  <p className="text-[10px] font-semibold text-slate-700 uppercase mb-1">Objetivo General</p>
                   <p className="text-xs text-slate-800 leading-relaxed font-medium">
                     {selectedProyecto.objetivo_general || 'Sin objetivo general registrado para este proyecto.'}
                   </p>
                 </div>
                 
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200">
-                  <p className="text-[10px] font-black text-slate-700 uppercase mb-1">Descripción / Resumen Ejecutivo</p>
+                  <p className="text-[10px] font-semibold text-slate-700 uppercase mb-1">Descripción / Resumen Ejecutivo</p>
                   <p className="text-xs text-slate-800 leading-relaxed font-medium">
                     {selectedProyecto.descripcion || 'Sin descripción técnica registrada.'}
                   </p>
                 </div>
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200">
-                  <p className="text-[10px] font-black text-slate-700 uppercase mb-1">Investigador responsable</p>
+                  <p className="text-[10px] font-semibold text-slate-700 uppercase mb-1">Investigador responsable</p>
                   <p className="text-sm font-bold text-slate-900">{selectedProyecto.owner?.nombre || 'Pendiente de asignación'}</p>
                 </div>
               </div>
@@ -1587,8 +1587,8 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
               <div className="bg-emerald-600 p-6 rounded-[2rem] text-white shadow-xl shadow-emerald-200 flex items-center justify-between overflow-hidden relative group">
                 <div className="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700" />
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-widest opacity-80 mb-1">Presupuesto Total Estimado</p>
-                  <h4 className="text-3xl font-black tabular-nums tracking-tighter">
+                  <p className="text-[10px] font-semibold uppercase tracking-wide opacity-80 mb-1">Presupuesto Total Estimado</p>
+                  <h4 className="text-3xl font-semibold tabular-nums tracking-tighter">
                     ${formData.presupuesto_total?.toLocaleString('es-CO')}
                   </h4>
                 </div>
@@ -1609,7 +1609,7 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                         type="number"
                         value={formData.presupuesto_detallado[r.id]}
                         onChange={(e) => updateRubro(r.id, e.target.value)}
-                        className="w-full pl-7 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 outline-none transition-all font-black tabular-nums text-slate-800"
+                        className="w-full pl-7 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 outline-none transition-all font-semibold tabular-nums text-slate-800"
                       />
                     </div>
                   </div>
@@ -1659,7 +1659,7 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
             {liqChecklist.auto_finalizado && (
               <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center gap-3 animate-pulse">
                 <Sparkles className="text-emerald-600 shrink-0" size={20} />
-                <p className="text-xs font-black text-emerald-800">
+                <p className="text-xs font-semibold text-emerald-800">
                   🎉 ¡PROYECTO AUTO-FINALIZADO! El sistema verificó el 100% de cumplimiento institucionales y movió el proyecto a Finalizado automáticamente.
                 </p>
               </div>
@@ -1740,17 +1740,17 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
           <div className="space-y-6">
             <div className="flex items-center justify-between p-4 bg-emerald-50 rounded-2xl border border-emerald-100">
               <div>
-                <span className="text-[10px] uppercase tracking-wider text-emerald-600 font-black block">Calidad de Formulación</span>
-                <span className="text-lg font-black text-emerald-900">{elaboracionData.nivel_calidad}</span>
+                <span className="text-[10px] uppercase tracking-normal text-emerald-600 font-semibold block">Calidad de Formulación</span>
+                <span className="text-lg font-semibold text-emerald-900">{elaboracionData.nivel_calidad}</span>
               </div>
               <div className="text-right">
-                <span className="text-2xl font-black text-emerald-600">{elaboracionData.score_total}</span>
+                <span className="text-2xl font-semibold text-emerald-600">{elaboracionData.score_total}</span>
                 <span className="text-xs text-emerald-500 font-bold">/100 pts</span>
               </div>
             </div>
 
             <div>
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 mb-3">Evaluación por Criterios</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-normal text-slate-500 mb-3">Evaluación por Criterios</h3>
               <div className="space-y-2.5">
                 {elaboracionData.criterios?.map((crit, idx) => (
                   <div key={idx} className="p-3.5 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between">
@@ -1763,7 +1763,7 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                         <span className="text-[10px] text-slate-500 font-medium">{crit.detalle}</span>
                       </div>
                     </div>
-                    <span className="text-xs font-black text-slate-700 shrink-0">{crit.puntos}/{crit.max} pts</span>
+                    <span className="text-xs font-semibold text-slate-700 shrink-0">{crit.puntos}/{crit.max} pts</span>
                   </div>
                 ))}
               </div>
@@ -1771,7 +1771,7 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
 
             {elaboracionData.recomendaciones && elaboracionData.recomendaciones.length > 0 && (
               <div className="p-4 bg-indigo-50/70 border border-indigo-100 rounded-2xl space-y-2">
-                <h4 className="text-xs font-black text-indigo-900 flex items-center gap-2">
+                <h4 className="text-xs font-semibold text-indigo-900 flex items-center gap-2">
                   <Sparkles size={14} className="text-indigo-600" />
                   Recomendaciones de Mejora SENNOVA
                 </h4>

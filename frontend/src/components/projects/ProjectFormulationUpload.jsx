@@ -113,7 +113,7 @@ export default function ProjectFormulationUpload({ projectId, canEdit, busy, onA
 
           {analysis.campos_detectados?.length > 0 && (
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Campos detectados listos para aplicar</p>
+              <p className="text-xs font-bold uppercase tracking-normal text-slate-500">Campos detectados listos para aplicar</p>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {analysis.campos_detectados.map(field => (
                   <span key={field} className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-900">
@@ -127,7 +127,7 @@ export default function ProjectFormulationUpload({ projectId, canEdit, busy, onA
 
           {analysis.campos_no_detectados?.length > 0 && (
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Campos no detectados (podrá completarlos en el formulario guiado)</p>
+              <p className="text-xs font-bold uppercase tracking-normal text-slate-500">Campos no detectados (podrá completarlos en el formulario guiado)</p>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {analysis.campos_no_detectados.map(field => (
                   <span key={field} className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">

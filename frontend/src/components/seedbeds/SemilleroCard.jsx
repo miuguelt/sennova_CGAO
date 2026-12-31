@@ -29,10 +29,10 @@ const SemilleroCard = ({
     <div className="p-6">
       <div className="flex justify-between items-start mb-3">
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-black text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg uppercase tracking-wider font-mono">
+          <span className="text-[10px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg uppercase tracking-normal font-mono">
             {semillero.sigla || semillero.nombre?.substring(0, 8)}
           </span>
-          <Badge variant={ESTADOS.find(e => e.value === semillero.estado)?.variant || 'default'} className="font-black text-[9px] uppercase">
+          <Badge variant={ESTADOS.find(e => e.value === semillero.estado)?.variant || 'default'} className="font-semibold text-[9px] uppercase">
             {ESTADOS.find(e => e.value === semillero.estado)?.label || semillero.estado}
           </Badge>
         </div>
@@ -82,16 +82,16 @@ const SemilleroCard = ({
 
       <div className="grid grid-cols-3 gap-2 mb-4">
         <div className="bg-indigo-50 p-2.5 rounded-xl border border-indigo-100 shadow-xs">
-          <p className="text-[9px] font-black text-indigo-800 uppercase tracking-tighter">Aprendices</p>
-          <p className="text-base font-black text-indigo-900">{semillero.total_aprendices || 0}</p>
+          <p className="text-[9px] font-semibold text-indigo-800 uppercase tracking-tighter">Aprendices</p>
+          <p className="text-base font-semibold text-indigo-900">{semillero.total_aprendices || 0}</p>
         </div>
         <div className="bg-emerald-50 p-2.5 rounded-xl border border-emerald-100 shadow-xs">
-          <p className="text-[9px] font-black text-emerald-800 uppercase tracking-tighter">Investigadores</p>
-          <p className="text-base font-black text-emerald-900">{semillero.total_investigadores || 0}</p>
+          <p className="text-[9px] font-semibold text-emerald-800 uppercase tracking-tighter">Investigadores</p>
+          <p className="text-base font-semibold text-emerald-900">{semillero.total_investigadores || 0}</p>
         </div>
         <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 shadow-xs">
-          <p className="text-[9px] font-black text-slate-700 uppercase tracking-tighter">Dedicación</p>
-          <p className="text-base font-black text-slate-900">{semillero.horas_dedicadas || 0}h</p>
+          <p className="text-[9px] font-semibold text-slate-700 uppercase tracking-tighter">Dedicación</p>
+          <p className="text-base font-semibold text-slate-900">{semillero.horas_dedicadas || 0}h</p>
         </div>
       </div>
 
@@ -113,7 +113,7 @@ const SemilleroCard = ({
             <Button
               variant="outline"
               size="sm"
-              className="h-11 px-2 text-[9px] leading-tight font-black uppercase tracking-wide text-indigo-800 border-indigo-200 hover:bg-indigo-50"
+              className="h-11 px-2 text-[9px] leading-tight font-semibold uppercase tracking-wide text-indigo-800 border-indigo-200 hover:bg-indigo-50"
               aria-label={`Vincular aprendiz a ${semillero.nombre}`}
               onClick={(e) => { e.stopPropagation(); onAddAprendiz(semillero); }}
             >
@@ -122,7 +122,7 @@ const SemilleroCard = ({
             <Button
               variant="outline"
               size="sm"
-              className="h-11 px-2 text-[9px] leading-tight font-black uppercase tracking-wide text-emerald-800 border-emerald-200 hover:bg-emerald-50"
+              className="h-11 px-2 text-[9px] leading-tight font-semibold uppercase tracking-wide text-emerald-800 border-emerald-200 hover:bg-emerald-50"
               aria-label={`Vincular investigador a ${semillero.nombre}`}
               onClick={(e) => { e.stopPropagation(); onAddInvestigador(semillero); }}
             >
@@ -133,7 +133,7 @@ const SemilleroCard = ({
           <Button
             variant="outline"
             size="sm"
-            className="h-8 text-[10px] font-black uppercase tracking-widest text-emerald-700 border-emerald-200"
+            className="h-8 text-[10px] font-semibold uppercase tracking-wide text-emerald-700 border-emerald-200"
             onClick={(e) => { e.stopPropagation(); onDetail(semillero); }}
           >
             Ver Información

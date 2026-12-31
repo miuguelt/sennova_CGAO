@@ -179,7 +179,7 @@ const CronogramaModule = ({ currentUser, onNotify, initialAction, onActionHandle
 
   const getDíasRestantesColor = (dias) => {
     if (dias === null) return 'text-slate-400';
-    if (dias < 0) return 'text-rose-600 font-black';
+    if (dias < 0) return 'text-rose-600 font-semibold';
     if (dias <= 3) return 'text-amber-600 font-bold';
     return 'text-emerald-600';
   };
@@ -194,7 +194,7 @@ const CronogramaModule = ({ currentUser, onNotify, initialAction, onActionHandle
             <CalendarDays size={28} />
           </div>
           <div>
-            <h1 className="text-2xl font-black text-slate-900 tracking-tight">Cronograma de Entregables</h1>
+            <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">Cronograma de Entregables</h1>
             <p className="text-sm text-slate-500 font-medium">Seguimiento de hitos y compromisos de investigación</p>
           </div>
         </div>
@@ -221,8 +221,8 @@ const CronogramaModule = ({ currentUser, onNotify, initialAction, onActionHandle
           <Card key={s.label} className="p-4 border border-slate-200 shadow-sm flex items-center gap-4 bg-white">
             <div className={`p-3 rounded-xl ${s.bg}`}><s.icon size={20} /></div>
             <div>
-              <p className="text-[10px] font-black text-slate-700 uppercase tracking-widest">{s.label}</p>
-              <p className="text-xl font-black text-slate-900">{s.value}</p>
+              <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide">{s.label}</p>
+              <p className="text-xl font-semibold text-slate-900">{s.value}</p>
             </div>
           </Card>
         ))}
@@ -249,13 +249,13 @@ const CronogramaModule = ({ currentUser, onNotify, initialAction, onActionHandle
         <div className="flex bg-white p-1 rounded-xl border border-slate-200">
           <button 
             onClick={() => setView('list')}
-            className={`px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider transition-all ${view === 'list' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-700 hover:text-slate-900'}`}
+            className={`px-4 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-normal transition-all ${view === 'list' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-700 hover:text-slate-900'}`}
           >
             Lista
           </button>
           <button 
             onClick={() => setView('timeline')}
-            className={`px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider transition-all ${view === 'timeline' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-700 hover:text-slate-900'}`}
+            className={`px-4 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-normal transition-all ${view === 'timeline' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-700 hover:text-slate-900'}`}
           >
             Timeline
           </button>
@@ -277,8 +277,8 @@ const CronogramaModule = ({ currentUser, onNotify, initialAction, onActionHandle
                 <Card key={e.id} className="p-0 overflow-hidden border border-slate-200 hover:ring-2 hover:ring-indigo-300 hover:shadow-lg transition-all group bg-white">
                   <div className="flex flex-col md:flex-row md:items-center p-5 gap-6">
                     <div className="flex-shrink-0 flex flex-col items-center justify-center w-24 h-24 bg-slate-50 rounded-2xl border border-slate-200 group-hover:bg-indigo-50 transition-colors">
-                      <p className="text-[10px] font-black text-slate-700 uppercase tracking-widest">{e.fase}</p>
-                      <p className="text-2xl font-black text-slate-900 tabular-nums">
+                      <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide">{e.fase}</p>
+                      <p className="text-2xl font-semibold text-slate-900 tabular-nums">
                         {formatCalendarDate(e.fecha_entrega, { day: 'numeric' })}
                       </p>
                       <p className="text-[10px] font-bold text-slate-700 uppercase">
@@ -288,8 +288,8 @@ const CronogramaModule = ({ currentUser, onNotify, initialAction, onActionHandle
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-black text-slate-900 text-base">{e.titulo}</h3>
-                        <Badge variant="outline" className={`text-[10px] uppercase tracking-widest ${est.bg} ${est.color}`}>
+                        <h3 className="font-semibold text-slate-900 text-base">{e.titulo}</h3>
+                        <Badge variant="outline" className={`text-[10px] uppercase tracking-wide ${est.bg} ${est.color}`}>
                           {est.label}
                         </Badge>
                       </div>
@@ -351,7 +351,7 @@ const CronogramaModule = ({ currentUser, onNotify, initialAction, onActionHandle
                  return (
                    <div key={fase} className="relative pl-8 border-l-2 border-indigo-100 pb-4">
                      <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-indigo-500 border-4 border-white shadow-sm" />
-                     <h3 className="text-sm font-black text-indigo-600 uppercase tracking-widest mb-6 flex items-center gap-4">
+                     <h3 className="text-sm font-semibold text-indigo-600 uppercase tracking-wide mb-6 flex items-center gap-4">
                        {fase}
                        <div className="h-px flex-1 bg-indigo-50" />
                      </h3>
@@ -359,7 +359,7 @@ const CronogramaModule = ({ currentUser, onNotify, initialAction, onActionHandle
                        {items.map(item => (
                          <div key={item.id} className="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all">
                            <div className="flex justify-between items-start mb-2">
-                             <p className="text-xs font-black text-slate-800">{item.titulo}</p>
+                             <p className="text-xs font-semibold text-slate-800">{item.titulo}</p>
                              <Badge variant="default" className="text-[10px]">{item.estado}</Badge>
                            </div>
                            <p className="text-[10px] text-slate-500 mb-4">{formatCalendarDate(item.fecha_entrega)}</p>

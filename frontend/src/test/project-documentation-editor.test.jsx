@@ -191,6 +191,9 @@ describe('Construcción guiada de documentación', () => {
     expect(common.querySelector('details')).not.toHaveAttribute('open');
     expect(within(common).getByText('22 filas registradas')).toBeVisible();
     expect(within(common).getByLabelText('Nombre · Equipo fila 22 *')).not.toBeVisible();
+    const warnings = screen.getByRole('region', { name: 'Datos por aclarar' });
+    expect(screen.getByText('Concilie la duración registrada en la fuente.')).not.toBeVisible();
+    fireEvent.click(within(warnings).getByText(/Datos por aclarar antes de revisar/));
     expect(screen.getByText('Concilie la duración registrada en la fuente.')).toBeVisible();
     for (const title of ['Informe bimensual 1', 'Formulación', 'Acta de inicio', 'Acta de cierre']) {
       const card = screen.getByRole('region', { name: title });

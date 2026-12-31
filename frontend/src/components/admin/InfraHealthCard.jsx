@@ -4,7 +4,7 @@ import Card from '../ui/Card';
 
 const InfraHealthCard = ({ stats }) => (
   <Card className="p-6 border border-slate-200 shadow-sm bg-white space-y-6">
-    <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-700 flex items-center gap-2">
+    <h3 className="text-[10px] font-semibold uppercase tracking-wide text-slate-700 flex items-center gap-2">
       <History size={14} className="text-indigo-600" /> Salud de la Infraestructura
     </h3>
 
@@ -14,7 +14,7 @@ const InfraHealthCard = ({ stats }) => (
           <Server size={18} className="text-slate-500" />
           <span className="text-xs font-bold text-slate-800">Latencia BD</span>
         </div>
-        <span className="text-xs font-black text-slate-700">
+        <span className="text-xs font-semibold text-slate-700">
           {stats?.db_latency_ms !== undefined ? `${stats.db_latency_ms} ms` : 'N/A'}
         </span>
       </div>
@@ -24,7 +24,7 @@ const InfraHealthCard = ({ stats }) => (
           <Cpu size={18} className="text-slate-500" />
           <span className="text-xs font-bold text-slate-800">Estado DB</span>
         </div>
-        <span className={`text-xs font-black uppercase ${stats?.system_status === 'operativo' ? 'text-emerald-700' : 'text-slate-500'}`}>
+        <span className={`text-xs font-semibold uppercase ${stats?.system_status === 'operativo' ? 'text-emerald-700' : 'text-slate-500'}`}>
           {stats?.system_status || 'N/D'}
         </span>
       </div>
@@ -34,7 +34,7 @@ const InfraHealthCard = ({ stats }) => (
           <HardDrive size={18} className="text-slate-500" />
           <span className="text-xs font-bold text-slate-800">Uso de Disco</span>
         </div>
-        <span className="text-xs font-black text-indigo-700">
+        <span className="text-xs font-semibold text-indigo-700">
           {stats?.disk_usage_pct !== undefined ? `${stats.disk_usage_pct}%` : 'N/A'}
         </span>
       </div>

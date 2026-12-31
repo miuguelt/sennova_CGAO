@@ -12,7 +12,7 @@ const VARIANT_ICONS = {
 
 const VARIANT_BUTTONS = {
   danger: 'bg-rose-700 hover:bg-rose-800 text-white font-bold',
-  warning: 'bg-amber-500 hover:bg-amber-400 text-slate-950 font-black border border-amber-600',
+  warning: 'bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold border border-amber-600',
   info: 'bg-blue-700 hover:bg-blue-800 text-white font-bold',
   success: 'bg-emerald-700 hover:bg-emerald-800 text-white font-bold',
 };

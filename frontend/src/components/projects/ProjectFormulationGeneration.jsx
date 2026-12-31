@@ -52,7 +52,7 @@ export default function ProjectFormulationGeneration({ formulationDoc, presentat
 
               {(formulationDoc?.historial?.length > 0 || presentationDoc?.historial?.length > 0) && (
                 <div className="space-y-3 rounded-2xl border border-slate-200 p-4 bg-slate-50/50">
-                  <h5 className="text-xs font-black text-slate-900 uppercase tracking-wider">
+                  <h5 className="text-xs font-semibold text-slate-900 uppercase tracking-normal">
                     Versiones generadas disponibles para descarga y revisión
                   </h5>
                   <div className="space-y-2">

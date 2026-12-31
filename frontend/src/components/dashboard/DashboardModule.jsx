@@ -99,64 +99,52 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
   // 1. DASHBOARD DEL APRENDIZ (Investigación Formativa)
   // ═══════════════════════════════════════════════════════════════════════════
   const ApprenticeDashboard = () => (
-    <div className="space-y-8 animate-fadeIn">
-      {/* Banner de Bienvenida Formativa */}
-      <div className="bg-gradient-to-br from-emerald-800 via-teal-900 to-slate-900 p-8 sm:p-10 rounded-[2.5rem] text-white relative overflow-hidden shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4" />
-        <div className="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full backdrop-blur-md text-[10px] font-black uppercase tracking-widest text-emerald-200 border border-white/10">
-              <GraduationCap size={14} /> Espacio de Investigación Formativa • SENNOVA CGAO
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight">
-              Hola, {currentUser?.nombre || 'Aprendiz'} 👋
-            </h1>
-            <p className="text-emerald-100/90 text-sm sm:text-base font-medium leading-relaxed">
-              {currentUser?.programa_formacion
-                ? `${currentUser.programa_formacion} • Ficha ${currentUser?.ficha || 'SENA'}`
-                : 'Bienvenido a tu panel de semillerista. Consulta tus proyectos y entregables, y participa en los retos de innovación regional.'}
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Button
-                variant="sena"
-                className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold shadow-lg shadow-emerald-900/30"
-                onClick={() => onModuleAction?.({ module: 'proyectos' })}
-              >
-                <FolderOpen size={18} className="mr-2" /> Ver mis proyectos
-              </Button>
-              <Button
-                variant="outline"
-                className="bg-white/10 border-white/20 text-white hover:bg-white hover:text-emerald-900 font-bold"
-                onClick={() => onModuleAction?.({ module: 'cronograma' })}
-              >
-                <Calendar size={18} className="mr-2" /> Mis Tareas y Entregables
-              </Button>
-              <Button
-                variant="outline"
-                className="bg-white/10 border-white/20 text-white hover:bg-white hover:text-emerald-900 font-bold"
-                onClick={() => onModuleAction?.({ module: 'retos' })}
-              >
-                <Zap size={18} className="mr-2" /> Explorar Retos CGAO
-              </Button>
-            </div>
-          </div>
+    <div className="space-y-6 animate-fadeIn">
+      {/* Encabezado minimalista del Aprendiz */}
+      <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="space-y-1.5 min-w-0">
+          <p className="text-xs font-medium text-emerald-800 flex items-center gap-1.5">
+            <GraduationCap size={14} aria-hidden="true" /> Inicio · Aprendiz
+          </p>
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 leading-tight">
+            Hola, {currentUser?.nombre || 'Aprendiz'}
+          </h1>
+          <p className="text-slate-600 text-sm leading-relaxed max-w-2xl">
+            {currentUser?.programa_formacion
+              ? `${currentUser.programa_formacion} · Ficha ${currentUser?.ficha || 'SENA'}`
+              : 'Consulta tus proyectos, entregables y retos disponibles.'}
+          </p>
+        </div>
 
-          <div className="flex items-center gap-4 p-5 bg-white/10 rounded-3xl backdrop-blur-md border border-white/15 w-full sm:w-auto self-stretch sm:self-auto justify-around sm:justify-start">
-            <div className="text-center px-3">
-              <p className="text-3xl font-black text-white">{userImpact?.semilleros_count ?? 0}</p>
-              <p className="text-[10px] font-bold text-emerald-200 uppercase tracking-wider mt-1">Semillero</p>
-            </div>
-            <div className="h-10 w-px bg-white/20" />
-            <div className="text-center px-3">
-              <p className="text-3xl font-black text-emerald-300">{stats.proyectos?.total || userImpact?.proyectos_count || 0}</p>
-              <p className="text-[10px] font-bold text-emerald-200 uppercase tracking-wider mt-1">Proyectos</p>
-            </div>
-          </div>
+        <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+          <Button
+            variant="sena"
+            size="sm"
+            onClick={() => onModuleAction?.({ module: 'proyectos' })}
+          >
+            <FolderOpen size={16} className="mr-1.5" aria-hidden="true" /> Ver mis proyectos
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            className="bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+            onClick={() => onModuleAction?.({ module: 'cronograma' })}
+          >
+            <Calendar size={16} className="mr-1.5" aria-hidden="true" /> Mis Tareas y Entregables
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            className="bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+            onClick={() => onModuleAction?.({ module: 'retos' })}
+          >
+            <Zap size={16} className="mr-1.5" aria-hidden="true" /> Explorar Retos CGAO
+          </Button>
         </div>
       </div>
 
       {/* Métricas Formativas del Aprendiz */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <StatCard
           title="Semillero vinculado"
           value={userImpact?.semilleros_count ?? 0}
@@ -192,8 +180,8 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
           <Card className="p-8 border border-slate-200/80 shadow-sm overflow-hidden bg-white">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h3 className="font-black text-slate-900 text-lg">Mis Compromisos & Entregables</h3>
-                <p className="text-xs text-slate-600 font-bold uppercase tracking-widest mt-1">Actividades asignadas en tu semillero y proyecto</p>
+                <h3 className="font-semibold text-slate-900 text-lg">Mis Compromisos & Entregables</h3>
+                <p className="text-xs text-slate-600 font-bold mt-1">Actividades asignadas en tu semillero y proyecto</p>
               </div>
               <Button
                 variant="outline"
@@ -213,11 +201,11 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
                       <Calendar size={20} />
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm font-black text-slate-900">{task.titulo}</p>
-                      <p className="text-[10px] text-slate-600 font-bold uppercase tracking-tighter">{task.proyecto}</p>
+                      <p className="text-sm font-semibold text-slate-900">{task.titulo}</p>
+                      <p className="text-[10px] text-slate-600 font-bold tracking-tighter">{task.proyecto}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs font-black text-emerald-800">{formatCalendarDate(task.fecha)}</p>
+                      <p className="text-xs font-semibold text-emerald-800">{formatCalendarDate(task.fecha)}</p>
                       <Badge variant="emerald" className="mt-1 text-[8px]">EN CURSO</Badge>
                     </div>
                   </div>
@@ -236,8 +224,8 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
           <Card className="p-8 border border-slate-200/80 shadow-sm overflow-hidden bg-white">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h3 className="font-black text-slate-900 text-lg">Mis proyectos de investigación</h3>
-                <p className="text-xs text-slate-600 font-bold uppercase tracking-widest mt-1">Consulta los proyectos asociados a tu semillero</p>
+                <h3 className="font-semibold text-slate-900 text-lg">Mis proyectos de investigación</h3>
+                <p className="text-xs text-slate-600 font-bold mt-1">Consulta los proyectos asociados a tu semillero</p>
               </div>
               <Button variant="sena" size="sm" className="text-xs" onClick={() => onModuleAction?.({ module: 'proyectos' })}>
                 <FolderOpen size={14} className="mr-1" /> Ver proyectos
@@ -259,56 +247,53 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
         <div className="lg:col-span-4 space-y-8">
 
           {/* Ficha Académica del Aprendiz */}
-          <Card className="p-8 bg-slate-900 text-white border-0 shadow-2xl relative overflow-hidden group">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/20 rounded-full blur-2xl -mr-16 -mt-16" />
-            <div className="relative z-10 space-y-6">
+          <Card className="p-6 bg-white border border-slate-200 shadow-sm">
+            <div className="space-y-5">
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-emerald-500/20 text-emerald-400 rounded-2xl border border-emerald-500/30">
-                  <GraduationCap size={24} />
+                <div className="p-2.5 bg-emerald-50 text-emerald-700 rounded-xl border border-emerald-200">
+                  <GraduationCap size={20} aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black tracking-tight text-white">Ficha Académica</h3>
-                  <p className="text-[10px] text-emerald-300 font-bold uppercase tracking-wider">Aprendiz Investigador</p>
+                  <h3 className="text-base font-semibold text-slate-900">Ficha Académica</h3>
+                  <p className="text-xs text-slate-600">Aprendiz investigador</p>
                 </div>
               </div>
 
-              <div className="space-y-4 text-xs font-medium">
-                <div className="flex justify-between items-center pb-3 border-b border-white/10">
-                  <span className="text-slate-300 uppercase text-[10px] font-bold">Documento</span>
-                  <span className="font-mono text-white font-bold">{currentUser?.documento || 'No registrado'}</span>
+              <div className="space-y-3 text-xs">
+                <div className="flex justify-between items-center pb-2.5 border-b border-slate-100">
+                  <span className="text-slate-600 font-medium">Documento</span>
+                  <span className="font-mono text-slate-900 font-semibold">{currentUser?.documento || 'No registrado'}</span>
                 </div>
-                <div className="flex justify-between items-center pb-3 border-b border-white/10">
-                  <span className="text-slate-300 uppercase text-[10px] font-bold">Ficha SENA</span>
-                  <Badge variant="emerald" className="font-mono font-black">{currentUser?.ficha || 'No registrada'}</Badge>
+                <div className="flex justify-between items-center pb-2.5 border-b border-slate-100">
+                  <span className="text-slate-600 font-medium">Ficha SENA</span>
+                  <Badge variant="emerald" className="font-mono">{currentUser?.ficha || 'No registrada'}</Badge>
                 </div>
-                <div className="flex justify-between items-center pb-3 border-b border-white/10">
-                  <span className="text-slate-300 uppercase text-[10px] font-bold">Centro / Sede</span>
-                  <span className="text-white font-bold">{currentUser?.sede || 'CGAO Vélez'}</span>
+                <div className="flex justify-between items-center pb-2.5 border-b border-slate-100">
+                  <span className="text-slate-600 font-medium">Centro / Sede</span>
+                  <span className="text-slate-900 font-medium">{currentUser?.sede || 'CGAO Vélez'}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-300 uppercase text-[10px] font-bold">Estado</span>
-                  <span className="text-emerald-300 font-bold flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /> Activo en Semillero
+                  <span className="text-slate-600 font-medium">Estado</span>
+                  <span className="text-emerald-700 font-medium flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" /> Activo en semillero
                   </span>
                 </div>
               </div>
 
-              <div className="pt-2">
-                <Button
-                  variant="outline"
-                  className="w-full justify-center bg-slate-800/90 hover:bg-slate-700 border-slate-700 text-white text-xs font-bold shadow-sm"
-                  onClick={() => onModuleAction?.({ module: 'perfil' })}
-                >
-                  <User size={14} className="mr-2 text-emerald-400" /> Ver Perfil Completo
-                </Button>
-              </div>
+              <Button
+                variant="outline"
+                className="w-full justify-center"
+                onClick={() => onModuleAction?.({ module: 'perfil' })}
+              >
+                <User size={14} className="mr-2" aria-hidden="true" /> Ver perfil completo
+              </Button>
             </div>
           </Card>
 
           {/* Banco de Retos de Innovación */}
           <Card className="p-8 border border-slate-200/80 shadow-sm overflow-hidden bg-white">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-black text-slate-900 text-sm uppercase tracking-wider flex items-center gap-2">
+              <h3 className="font-semibold text-slate-900 text-sm flex items-center gap-2">
                 <Lightbulb size={16} className="text-amber-600" /> Retos Abiertos CGAO
               </h3>
               <Badge variant="warning" className="text-[9px]">INNOVACIÓN</Badge>
@@ -328,7 +313,7 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
 
           {/* Repositorio documental */}
           <Card className="p-8 border border-slate-200/80 shadow-sm overflow-hidden bg-white">
-            <h3 className="font-black text-slate-900 text-sm uppercase tracking-wider mb-4 flex items-center gap-2">
+            <h3 className="font-semibold text-slate-900 text-sm mb-4 flex items-center gap-2">
               <FileSpreadsheet size={16} className="text-indigo-600" /> Repositorio documental
             </h3>
             <div className="space-y-3">
@@ -357,47 +342,35 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
   const AdminDashboard = () => (
     <div className="space-y-8 animate-fadeIn">
       {/* Header Institucional de Administración */}
-      <div className="bg-white/60 backdrop-blur-md p-8 rounded-[2.5rem] border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4" />
-        <div className="relative z-10">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="p-2 bg-emerald-100 text-emerald-800 rounded-xl font-bold">
-              <Shield size={18} />
-            </div>
-            <span className="text-[10px] font-black text-emerald-800 uppercase tracking-[0.3em]">Dirección y Coordinación SENNOVA CGAO</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-none">
+      <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="min-w-0">
+          <p className="text-xs font-medium text-emerald-800 flex items-center gap-1.5 mb-1">
+            <Shield size={14} aria-hidden="true" /> Inicio · Administración
+          </p>
+          <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight leading-tight">
             Panel Institucional • {currentUser?.nombre || 'Administrador'}
           </h1>
-          <p className="text-slate-600 mt-3 font-medium leading-relaxed text-sm">
-            Supervisión global de convocatorias, productos Minciencias, proyectos en ejecución y talento científico del Centro de Gestión Agroempresarial del Oriente (CGAO) — Subsede Vélez, Regional Santander.
+          <p className="text-slate-600 mt-1.5 text-sm leading-relaxed max-w-2xl">
+            Supervisión de proyectos, convocatorias, resultados y talento del Centro de Gestión Agroempresarial del Oriente (CGAO).
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 relative z-10">
+        <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0">
           <Button
             variant="outline"
-            onClick={onOpenSearch}
-            className="px-5 bg-white hover:bg-slate-50 border-slate-300 text-slate-800"
-          >
-            <Search size={16} className="text-slate-500 mr-2" />
-            <span>Buscar</span>
-            <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 bg-slate-200 text-[10px] rounded-md ml-3 text-slate-700 font-mono">Ctrl K</kbd>
-          </Button>
-          <Button
-            variant="indigo"
+            size="sm"
             onClick={() => onModuleAction?.({ module: 'reportes' })}
-            className="px-5"
+            className="bg-white hover:bg-slate-50 border-slate-200 text-slate-700"
           >
-            <FileText size={16} className="mr-2" />
+            <FileText size={16} className="mr-1.5" aria-hidden="true" />
             <span>Reportes CGAO</span>
           </Button>
           <Button
             variant="sena"
-            className="px-6 shadow-xl shadow-emerald-600/20"
+            size="sm"
             onClick={onNewProject}
           >
-            <Plus size={18} className="mr-2" strokeWidth={3} /> Nuevo Proyecto
+            <Plus size={16} className="mr-1.5" aria-hidden="true" /> Nuevo Proyecto
           </Button>
         </div>
       </div>
@@ -449,17 +422,17 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
           <Card className="p-8 border border-slate-200/80 shadow-sm overflow-hidden bg-white">
             <div className="flex items-center justify-between mb-8">
               <div>
-                <h3 className="font-black text-slate-900 text-lg">Evolución de Producción Científica CGAO</h3>
-                <p className="text-xs text-slate-600 font-bold uppercase tracking-widest mt-1">Histórico de proyectos y productos generados en el centro</p>
+                <h3 className="font-semibold text-slate-900 text-lg">Evolución de Producción Científica CGAO</h3>
+                <p className="text-xs text-slate-600 font-bold mt-1">Histórico de proyectos y productos generados en el centro</p>
               </div>
               <div className="flex gap-4">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-emerald-600" />
-                  <span className="text-[10px] font-black text-slate-700 uppercase">Proyectos</span>
+                  <span className="text-[10px] font-semibold text-slate-700">Proyectos</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-indigo-600" />
-                  <span className="text-[10px] font-black text-slate-700 uppercase">Productos</span>
+                  <span className="text-[10px] font-semibold text-slate-700">Productos</span>
                 </div>
               </div>
             </div>
@@ -493,7 +466,7 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
             <Card className="p-0 border border-slate-200/80 shadow-sm overflow-hidden bg-white">
               <div className="p-6 bg-rose-50/80 border-b border-rose-200 flex items-center justify-between">
                 <div>
-                  <h3 className="font-black text-slate-900 text-xs uppercase tracking-wider">Entregables Vencidos Centro</h3>
+                  <h3 className="font-semibold text-slate-900 text-xs tracking-normal">Entregables Vencidos Centro</h3>
                   <p className="text-[10px] text-rose-800 font-bold mt-0.5">Requieren intervención institucional</p>
                 </div>
                 <Badge variant="danger">{stats?.tareas_criticas?.vencidas?.length || 0}</Badge>
@@ -503,10 +476,10 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
                   stats.tareas_criticas.vencidas.map(task => (
                     <div key={task.id} className="p-4 flex items-center justify-between hover:bg-slate-50 transition-colors cursor-pointer" onClick={() => onModuleAction?.({ module: 'cronograma' })}>
                       <div>
-                        <p className="text-xs font-black text-slate-900">{task.titulo}</p>
-                        <p className="text-[10px] text-slate-600 font-bold uppercase">{task.proyecto}</p>
+                        <p className="text-xs font-semibold text-slate-900">{task.titulo}</p>
+                        <p className="text-[10px] text-slate-600 font-bold">{task.proyecto}</p>
                       </div>
-                      <span className="text-[10px] font-black text-rose-700">{formatCalendarDate(task.fecha)}</span>
+                      <span className="text-[10px] font-semibold text-rose-700">{formatCalendarDate(task.fecha)}</span>
                     </div>
                   ))
                 ) : (
@@ -523,7 +496,7 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
             <Card className="p-0 border border-slate-200/80 shadow-sm overflow-hidden bg-white">
               <div className="p-6 bg-emerald-50/80 border-b border-emerald-200 flex items-center justify-between">
                 <div>
-                  <h3 className="font-black text-slate-900 text-xs uppercase tracking-wider">Próximos Entregables CGAO</h3>
+                  <h3 className="font-semibold text-slate-900 text-xs tracking-normal">Próximos Entregables CGAO</h3>
                   <p className="text-[10px] text-emerald-900 font-bold mt-0.5">Vencimientos en los próximos 30 días</p>
                 </div>
                 <Badge variant="emerald">{stats?.tareas_criticas?.proximas?.length || 0}</Badge>
@@ -533,10 +506,10 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
                   stats.tareas_criticas.proximas.slice(0, 5).map(task => (
                     <div key={task.id} className="p-4 flex items-center justify-between hover:bg-slate-50 transition-colors cursor-pointer" onClick={() => onModuleAction?.({ module: 'cronograma' })}>
                       <div>
-                        <p className="text-xs font-black text-slate-900">{task.titulo}</p>
-                        <p className="text-[10px] text-slate-600 font-bold uppercase">{task.proyecto}</p>
+                        <p className="text-xs font-semibold text-slate-900">{task.titulo}</p>
+                        <p className="text-[10px] text-slate-600 font-bold">{task.proyecto}</p>
                       </div>
-                      <span className="text-[10px] font-black text-emerald-800">{formatCalendarDate(task.fecha)}</span>
+                      <span className="text-[10px] font-semibold text-emerald-800">{formatCalendarDate(task.fecha)}</span>
                     </div>
                   ))
                 ) : (
@@ -551,47 +524,51 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
         <div className="lg:col-span-4 space-y-8">
 
           {/* Accesos de Control de Centro */}
-          <Card className="p-8 bg-slate-900 text-white border-0 shadow-2xl relative overflow-hidden group">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/20 rounded-full blur-2xl -mr-16 -mt-16" />
-            <div className="relative z-10 space-y-6">
+          <Card className="p-6 bg-white border border-slate-200 shadow-sm">
+            <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-emerald-500/20 text-emerald-400 rounded-2xl border border-emerald-500/30">
-                  <Shield size={22} />
+                <div className="p-2.5 bg-emerald-50 text-emerald-700 rounded-xl border border-emerald-200">
+                  <Shield size={20} aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black tracking-tight text-white">Acciones Institucionales</h3>
-                  <p className="text-[10px] text-emerald-300 font-bold uppercase tracking-wider">Control Maestro</p>
+                  <h3 className="text-base font-semibold text-slate-900">Acciones Institucionales</h3>
+                  <p className="text-xs text-slate-600">Herramientas de gestión del centro</p>
                 </div>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2">
                 <Button
                   variant="outline"
-                  className="w-full justify-start bg-slate-800/90 hover:bg-slate-700 text-white border-slate-700 text-xs font-bold shadow-sm"
+                  className="w-full justify-start text-slate-700 border-slate-200 hover:bg-slate-50"
                   onClick={() => onModuleAction?.({ module: 'cvlac-admin' })}
                 >
-                  <FileText size={16} className="mr-3 text-emerald-400" /> Control y Monitoreo CvLAC
+                  <FileText size={16} className="mr-2.5 text-emerald-700" aria-hidden="true" /> Control y Monitoreo CvLAC
                 </Button>
                 <Button
                   variant="outline"
-                  className="w-full justify-start bg-slate-800/90 hover:bg-slate-700 text-white border-slate-700 text-xs font-bold shadow-sm"
+                  className="w-full justify-start text-slate-700 border-slate-200 hover:bg-slate-50"
                   onClick={() => onModuleAction?.({ module: 'auditoria' })}
                 >
-                  <Activity size={16} className="mr-3 text-indigo-400" /> Registro de Auditoría en Vivo
+                  <Activity size={16} className="mr-2.5 text-indigo-700" aria-hidden="true" /> Registro de Auditoría en Vivo
                 </Button>
                 <Button
                   variant="outline"
-                  className="w-full justify-start bg-slate-800/90 hover:bg-slate-700 text-white border-slate-700 text-xs font-bold shadow-sm"
+                  title="Consolidado de reportes (SIGP · GTH-F-074)"
+                  className="w-full justify-start text-slate-700 border-slate-200 hover:bg-slate-50"
                   onClick={() => onModuleAction?.({ module: 'reportes' })}
                 >
-                  <FileSpreadsheet size={16} className="mr-3 text-amber-400" /> Consolidado SIGP & GTH-F-074
+                  <FileSpreadsheet size={16} className="mr-2.5 text-amber-700" aria-hidden="true" />
+                  <span className="flex flex-col items-start text-left leading-tight">
+                    <span>Consolidado de reportes</span>
+                    <span className="text-[11px] font-normal text-slate-500">SIGP · GTH-F-074</span>
+                  </span>
                 </Button>
                 <Button
                   variant="outline"
-                  className="w-full justify-start bg-slate-800/90 hover:bg-slate-700 text-white border-slate-700 text-xs font-bold shadow-sm"
+                  className="w-full justify-start text-slate-700 border-slate-200 hover:bg-slate-50"
                   onClick={() => onModuleAction?.({ module: 'configuracion' })}
                 >
-                  <Settings size={16} className="mr-3 text-slate-200" /> Configuración del Sistema
+                  <Settings size={16} className="mr-2.5 text-slate-600" aria-hidden="true" /> Configuración del Sistema
                 </Button>
               </div>
             </div>
@@ -602,7 +579,7 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
             <div className="p-6 border-b border-slate-100 flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-slate-900 text-sm">Actividad Reciente del Sistema</h3>
-                <p className="text-[10px] text-slate-600 uppercase font-bold mt-0.5">Auditoría en tiempo real</p>
+                <p className="text-[10px] text-slate-600 font-bold mt-0.5">Auditoría en tiempo real</p>
               </div>
               <Activity size={18} className="text-emerald-600" />
             </div>
@@ -612,9 +589,9 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
                   <div className="w-2 h-2 rounded-full bg-emerald-600 mt-1.5 shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-bold text-slate-800 leading-snug">
-                      <span className="font-black text-slate-900">{item.usuario}</span>: {item.descripcion}
+                      <span className="font-semibold text-slate-900">{item.usuario}</span>: {item.descripcion}
                     </p>
-                    <p className="text-[10px] text-slate-600 font-bold uppercase mt-1">
+                    <p className="text-[10px] text-slate-600 font-bold mt-1">
                       {new Date(item.fecha).toLocaleString('es-CO')}
                     </p>
                   </div>
@@ -779,17 +756,17 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
           <Card className="p-8 border border-slate-200/80 shadow-sm overflow-hidden bg-white">
             <div className="flex items-center justify-between mb-8">
               <div>
-                <h3 className="font-black text-slate-900 text-lg">Evolución de Producción Científica</h3>
-                <p className="text-xs text-slate-600 font-bold uppercase tracking-widest mt-1">Tendencia en los últimos 12 meses</p>
+                <h3 className="font-semibold text-slate-900 text-lg">Evolución de Producción Científica</h3>
+                <p className="text-xs text-slate-600 font-bold mt-1">Tendencia en los últimos 12 meses</p>
               </div>
               <div className="flex gap-4">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-emerald-600" />
-                  <span className="text-[10px] font-black text-slate-700 uppercase">Proyectos</span>
+                  <span className="text-[10px] font-semibold text-slate-700">Proyectos</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-indigo-600" />
-                  <span className="text-[10px] font-black text-slate-700 uppercase">Productos</span>
+                  <span className="text-[10px] font-semibold text-slate-700">Productos</span>
                 </div>
               </div>
             </div>
@@ -821,17 +798,17 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Card className="p-0 border border-slate-200/80 shadow-sm overflow-hidden bg-white">
               <div className="p-6 bg-rose-50/80 border-b border-rose-200 flex items-center justify-between">
-                <h3 className="font-black text-slate-900 text-xs uppercase tracking-wider">Tareas Vencidas</h3>
+                <h3 className="font-semibold text-slate-900 text-xs tracking-normal">Tareas Vencidas</h3>
                 <Badge variant="danger">{stats?.tareas_criticas?.vencidas?.length || 0}</Badge>
               </div>
               <div className="divide-y divide-slate-100">
                 {stats?.tareas_criticas?.vencidas?.map(task => (
                   <div key={task.id} className="p-4 flex items-center justify-between hover:bg-slate-50 transition-colors cursor-pointer" onClick={() => onModuleAction?.({ module: 'cronograma' })}>
                     <div>
-                      <p className="text-xs font-black text-slate-900">{task.titulo}</p>
-                      <p className="text-[10px] text-slate-600 font-bold uppercase">{task.proyecto}</p>
+                      <p className="text-xs font-semibold text-slate-900">{task.titulo}</p>
+                      <p className="text-[10px] text-slate-600 font-bold">{task.proyecto}</p>
                     </div>
-                    <span className="text-[10px] font-black text-rose-700">{formatCalendarDate(task.fecha)}</span>
+                    <span className="text-[10px] font-semibold text-rose-700">{formatCalendarDate(task.fecha)}</span>
                   </div>
                 ))}
                 {(!stats?.tareas_criticas?.vencidas || stats.tareas_criticas.vencidas.length === 0) && (
@@ -842,7 +819,7 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
 
             <Card className="p-0 border border-slate-200/80 shadow-sm overflow-hidden bg-white">
               <div className="p-6 bg-indigo-50/80 border-b border-indigo-200 flex items-center justify-between">
-                <h3 className="font-black text-slate-900 text-xs uppercase tracking-wider">Actividad de Mis Proyectos</h3>
+                <h3 className="font-semibold text-slate-900 text-xs tracking-normal">Actividad de Mis Proyectos</h3>
                 <Activity size={16} className="text-indigo-600" />
               </div>
               <div className="divide-y divide-slate-100">
@@ -850,8 +827,8 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
                   <div key={item.id} className="p-4 flex gap-3 hover:bg-slate-50 transition-colors">
                     <div className="w-1.5 h-1.5 rounded-full bg-indigo-600 mt-1.5 shrink-0" />
                     <div>
-                      <p className="text-[11px] font-bold text-slate-800 leading-snug"><span className="text-indigo-700 font-black">{item.usuario}</span> {item.descripcion}</p>
-                      <p className="text-[10px] text-slate-600 font-bold uppercase mt-0.5">{new Date(item.fecha).toLocaleTimeString('es-CO')}</p>
+                      <p className="text-[11px] font-bold text-slate-800 leading-snug"><span className="text-indigo-700 font-semibold">{item.usuario}</span> {item.descripcion}</p>
+                      <p className="text-[10px] text-slate-600 font-bold mt-0.5">{new Date(item.fecha).toLocaleTimeString('es-CO')}</p>
                     </div>
                   </div>
                 ))}
@@ -908,15 +885,15 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
           </Card>
 
           <Card className="p-8 border border-slate-200/80 shadow-sm bg-white overflow-hidden">
-            <h3 className="font-black text-slate-900 text-sm uppercase tracking-wider mb-6">Próximos Vencimientos</h3>
+            <h3 className="font-semibold text-slate-900 text-sm mb-6">Próximos Vencimientos</h3>
             <div className="space-y-6">
               {stats.tareas_criticas?.proximas?.slice(0, 4).map(task => (
                 <div key={task.id} className="flex gap-4 relative">
                   <div className="w-px h-full bg-slate-200 absolute left-2 top-8" />
                   <div className="w-4 h-4 rounded-full bg-indigo-600 shrink-0 z-10" />
                   <div>
-                    <p className="text-xs font-black text-slate-900 leading-tight">{task.titulo}</p>
-                    <p className="text-[10px] text-indigo-700 font-bold mt-1 uppercase">{formatCalendarDate(task.fecha)}</p>
+                    <p className="text-xs font-semibold text-slate-900 leading-tight">{task.titulo}</p>
+                    <p className="text-[10px] text-indigo-700 font-bold mt-1">{formatCalendarDate(task.fecha)}</p>
                   </div>
                 </div>
               ))}

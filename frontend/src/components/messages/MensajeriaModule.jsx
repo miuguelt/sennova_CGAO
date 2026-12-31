@@ -572,7 +572,7 @@ export default function MensajeriaModule({
           </div>
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+              <h1 className="text-2xl font-semibold text-slate-900 tracking-tight flex items-center gap-2">
                 Mensajería Interna SENNOVA
               </h1>
               {/* Indicador de conexión en tiempo real */}
@@ -717,7 +717,7 @@ export default function MensajeriaModule({
                   >
                     {/* Avatar con indicador de rol */}
                     <div className="relative flex-shrink-0">
-                      <div className={`w-11 h-11 rounded-xl bg-gradient-to-tr ${roleConfig.gradient} flex items-center justify-center text-white font-black text-sm shadow-sm`}>
+                      <div className={`w-11 h-11 rounded-xl bg-gradient-to-tr ${roleConfig.gradient} flex items-center justify-center text-white font-semibold text-sm shadow-sm`}>
                         {partner.nombre.charAt(0).toUpperCase()}
                       </div>
                       <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-white flex items-center justify-center shadow">
@@ -728,7 +728,7 @@ export default function MensajeriaModule({
                     {/* Contenido de la conversación */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1 mb-1">
-                        <h4 className="text-xs font-black text-slate-900">
+                        <h4 className="text-xs font-semibold text-slate-900">
                           {partner.nombre}
                         </h4>
                         <span className="text-[10px] text-slate-600 font-bold flex-shrink-0">
@@ -742,7 +742,7 @@ export default function MensajeriaModule({
                         </Badge>
                       </div>
 
-                      <p className={`text-xs truncate flex items-center gap-1 ${conv.no_leidos > 0 ? 'font-black text-slate-900' : 'text-slate-700 font-medium'}`}>
+                      <p className={`text-xs truncate flex items-center gap-1 ${conv.no_leidos > 0 ? 'font-semibold text-slate-900' : 'text-slate-700 font-medium'}`}>
                         {isMine && (
                           <span className="inline-flex items-center text-slate-600 font-bold mr-0.5">
                             {conv.ultimo_mensaje?.leido ? (
@@ -761,7 +761,7 @@ export default function MensajeriaModule({
 
                     {/* Badge de mensajes no leídos */}
                     {conv.no_leidos > 0 && (
-                      <span className="w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center flex-shrink-0 shadow-sm">
+                      <span className="w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-semibold flex items-center justify-center flex-shrink-0 shadow-sm">
                         {conv.no_leidos > 9 ? '+9' : conv.no_leidos}
                       </span>
                     )}
@@ -787,13 +787,13 @@ export default function MensajeriaModule({
                     <ArrowLeft size={20} />
                   </button>
 
-                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-tr ${(ROLE_CONFIG[selectedUser.rol] || ROLE_CONFIG.investigador).gradient} flex items-center justify-center text-white font-black text-sm shadow-sm flex-shrink-0`}>
+                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-tr ${(ROLE_CONFIG[selectedUser.rol] || ROLE_CONFIG.investigador).gradient} flex items-center justify-center text-white font-semibold text-sm shadow-sm flex-shrink-0`}>
                     {selectedUser.nombre.charAt(0).toUpperCase()}
                   </div>
 
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-sm font-black text-slate-900">
+                      <h3 className="text-sm font-semibold text-slate-900">
                         {selectedUser.nombre}
                       </h3>
                       <Badge variant={(ROLE_CONFIG[selectedUser.rol] || ROLE_CONFIG.investigador).badgeVariant} className="text-[10px] py-0 px-2">
@@ -879,7 +879,7 @@ export default function MensajeriaModule({
                           }`}
                         >
                           {msg.asunto && (
-                            <p className={`font-black text-[11px] mb-1.5 pb-1 border-b ${isMine ? 'border-white/20 text-emerald-100' : 'border-slate-100 text-slate-900'}`}>
+                            <p className={`font-semibold text-[11px] mb-1.5 pb-1 border-b ${isMine ? 'border-white/20 text-emerald-100' : 'border-slate-100 text-slate-900'}`}>
                               {msg.asunto}
                             </p>
                           )}
@@ -1035,7 +1035,7 @@ export default function MensajeriaModule({
                     className="w-full p-2.5 text-left flex items-center justify-between gap-3 hover:bg-white rounded-xl transition-all group hover:shadow-sm"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className={`w-9 h-9 rounded-xl bg-gradient-to-tr ${roleConfig.gradient} flex items-center justify-center text-white font-black text-xs shadow-sm flex-shrink-0`}>
+                      <div className={`w-9 h-9 rounded-xl bg-gradient-to-tr ${roleConfig.gradient} flex items-center justify-center text-white font-semibold text-xs shadow-sm flex-shrink-0`}>
                         {dest.nombre.charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0">

@@ -139,10 +139,10 @@ const MoverProyectoSemilleroModal = ({
       <div className="space-y-6">
         {/* Proyecto Info Card */}
         <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
-          <p className="text-[10px] font-black text-slate-700 uppercase tracking-widest">
+          <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide">
             Proyecto Seleccionado
           </p>
-          <p className="text-sm font-black text-slate-900 leading-snug">
+          <p className="text-sm font-semibold text-slate-900 leading-snug">
             {proyecto.nombre}
           </p>
           <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -165,15 +165,15 @@ const MoverProyectoSemilleroModal = ({
 
         {/* Semillero Actual */}
         <div className="p-4 bg-white border border-slate-200 rounded-2xl">
-          <p className="text-[10px] font-black text-slate-700 uppercase tracking-widest mb-1.5">
+          <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
             Semillero Actual
           </p>
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-black text-xs">
+            <div className="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-semibold text-xs">
               <GraduationCap size={16} />
             </div>
             <div>
-              <p className="text-xs font-black text-slate-900">
+              <p className="text-xs font-semibold text-slate-900">
                 {currentSemilleroName}
               </p>
               {currentSemilleroObj?.sigla && (

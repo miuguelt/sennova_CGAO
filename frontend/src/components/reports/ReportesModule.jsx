@@ -90,8 +90,8 @@ const MetricCard = ({ label, value, trend, icon: Icon, colorCls }) => (
     <div className={`absolute top-0 right-0 w-24 h-24 -mr-8 -mt-8 rounded-full opacity-5 group-hover:scale-110 transition-transform ${colorCls.replace('text', 'bg')}`} />
     <div className="flex items-center justify-between relative z-10">
       <div>
-        <p className="text-[10px] font-black text-slate-700 uppercase tracking-widest mb-1">{label}</p>
-        <h3 className="text-3xl font-black text-slate-900 tracking-tighter tabular-nums">{value}</h3>
+        <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide mb-1">{label}</p>
+        <h3 className="text-3xl font-semibold text-slate-900 tracking-tighter tabular-nums">{value}</h3>
         {trend && (
           <div className={`flex items-center mt-2 text-[10px] font-bold ${trend > 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
             {trend > 0 ? <ArrowUpRight size={10} className="mr-1" /> : <ArrowDownRight size={10} className="mr-1" />}
@@ -176,7 +176,7 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
   if (loading && !stats) return (
     <div className="p-20 text-center animate-pulse">
       <Loader2 size={48} className="animate-spin mx-auto text-emerald-600 mb-6" />
-      <p className="text-lg font-black text-slate-900 tracking-tight text-center">Consolidando Inteligencia SENNOVA...</p>
+      <p className="text-lg font-semibold text-slate-900 tracking-tight text-center">Consolidando Inteligencia SENNOVA...</p>
     </div>
   );
 
@@ -207,7 +207,7 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
             <BarChart3 size={32} />
           </div>
           <div>
-            <h1 className="text-3xl font-black text-slate-900 tracking-tight">Centro de Reportes & Analítica</h1>
+            <h1 className="text-3xl font-semibold text-slate-900 tracking-tight">Centro de Reportes & Analítica</h1>
             <p className="text-sm text-slate-500 font-medium">Consolidación de indicadores de impacto nacional SENNOVA</p>
           </div>
         </div>
@@ -216,13 +216,13 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
            <div className="flex bg-slate-100 p-1 rounded-2xl border border-slate-200">
             <button
               onClick={() => setActiveTab('analytics')}
-              className={`px-4 py-2 text-[10px] font-black uppercase tracking-widest rounded-xl transition-all ${activeTab === 'analytics' ? 'bg-white text-emerald-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:text-slate-900 font-bold'}`}
+              className={`px-4 py-2 text-[10px] font-semibold uppercase tracking-wide rounded-xl transition-all ${activeTab === 'analytics' ? 'bg-white text-emerald-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:text-slate-900 font-bold'}`}
             >
               <PieIcon size={14} className="inline mr-2" /> Analítica
             </button>
             <button
               onClick={() => setActiveTab('catalog')}
-              className={`px-4 py-2 text-[10px] font-black uppercase tracking-widest rounded-xl transition-all ${activeTab === 'catalog' ? 'bg-white text-indigo-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:text-slate-900 font-bold'}`}
+              className={`px-4 py-2 text-[10px] font-semibold uppercase tracking-wide rounded-xl transition-all ${activeTab === 'catalog' ? 'bg-white text-indigo-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:text-slate-900 font-bold'}`}
             >
               <FileSpreadsheet size={14} className="inline mr-2" /> Consolidados
             </button>
@@ -251,20 +251,20 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
       <div className="hidden print:block mb-10 border-b-4 border-emerald-600 pb-6">
         <div className="flex justify-between items-end">
           <div>
-            <h1 className="text-3xl font-black text-slate-900 uppercase">Reporte Ejecutivo de Gestión Científica</h1>
-            <p className="text-emerald-600 font-black tracking-widest mt-1">SISTEMA SENNOVA - CENTRO CGAO</p>
+            <h1 className="text-3xl font-semibold text-slate-900 uppercase">Reporte Ejecutivo de Gestión Científica</h1>
+            <p className="text-emerald-600 font-semibold tracking-wide mt-1">SISTEMA SENNOVA - CENTRO CGAO</p>
           </div>
           <div className="text-right flex flex-col items-end gap-2">
             <div>
               <p className="text-xs font-bold text-slate-500">FECHA DE GENERACIÓN</p>
-              <p className="text-lg font-black text-slate-900">{new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+              <p className="text-lg font-semibold text-slate-900">{new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
             </div>
             {isSigned && (
               <div className="bg-emerald-50 border-2 border-emerald-500 p-2 rounded-lg flex items-center gap-2">
                 <ShieldCheck size={24} className="text-emerald-600" />
                 <div className="text-left">
-                  <p className="text-[8px] font-black text-emerald-700 uppercase leading-none">Documento Validado</p>
-                  <p className="text-[10px] font-black text-slate-900 tabular-nums">{signatureHash}</p>
+                  <p className="text-[8px] font-semibold text-emerald-700 uppercase leading-none">Documento Validado</p>
+                  <p className="text-[10px] font-semibold text-slate-900 tabular-nums">{signatureHash}</p>
                 </div>
               </div>
             )}
@@ -284,7 +284,7 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
              <Card className="p-8 border border-slate-200 shadow-sm bg-white">
-              <h3 className="font-black text-slate-900 text-lg mb-8">Estado de la Cartera</h3>
+              <h3 className="font-semibold text-slate-900 text-lg mb-8">Estado de la Cartera</h3>
               <div className="h-[300px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
@@ -298,7 +298,7 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
             </Card>
 
             <Card className="p-8 border border-slate-200 shadow-sm bg-white">
-              <h3 className="font-black text-slate-900 text-lg mb-8">Inversión por Tipología</h3>
+              <h3 className="font-semibold text-slate-900 text-lg mb-8">Inversión por Tipología</h3>
               <div className="h-[300px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <ReBarChart data={presupuestoChartData} layout="vertical">
@@ -317,29 +317,29 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
           {/* Top Projects Table */}
           <Card className="p-0 border border-slate-200 shadow-sm overflow-hidden bg-white">
             <div className="p-8 border-b border-slate-100 flex items-center justify-between">
-              <h3 className="font-black text-slate-900 text-lg">Proyectos de Mayor Impacto</h3>
-              <Badge variant="emerald" className="font-black text-[10px]">TOP 5 SIGP</Badge>
+              <h3 className="font-semibold text-slate-900 text-lg">Proyectos de Mayor Impacto</h3>
+              <Badge variant="emerald" className="font-semibold text-[10px]">TOP 5 SIGP</Badge>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left">
                 <thead className="bg-slate-50/80 border-b border-slate-200">
                   <tr>
-                    <th className="px-8 py-4 text-[10px] font-black text-slate-700 uppercase tracking-widest">Proyecto</th>
-                    <th className="px-8 py-4 text-[10px] font-black text-slate-700 uppercase tracking-widest">Productos</th>
-                    <th className="px-8 py-4 text-[10px] font-black text-slate-700 uppercase tracking-widest text-right">Inversión</th>
+                    <th className="px-8 py-4 text-[10px] font-semibold text-slate-700 uppercase tracking-wide">Proyecto</th>
+                    <th className="px-8 py-4 text-[10px] font-semibold text-slate-700 uppercase tracking-wide">Productos</th>
+                    <th className="px-8 py-4 text-[10px] font-semibold text-slate-700 uppercase tracking-wide text-right">Inversión</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {projectsData.sort((a,b) => (b.presupuesto_total || 0) - (a.presupuesto_total || 0)).slice(0, 5).map(p => (
                     <tr key={p.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="px-8 py-5">
-                        <p className="text-sm font-black text-slate-900">{p.nombre_corto || p.nombre}</p>
+                        <p className="text-sm font-semibold text-slate-900">{p.nombre_corto || p.nombre}</p>
                         <p className="text-[10px] text-slate-600 font-bold uppercase mt-1">{p.codigo_sgps}</p>
                       </td>
                       <td className="px-8 py-5">
-                        <Badge variant="indigo" className="font-black">{p.total_productos || 0}</Badge>
+                        <Badge variant="indigo" className="font-semibold">{p.total_productos || 0}</Badge>
                       </td>
-                      <td className="px-8 py-5 text-right font-black text-slate-900 tabular-nums">
+                      <td className="px-8 py-5 text-right font-semibold text-slate-900 tabular-nums">
                         ${(p.presupuesto_total || 0).toLocaleString('es-CO')}
                       </td>
                     </tr>
@@ -361,14 +361,14 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
                       <div className={`p-4 rounded-2xl ${rep.bg} ${rep.color} shadow-lg transition-transform group-hover:scale-110`}>
                         <rep.icon size={24} />
                       </div>
-                      <Badge variant="default" className="text-[9px] font-black uppercase tracking-wider">{rep.impact}</Badge>
+                      <Badge variant="default" className="text-[9px] font-semibold uppercase tracking-normal">{rep.impact}</Badge>
                     </div>
-                    <h4 className="font-black text-slate-900 text-lg mb-2">{rep.title}</h4>
+                    <h4 className="font-semibold text-slate-900 text-lg mb-2">{rep.title}</h4>
                     <p className="text-xs text-slate-500 font-medium leading-relaxed mb-8 flex-1">{rep.desc}</p>
                     <div className="flex gap-2">
                       {!rep.excelOnly && (
                         <Select
-                          className="flex-1 text-[10px] font-black uppercase"
+                          className="flex-1 text-[10px] font-semibold uppercase"
                           options={[{ value: 'excel', label: 'EXCEL' }, { value: 'csv', label: 'CSV' }]}
                           value={formato}
                           onChange={(e) => setFormato(e.target.value)}
@@ -391,16 +391,16 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
               <div className="relative z-10 space-y-8">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-[10px] font-black text-emerald-400 uppercase tracking-[0.2em] mb-1">Impacto Técnico</p>
-                    <h4 className="text-xl font-black">Core de Producción</h4>
+                    <p className="text-[10px] font-semibold text-emerald-400 uppercase tracking-[0.2em] mb-1">Impacto Técnico</p>
+                    <h4 className="text-xl font-semibold">Core de Producción</h4>
                   </div>
                   <PieIcon size={28} className="text-emerald-400" />
                 </div>
                 <div className="space-y-6">
                   <div className="space-y-3">
                     <div className="flex justify-between items-end">
-                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-300">Verificación de Activos</span>
-                      <span className="text-lg font-black tabular-nums text-emerald-400">{stats?.productos_verificacion?.tasa_verificacion || 0}%</span>
+                      <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-300">Verificación de Activos</span>
+                      <span className="text-lg font-semibold tabular-nums text-emerald-400">{stats?.productos_verificacion?.tasa_verificacion || 0}%</span>
                     </div>
                     <div className="h-2 bg-white/10 rounded-full overflow-hidden p-0.5 ring-1 ring-white/10">
                       <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${stats?.productos_verificacion?.tasa_verificacion || 0}%` }} />

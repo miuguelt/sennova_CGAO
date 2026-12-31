@@ -32,7 +32,7 @@ export default function MessageComposer({
   return (
     <>
       <div className="px-4 py-2 bg-white/70 border-t border-slate-100 flex items-center gap-2 overflow-x-auto scrollbar-none">
-        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex-shrink-0">
+        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-normal flex-shrink-0">
           Sugerencias:
         </span>
         {SUGERENCIAS.map((sugerencia) => (

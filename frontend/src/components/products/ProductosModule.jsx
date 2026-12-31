@@ -107,8 +107,8 @@ const StatCard = ({ label, value, icon: Icon, colorCls, bgCls }) => (
         <Icon size={22} />
       </div>
       <div>
-        <p className="text-[10px] font-black uppercase tracking-widest text-slate-700">{label}</p>
-        <p className="text-2xl font-black text-slate-900 tabular-nums">{value}</p>
+        <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-700">{label}</p>
+        <p className="text-2xl font-semibold text-slate-900 tabular-nums">{value}</p>
       </div>
     </div>
   </Card>
@@ -405,7 +405,7 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
             <Award size={28} />
           </div>
           <div>
-            <h1 className="text-2xl font-black text-slate-900 tracking-tight">Productos e Innovación</h1>
+            <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">Productos e Innovación</h1>
             <p className="text-sm text-slate-500 font-medium">Activos de conocimiento y propiedad intelectual</p>
           </div>
         </div>
@@ -474,7 +474,7 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
             <Button 
               variant="ghost" 
               size="sm" 
-              className={`text-[10px] font-black uppercase tracking-widest ${isPoolVisible ? 'bg-indigo-100 text-indigo-700' : 'text-slate-400'}`}
+              className={`text-[10px] font-semibold uppercase tracking-wide ${isPoolVisible ? 'bg-indigo-100 text-indigo-700' : 'text-slate-400'}`}
               onClick={() => setIsPoolVisible(!isPoolVisible)}
             >
               <Folder size={14} className="mr-1.5" /> Pool Proyectos
@@ -487,7 +487,7 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
         {isPoolVisible && (
           <div className="bg-indigo-50 p-4 rounded-2xl border border-indigo-100 animate-fadeIn">
             <div className="flex items-center justify-between mb-3">
-              <p className="text-[10px] font-black text-indigo-800 uppercase tracking-widest flex items-center gap-2"><Folder size={14} /> Proyectos Activos para Vincular</p>
+              <p className="text-[10px] font-semibold text-indigo-800 uppercase tracking-wide flex items-center gap-2"><Folder size={14} /> Proyectos Activos para Vincular</p>
               <span className="text-[9px] text-indigo-600 font-bold uppercase italic">Arrastra un proyecto hacia un producto</span>
             </div>
             <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-thin">
@@ -545,12 +545,12 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                     <div className={`p-3.5 rounded-2xl ${tipo.bg} ${tipo.color} shadow-lg shadow-slate-100 group-hover:scale-110 transition-transform`}>
                       <Icon size={24} />
                     </div>
-                    <Badge variant={p.is_verificado ? 'success' : 'warning'} className="font-black text-[10px] uppercase tracking-wider">
+                    <Badge variant={p.is_verificado ? 'success' : 'warning'} className="font-semibold text-[10px] uppercase tracking-normal">
                       {p.is_verificado ? 'VERIFICADO' : 'PENDIENTE'}
                     </Badge>
                   </div>
 
-                  <h3 className="font-black text-slate-900 text-lg leading-tight mb-4 group-hover:text-indigo-700 transition-colors">
+                  <h3 className="font-semibold text-slate-900 text-lg leading-tight mb-4 group-hover:text-indigo-700 transition-colors">
                     {p.nombre}
                   </h3>
 
@@ -569,14 +569,14 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                 </div>
 
                   <div className={`px-6 py-4 ${tipo.bg} border-t ${tipo.border} flex items-center justify-between group-hover:bg-indigo-600 transition-all duration-300`} onClick={() => { setSelectedProducto(p); setIsDetailOpen(true); }}>
-                    <span className={`text-[10px] font-black uppercase tracking-widest ${tipo.color} group-hover:text-white transition-colors`}>{tipo.label}</span>
+                    <span className={`text-[10px] font-semibold uppercase tracking-wide ${tipo.color} group-hover:text-white transition-colors`}>{tipo.label}</span>
                     <div className="p-1 bg-white rounded-lg shadow-sm group-hover:bg-indigo-500 transition-colors">
                       <ArrowUpRight size={14} className={`${tipo.color} group-hover:text-white transition-colors`} />
                     </div>
                   </div>
                 </Card>
                 {dragOverId === p.id && (
-                  <div className="mt-2 px-3 py-1.5 bg-indigo-600 text-white text-[9px] font-black uppercase tracking-widest text-center rounded-lg animate-pulse">
+                  <div className="mt-2 px-3 py-1.5 bg-indigo-600 text-white text-[9px] font-semibold uppercase tracking-wide text-center rounded-lg animate-pulse">
                     Soltar para vincular Proyecto
                   </div>
                 )}
@@ -607,7 +607,7 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
             title={selectedProducto.nombre}
             badge={
               <div className="flex items-center gap-2">
-                <Badge variant="default" className="bg-white/80 text-slate-700 uppercase tracking-widest text-[10px]">{tipo.label}</Badge>
+                <Badge variant="default" className="bg-white/80 text-slate-700 uppercase tracking-wide text-[10px]">{tipo.label}</Badge>
                 <Badge variant={selectedProducto.is_verificado ? 'success' : 'warning'} dot>
                   {selectedProducto.is_verificado ? 'VERIFICADO' : 'PENDIENTE'}
                 </Badge>
@@ -642,10 +642,10 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
               {requisitos.length > 0 && (
                 <section className="p-5 bg-slate-50 rounded-2xl border border-slate-100 space-y-4">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-black text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                    <h3 className="text-xs font-semibold text-slate-800 uppercase tracking-normal flex items-center gap-2">
                       <CheckCircle2 size={16} className="text-emerald-500" /> Seguimiento de soportes
                     </h3>
-                    <span className="text-xs font-black text-emerald-700 bg-emerald-100/60 px-2.5 py-0.5 rounded-full">{nCumplidos}/{requisitos.length}</span>
+                    <span className="text-xs font-semibold text-emerald-700 bg-emerald-100/60 px-2.5 py-0.5 rounded-full">{nCumplidos}/{requisitos.length}</span>
                   </div>
                   <div className="h-2 bg-slate-200/70 rounded-full overflow-hidden">
                     <div className="h-full bg-emerald-500 rounded-full transition-all duration-500" style={{ width: `${Math.round((nCumplidos / requisitos.length) * 100)}%` }} />
@@ -697,7 +697,7 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
               )}
 
               <section className="space-y-2">
-                <h3 className="text-[10px] font-black text-slate-700 uppercase tracking-widest flex items-center gap-2">
+                <h3 className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide flex items-center gap-2">
                   <FileText size={14} className="text-indigo-600" /> Descripción Técnica
                 </h3>
                 <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 text-slate-800 text-xs font-medium leading-relaxed">
@@ -707,13 +707,13 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
 
               <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200">
-                  <h3 className="text-[10px] font-black text-slate-700 uppercase tracking-widest mb-1 flex items-center gap-1.5">
+                  <h3 className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide mb-1 flex items-center gap-1.5">
                     <Folder size={12} className="text-emerald-600" /> Proyecto de Origen
                   </h3>
                   <p className="text-xs font-bold text-slate-900">{selectedProducto.proyecto_nombre || 'No asociado'}</p>
                 </div>
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200">
-                  <h3 className="text-[10px] font-black text-slate-700 uppercase tracking-widest mb-1 flex items-center gap-1.5">
+                  <h3 className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide mb-1 flex items-center gap-1.5">
                     <User size={12} className="text-amber-600" /> Investigador Responsable
                   </h3>
                   <p className="text-xs font-bold text-slate-900">{selectedProducto.owner_nombre || 'No asignado'}</p>
@@ -722,14 +722,14 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
 
               <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200">
-                  <h3 className="text-[10px] font-black text-slate-700 uppercase tracking-widest mb-1 flex items-center gap-1.5">
+                  <h3 className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide mb-1 flex items-center gap-1.5">
                     <Calendar size={12} className="text-blue-600" /> Fecha de Registro
                   </h3>
                   <p className="text-xs font-bold text-slate-900">{selectedProducto.fecha_publicacion || 'N/A'}</p>
                 </div>
                 {selectedProducto.doi && (
                   <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200">
-                    <h3 className="text-[10px] font-black text-slate-700 uppercase tracking-widest mb-1 flex items-center gap-1.5">
+                    <h3 className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide mb-1 flex items-center gap-1.5">
                       <LinkIcon size={12} className="text-rose-600" /> DOI / Registro
                     </h3>
                     <p className="text-xs font-bold text-slate-900">{selectedProducto.doi}</p>
@@ -747,7 +747,7 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                   <div className="flex items-center gap-3">
                     <div className="p-2 bg-white/10 rounded-xl"><Globe size={18} /></div>
                     <div className="text-left">
-                      <p className="text-xs font-black">Acceder al Producto</p>
+                      <p className="text-xs font-semibold">Acceder al Producto</p>
                       <p className="text-[9px] text-white/60 font-medium tracking-wide">REPOSITORIO EXTERNO / PORTAL</p>
                     </div>
                   </div>
@@ -806,7 +806,7 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
               
               {/* Selector de Categoría Minciencias */}
               <div>
-                <p className="text-xs font-black text-slate-600 uppercase tracking-widest mb-3">Familia del catálogo interno</p>
+                <p className="text-xs font-semibold text-slate-600 uppercase tracking-wide mb-3">Familia del catálogo interno</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
                   {CATEGORIAS_MINCIENCIAS.map(cat => (
                     <button
@@ -827,7 +827,7 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                 {/* Sub-tipos de la categoría seleccionada */}
                 {formData.categoria && (
                   <div className="space-y-1.5">
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Tipo específico</p>
+                    <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide mb-2">Tipo específico</p>
                     {CATEGORIAS_MINCIENCIAS.find(c => c.cat === formData.categoria)?.tipos.map(t => (
                       <button
                         key={t.value}
@@ -879,7 +879,7 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                 if (!tipoInfo?.requisitos) return null;
                 return (
                   <div>
-                    <p className="text-xs font-black text-slate-600 uppercase tracking-widest mb-3 flex items-center gap-2">
+                    <p className="text-xs font-semibold text-slate-600 uppercase tracking-wide mb-3 flex items-center gap-2">
                       <CheckCircle2 size={14} className="text-emerald-500" /> Soportes de seguimiento para {formData.tipo}
                     </p>
                     <div className="space-y-2">
@@ -915,7 +915,7 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                           }}
                         />
                       </div>
-                      <span className="text-[10px] font-black text-slate-500">
+                      <span className="text-[10px] font-semibold text-slate-500">
                         {Object.values(formData.requisitos_cumplidos || {}).filter(Boolean).length}/{tipoInfo.requisitos.length} requisitos
                       </span>
                     </div>
@@ -938,7 +938,7 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
         size="md"
         variant="indigo"
         icon={Globe}
-        title="Importar desde CVLaC"
+        title="Importar desde CvLAC"
         subtitle="Sincronización Scienti Minciencias"
         footer={
           <div className="flex justify-end gap-3 w-full">
@@ -997,17 +997,17 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                 <CheckCircle2 size={32} />
               </div>
               <div>
-                <h3 className="text-base font-black text-slate-900">Sincronización Exitosa</h3>
+                <h3 className="text-base font-semibold text-slate-900">Sincronización Exitosa</h3>
                 <p className="text-xs text-slate-500 font-medium mt-1">Se han procesado los datos de su CVLAC.</p>
               </div>
               <div className="grid grid-cols-2 gap-4 mt-4">
                 <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
-                  <p className="text-2xl font-black text-indigo-600">{importResults.importados || importResults.count || 0}</p>
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Productos Nuevos</p>
+                  <p className="text-2xl font-semibold text-indigo-600">{importResults.importados || importResults.count || 0}</p>
+                  <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide">Productos Nuevos</p>
                 </div>
                 <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
-                  <p className="text-2xl font-black text-slate-400">{importResults.errores || 0}</p>
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Duplicados/Error</p>
+                  <p className="text-2xl font-semibold text-slate-400">{importResults.errores || 0}</p>
+                  <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide">Duplicados/Error</p>
                 </div>
               </div>
             </div>

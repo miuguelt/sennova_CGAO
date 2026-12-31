@@ -23,8 +23,8 @@ export const SECTION_GROUPS = [
     ariaLabel: 'Secciones del Grupo CGAO',
     modules: ['grupos', 'semilleros', 'investigadores', 'aprendices'],
     tabs: [
-      { id: 'grupos', label: 'Resumen', icon: Layers },
-      { id: 'semilleros', label: 'Semilleros', icon: GraduationCap },
+      { id: 'grupos', label: 'Vista general', icon: Layers },
+      { id: 'semilleros', label: 'Directorio de semilleros', icon: GraduationCap },
       { id: 'investigadores', label: 'Investigadores', icon: Users },
       { id: 'aprendices', label: 'Aprendices', icon: GraduationCap },
     ],

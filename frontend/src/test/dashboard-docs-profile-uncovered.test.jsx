@@ -99,7 +99,6 @@ describe('DashboardModule: acciones y paneles por rol', () => {
     render(<DashboardModule currentUser={{ id: 'admin-1', nombre: 'Administradora', rol: 'admin' }} onModuleAction={onModuleAction} onOpenSearch={onOpenSearch} onNewProject={onNewProject} />);
 
     expect(await screen.findByText('Entregar informe')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Buscar/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Reportes CGAO' }));
     fireEvent.click(screen.getByRole('button', { name: /Nuevo Proyecto/i }));
     fireEvent.click(screen.getByText('Proyectos Totales Centro'));
@@ -110,10 +109,10 @@ describe('DashboardModule: acciones y paneles por rol', () => {
     fireEvent.click(screen.getByText('Revisar prototipo').closest('.cursor-pointer'));
     fireEvent.click(screen.getByRole('button', { name: /Control y Monitoreo CvLAC/i }));
     fireEvent.click(screen.getByRole('button', { name: /Registro de Auditoría en Vivo/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Consolidado SIGP/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Consolidado de reportes/i }));
     fireEvent.click(screen.getByRole('button', { name: /Configuración del Sistema/i }));
 
-    expect(onOpenSearch).toHaveBeenCalledOnce();
+    expect(onOpenSearch).not.toHaveBeenCalled();
     expect(onNewProject).toHaveBeenCalledOnce();
     expect(onModuleAction.mock.calls.map(([action]) => action.module)).toEqual([
       'reportes', 'proyectos', 'productos', 'investigadores', 'aprendices', 'cronograma', 'cronograma', 'cvlac-admin', 'auditoria', 'reportes', 'configuracion',
@@ -391,7 +390,7 @@ describe('PerfilModule: edición, CVLAC y seguridad de cuenta', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Sincronizar' }));
     await waitFor(() => expect(CVLACAPI.importar).toHaveBeenCalledWith('https://scienti.minciencias.gov.co/cvlac/visualizador/actualizado'));
-    expect(onNotify).toHaveBeenCalledWith('¡Éxito! Se importaron 3 productos desde tu CVLaC.', 'success');
+    expect(onNotify).toHaveBeenCalledWith('¡Éxito! Se importaron 3 productos desde tu CvLAC.', 'success');
   });
 
   it('rechaza contraseñas inválidas, carga solo PDF de hasta 10 MB y permite eliminar el CV', async () => {

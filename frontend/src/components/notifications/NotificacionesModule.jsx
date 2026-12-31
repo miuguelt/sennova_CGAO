@@ -214,9 +214,9 @@ const NotificacionesModule = ({ currentUser, onNotify, onNavigate, onModuleActio
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-black text-slate-900 tracking-tight">Centro de Notificaciones</h1>
+              <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">Centro de Notificaciones</h1>
               {stats.noLeidas > 0 && (
-                <span className="bg-emerald-100 text-emerald-800 text-xs font-black px-2.5 py-0.5 rounded-full">
+                <span className="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">
                   {stats.noLeidas} pendientes
                 </span>
               )}
@@ -279,7 +279,7 @@ const NotificacionesModule = ({ currentUser, onNotify, onNavigate, onModuleActio
             <button
               key={p}
               onClick={() => setPriorityFilter(p)}
-              className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
+              className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-normal transition-all whitespace-nowrap ${
                 priorityFilter === p
                   ? 'bg-slate-900 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
@@ -321,19 +321,19 @@ const NotificacionesModule = ({ currentUser, onNotify, onNavigate, onModuleActio
                   
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2 mb-1">
-                      <h3 className={`font-bold text-sm whitespace-normal break-words ${!n.leida ? 'text-slate-900 font-black' : 'text-slate-700'}`}>
+                      <h3 className={`font-bold text-sm whitespace-normal break-words ${!n.leida ? 'text-slate-900 font-semibold' : 'text-slate-700'}`}>
                         {n.titulo}
                       </h3>
                       {!n.leida && (
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-600 text-white animate-pulse">
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-600 text-white animate-pulse">
                           Nuevo
                         </span>
                       )}
-                      <span className={`text-[10px] px-2 py-0.5 rounded-md font-bold uppercase tracking-wider border ${PRIORIDAD_COLORS[n.prioridad] || PRIORIDAD_COLORS.normal}`}>
+                      <span className={`text-[10px] px-2 py-0.5 rounded-md font-bold uppercase tracking-normal border ${PRIORIDAD_COLORS[n.prioridad] || PRIORIDAD_COLORS.normal}`}>
                         {n.prioridad}
                       </span>
                       {n.entidad_tipo && (
-                        <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-md uppercase tracking-wider">
+                        <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-md uppercase tracking-normal">
                           {n.entidad_tipo}
                         </span>
                       )}

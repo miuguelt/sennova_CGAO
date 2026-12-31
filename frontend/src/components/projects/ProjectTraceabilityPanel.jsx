@@ -103,7 +103,7 @@ export default function ProjectTraceabilityPanel({ documentos }) {
                         <span className="font-semibold text-slate-700 block">
                           {doc.titulo} ({doc.formato?.toUpperCase() || 'DOC'})
                         </span>
-                        <span className={`text-[10px] uppercase font-bold tracking-wider ${iconColor}`}>{statusText}</span>
+                        <span className={`text-[10px] uppercase font-bold tracking-normal ${iconColor}`}>{statusText}</span>
                       </div>
                     </li>
                   );

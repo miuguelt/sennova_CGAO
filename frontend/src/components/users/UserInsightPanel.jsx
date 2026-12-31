@@ -68,7 +68,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
   const [messagePriority, setMessagePriority] = useState('normal');
   const [sendingMessage, setSendingMessage] = useState(false);
 
-  // Estado para CVLaC
+  // Estado para CvLAC
   const [showCvModal, setShowCvModal] = useState(false);
   const [cvUrlInput, setCvUrlInput] = useState('');
 
@@ -126,7 +126,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
     try {
       await UsuariosAPI.update(user.id, { cv_lac_url: cvUrlInput });
       user.cv_lac_url = cvUrlInput;
-      onNotify?.('URL de CVLaC actualizada correctamente', 'success');
+      onNotify?.('URL de CvLAC actualizada correctamente', 'success');
       setShowCvModal(false);
     } catch (err) {
       onNotify?.('Error al guardar URL: ' + err.message, 'error');
@@ -371,15 +371,15 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
                   <p className="text-[10px] font-bold text-slate-400 uppercase mb-1">Presupuesto Asignado</p>
-                  {isEditingNested ? <Input type="number" value={editBuffer.presupuesto} onChange={e => setEditBuffer({...editBuffer, presupuesto: e.target.value})} /> : <p className="text-lg font-black text-slate-900">{formatCurrency(data.presupuesto)}</p>}
+                  {isEditingNested ? <Input type="number" value={editBuffer.presupuesto} onChange={e => setEditBuffer({...editBuffer, presupuesto: e.target.value})} /> : <p className="text-lg font-semibold text-slate-900">{formatCurrency(data.presupuesto)}</p>}
                 </div>
                 <div className="p-4 bg-emerald-50/50 rounded-2xl border border-emerald-100">
                   <p className="text-[10px] font-bold text-emerald-600 uppercase mb-1">Ejecución Real</p>
-                  {isEditingNested ? <Input type="number" value={editBuffer.ejecutado} onChange={e => setEditBuffer({...editBuffer, ejecutado: e.target.value})} /> : <p className="text-lg font-black text-emerald-700">{formatCurrency(data.ejecutado)}</p>}
+                  {isEditingNested ? <Input type="number" value={editBuffer.ejecutado} onChange={e => setEditBuffer({...editBuffer, ejecutado: e.target.value})} /> : <p className="text-lg font-semibold text-emerald-700">{formatCurrency(data.ejecutado)}</p>}
                 </div>
               </div>
               <section>
-                <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2 mb-2"><Target size={14} /> Objetivo del Proyecto</h4>
+                <h4 className="text-xs font-bold text-slate-500 uppercase tracking-normal flex items-center gap-2 mb-2"><Target size={14} /> Objetivo del Proyecto</h4>
                 {isEditingNested ? <TextArea value={editBuffer.objetivo} onChange={e => setEditBuffer({...editBuffer, objetivo: e.target.value})} rows={3} /> : <p className="text-sm text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-100">{data.objetivo}</p>}
               </section>
               {!isEditingNested && (
@@ -408,7 +408,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
               <div className="flex items-center justify-between gap-4">
                 <div className="flex-1 p-4 bg-slate-50 rounded-2xl">
                   <p className="text-[10px] font-bold text-slate-400 uppercase mb-1">Aprendices Activos</p>
-                  {isEditingNested ? <Input type="number" value={editBuffer.estudiantes} onChange={e => setEditBuffer({...editBuffer, estudiantes: e.target.value})} /> : <p className="text-2xl font-black text-slate-900">{data.estudiantes}</p>}
+                  {isEditingNested ? <Input type="number" value={editBuffer.estudiantes} onChange={e => setEditBuffer({...editBuffer, estudiantes: e.target.value})} /> : <p className="text-2xl font-semibold text-slate-900">{data.estudiantes}</p>}
                 </div>
                 <div className="flex-1 p-4 bg-slate-50 rounded-2xl text-right">
                   <p className="text-[10px] text-slate-400 font-bold uppercase mb-1">Sede / Centro</p>
@@ -416,7 +416,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                 </div>
               </div>
               <section>
-                <h4 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">Líneas de Investigación</h4>
+                <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-3">Líneas de Investigación</h4>
                 <div className="flex flex-wrap gap-2">{(data.lineas || []).map((l, i) => (<span key={i} className="px-3 py-1.5 bg-violet-50 text-violet-700 rounded-xl text-xs font-bold border border-violet-100">{l}</span>))}</div>
               </section>
             </div>
@@ -450,7 +450,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                 onClick={() => handleLinkItem(item.id)}
               >
                 <div>
-                  <span className="text-sm font-black text-slate-800 group-hover:text-emerald-700">{item.nombre || item.titulo || item.nombre_corto}</span>
+                  <span className="text-sm font-semibold text-slate-800 group-hover:text-emerald-700">{item.nombre || item.titulo || item.nombre_corto}</span>
                   <p className="text-[10px] text-slate-400 font-medium mt-0.5">{item.linea_investigacion || item.codigo_sgps || 'Registro SENNOVA'}</p>
                 </div>
                 <Plus size={16} className="text-slate-300 group-hover:text-emerald-500 group-hover:scale-110 transition-transform" />
@@ -605,9 +605,9 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
 
     const templates = [
       {
-        label: '📝 Actualizar CVLaC',
-        title: 'Recordatorio: Actualización de CVLaC en MinCiencias',
-        body: `Estimado(a) ${user?.nombre || 'investigador(a)'},\n\nLe recordamos mantener actualizada su información y producción académica en la plataforma CVLaC (MinCiencias) para el registro institucional en SENNOVA.`
+        label: '📝 Actualizar CvLAC',
+        title: 'Recordatorio: Actualización de CvLAC en MinCiencias',
+        body: `Estimado(a) ${user?.nombre || 'investigador(a)'},\n\nLe recordamos mantener actualizada su información y producción académica en la plataforma CvLAC (MinCiencias) para el registro institucional en SENNOVA.`
       },
       {
         label: '📊 Avance de Proyecto',
@@ -719,11 +719,11 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
           {/* Destinatario resumen */}
           <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-indigo-700 text-white font-black flex items-center justify-center text-sm shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-indigo-700 text-white font-semibold flex items-center justify-center text-sm shadow-sm">
                 {(user?.nombre || '?').charAt(0)}
               </div>
               <div>
-                <p className="text-xs font-black text-slate-800">{user?.nombre}</p>
+                <p className="text-xs font-semibold text-slate-800">{user?.nombre}</p>
                 <p className="text-[11px] text-slate-500">{user?.email}</p>
               </div>
             </div>
@@ -732,7 +732,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
 
           {/* Plantillas rápidas */}
           <div>
-            <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
+            <label className="text-[11px] font-semibold uppercase tracking-normal text-slate-500 mb-2 flex items-center gap-1.5">
               <Sparkles size={13} className="text-amber-500" /> Plantillas Rápidas
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -782,7 +782,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                     onClick={() => setMessagePriority(p.id)}
                     className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all text-center ${
                       messagePriority === p.id 
-                        ? `${p.color} ring-2 ring-emerald-500 font-black shadow-sm` 
+                        ? `${p.color} ring-2 ring-emerald-500 font-semibold shadow-sm` 
                         : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                     }`}
                   >
@@ -821,7 +821,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
         size="md"
         variant="emerald"
         icon={ExternalLink}
-        title="Enlace Perfil CVLaC"
+        title="Enlace Perfil CvLAC"
         subtitle="MinCiencias Scienti"
         footer={
           <>
@@ -834,10 +834,10 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
       >
         <div className="space-y-4">
           <p className="text-xs text-slate-500 font-medium leading-relaxed">
-            Ingrese la URL pública de la hoja de vida en MinCiencias (Scienti / CVLaC).
+            Ingrese la URL pública de la hoja de vida en MinCiencias (Scienti / CvLAC).
           </p>
           <Input 
-            label="URL CVLaC" 
+            label="URL CvLAC" 
             type="url" 
             value={cvUrlInput} 
             onChange={e => setCvUrlInput(e.target.value)} 
@@ -879,13 +879,13 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
               
               {/* Usuario Info */}
               <div className="flex items-center gap-4 min-w-0">
-                <div className="w-16 h-16 bg-gradient-to-br from-emerald-600 to-indigo-700 text-white rounded-3xl flex items-center justify-center font-black text-2xl shadow-xl shadow-emerald-500/20 ring-4 ring-emerald-50 shrink-0">
+                <div className="w-16 h-16 bg-gradient-to-br from-emerald-600 to-indigo-700 text-white rounded-3xl flex items-center justify-center font-semibold text-2xl shadow-xl shadow-emerald-500/20 ring-4 ring-emerald-50 shrink-0">
                   {(user?.nombre || '?').charAt(0)}
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">{user.nombre}</h2>
-                    <Badge variant={user.is_active !== false ? "success" : "default"} className="font-black text-[9px] uppercase tracking-wider px-2.5 py-0.5">
+                    <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">{user.nombre}</h2>
+                    <Badge variant={user.is_active !== false ? "success" : "default"} className="font-semibold text-[9px] uppercase tracking-normal px-2.5 py-0.5">
                       {user.is_active !== false ? 'Verificado' : 'Inactivo'}
                     </Badge>
                   </div>
@@ -1006,7 +1006,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                   <Input label="Número de Ficha" value={editData.ficha || ''} onChange={e => setEditData({...editData, ficha: e.target.value})} />
                   <Input label="Programa de Formación" value={editData.programa_formacion || ''} onChange={e => setEditData({...editData, programa_formacion: e.target.value})} />
                 </div>
-                <Input label="URL CVLaC" value={editData.cv_lac_url || ''} onChange={e => setEditData({...editData, cv_lac_url: e.target.value})} />
+                <Input label="URL CvLAC" value={editData.cv_lac_url || ''} onChange={e => setEditData({...editData, cv_lac_url: e.target.value})} />
                 
                 <div className="flex justify-end gap-3 pt-6 border-t border-slate-100">
                   <Button variant="outline" onClick={() => setEditMode(false)}>Cancelar</Button>
@@ -1021,7 +1021,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
             {activeTab === 'overview' && stats && (
               <div className="space-y-8 animate-fadeIn">
                 <section>
-                  <h3 className="text-xs font-bold text-slate-600 uppercase tracking-widest mb-3">Estado del Investigador / Aprendiz</h3>
+                  <h3 className="text-xs font-bold text-slate-600 uppercase tracking-wide mb-3">Estado del Investigador / Aprendiz</h3>
                   <div className="p-5 bg-gradient-to-r from-emerald-50/90 to-indigo-50/70 rounded-2xl border border-emerald-200 text-slate-800 leading-relaxed italic text-sm font-semibold shadow-sm">
                     "{stats?.resumen_perfil}"
                   </div>
@@ -1036,8 +1036,8 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                     { label: 'Cumplimiento', val: `${stats?.cumplimiento}%`, color: 'text-amber-800', bg: 'bg-amber-50 border-amber-200' },
                   ].map((kpi, i) => (
                     <div key={i} className={`p-5 rounded-3xl ${kpi.bg} border hover:border-slate-300 transition-all text-center shadow-sm`}>
-                      <p className="text-[10px] font-black uppercase text-slate-700 mb-1">{kpi.label}</p>
-                      <p className={`text-3xl font-black ${kpi.color}`}>{kpi.val}</p>
+                      <p className="text-[10px] font-semibold uppercase text-slate-700 mb-1">{kpi.label}</p>
+                      <p className={`text-3xl font-semibold ${kpi.color}`}>{kpi.val}</p>
                     </div>
                   ))}
                 </div>
@@ -1075,7 +1075,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                                 <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: COLORS[idx % COLORS.length] }} />
                                 {item.name}
                               </span>
-                              <span className="font-black text-slate-900">{item.value}</span>
+                              <span className="font-semibold text-slate-900">{item.value}</span>
                             </div>
                           ))}
                         </div>
@@ -1112,7 +1112,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                       </div>
                       <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between text-xs">
                         <span className="text-slate-700 font-semibold">Saldo por Ejecutar:</span>
-                        <span className="font-black text-indigo-800">
+                        <span className="font-semibold text-indigo-800">
                           {formatCurrency(Math.max(0, (stats?.presupuesto_total || 0) - (stats?.presupuesto_ejecutado || 0)))}
                         </span>
                       </div>
@@ -1138,45 +1138,45 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
                     <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200">
-                      <span className="text-[10px] font-black text-slate-600 uppercase flex items-center gap-1.5 mb-1">
+                      <span className="text-[10px] font-semibold text-slate-600 uppercase flex items-center gap-1.5 mb-1">
                         <Building2 size={12} className="text-slate-500" /> Sede
                       </span>
-                      <p className="font-black text-slate-900 text-sm">{user.sede || 'No especificada'}</p>
+                      <p className="font-semibold text-slate-900 text-sm">{user.sede || 'No especificada'}</p>
                     </div>
 
                     <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200">
-                      <span className="text-[10px] font-black text-slate-600 uppercase flex items-center gap-1.5 mb-1">
+                      <span className="text-[10px] font-semibold text-slate-600 uppercase flex items-center gap-1.5 mb-1">
                         <MapPin size={12} className="text-slate-500" /> Regional
                       </span>
-                      <p className="font-black text-slate-900 text-sm">{user.regional || 'Santander'}</p>
+                      <p className="font-semibold text-slate-900 text-sm">{user.regional || 'Santander'}</p>
                     </div>
 
                     <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200">
-                      <span className="text-[10px] font-black text-slate-600 uppercase flex items-center gap-1.5 mb-1">
+                      <span className="text-[10px] font-semibold text-slate-600 uppercase flex items-center gap-1.5 mb-1">
                         <Shield size={12} className="text-slate-500" /> Rol SENNOVA
                       </span>
-                      <p className="font-black text-emerald-800 text-sm uppercase">{user.rol_sennova || user.rol || 'Investigador'}</p>
+                      <p className="font-semibold text-emerald-800 text-sm uppercase">{user.rol_sennova || user.rol || 'Investigador'}</p>
                     </div>
 
                     <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200">
-                      <span className="text-[10px] font-black text-slate-600 uppercase flex items-center gap-1.5 mb-1">
+                      <span className="text-[10px] font-semibold text-slate-600 uppercase flex items-center gap-1.5 mb-1">
                         <GraduationCap size={12} className="text-slate-500" /> Nivel Académico
                       </span>
-                      <p className="font-black text-slate-900 text-sm">{user.nivel_academico || 'Profesional / Especialista'}</p>
+                      <p className="font-semibold text-slate-900 text-sm">{user.nivel_academico || 'Profesional / Especialista'}</p>
                     </div>
 
                     <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200">
-                      <span className="text-[10px] font-black text-slate-600 uppercase flex items-center gap-1.5 mb-1">
+                      <span className="text-[10px] font-semibold text-slate-600 uppercase flex items-center gap-1.5 mb-1">
                         <BookMarked size={12} className="text-slate-500" /> Programa / Ficha
                       </span>
-                      <p className="font-black text-slate-900 text-sm">
+                      <p className="font-semibold text-slate-900 text-sm">
                         {user.programa_formacion || (user.ficha ? `Ficha ${user.ficha}` : 'SENNOVA Staff')}
                       </p>
                     </div>
 
                     <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200">
-                      <span className="text-[10px] font-black text-slate-600 uppercase flex items-center gap-1.5 mb-1">
-                        <ExternalLink size={12} className="text-slate-500" /> Plataforma CVLaC
+                      <span className="text-[10px] font-semibold text-slate-600 uppercase flex items-center gap-1.5 mb-1">
+                        <ExternalLink size={12} className="text-slate-500" /> Plataforma CvLAC
                       </span>
                       {user.cv_lac_url ? (
                         <a 
@@ -1199,7 +1199,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
             {activeTab === 'projects' && (
               <div className="space-y-6 animate-fadeIn">
                 <div className="flex justify-between items-center">
-                  <h3 className="text-lg font-black text-slate-800">Proyectos Vinculados ({stats?.proyectos_lista?.length || 0})</h3>
+                  <h3 className="text-lg font-semibold text-slate-800">Proyectos Vinculados ({stats?.proyectos_lista?.length || 0})</h3>
                   <Button variant="outline" size="sm" onClick={() => handleOpenLink('proyecto')}>
                     <Plus size={14} className="mr-2" /> Vincular Proyecto
                   </Button>
@@ -1223,7 +1223,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                               <p className="text-[10px] text-slate-500 font-normal">{p.rol}</p>
                             </td>
                             <td className="px-4 py-3 tabular-nums font-medium text-slate-600">{formatCurrency(p.presupuesto)}</td>
-                            <td className="px-4 py-3 tabular-nums font-black text-emerald-600">{formatCurrency(p.ejecutado)}</td>
+                            <td className="px-4 py-3 tabular-nums font-semibold text-emerald-600">{formatCurrency(p.ejecutado)}</td>
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2">
                                 <div className="flex-1 bg-slate-100 h-1.5 rounded-full min-w-[60px]">
@@ -1250,7 +1250,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
             {activeTab === 'production' && (
               <div className="space-y-6 animate-fadeIn">
                 <div className="flex justify-between items-center">
-                  <h3 className="text-lg font-black text-slate-800">Producción Técnica y Académica ({stats?.productos_lista?.length || 0})</h3>
+                  <h3 className="text-lg font-semibold text-slate-800">Producción Técnica y Académica ({stats?.productos_lista?.length || 0})</h3>
                 </div>
                 {stats?.productos_lista?.length > 0 ? (
                   <div className="grid grid-cols-1 gap-3">
@@ -1274,7 +1274,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                             <Package size={20} />
                           </div>
                           <div>
-                            <p className="font-black text-slate-900 group-hover:text-blue-700 transition-colors text-sm">{prod.nombre}</p>
+                            <p className="font-semibold text-slate-900 group-hover:text-blue-700 transition-colors text-sm">{prod.nombre}</p>
                             <p className="text-xs text-slate-500">{prod.tipo} • {prod.fecha || 'Sin fecha'}</p>
                           </div>
                         </div>
@@ -1297,10 +1297,10 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
 
             {activeTab === 'docs' && (
               <div className="space-y-8 animate-fadeIn">
-                <h3 className="text-lg font-black text-slate-800">Expediente y Semilleros</h3>
+                <h3 className="text-lg font-semibold text-slate-800">Expediente y Semilleros</h3>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Card CVLaC */}
+                  {/* Card CvLAC */}
                   <Card className="p-5 flex flex-col justify-between border-slate-100 hover:shadow-md transition-all rounded-3xl group bg-white">
                     <div className="flex items-start gap-4">
                       <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center shrink-0">
@@ -1308,11 +1308,11 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center justify-between">
-                          <p className="font-black text-slate-900 text-sm">Plataforma CVLaC</p>
+                          <p className="font-semibold text-slate-900 text-sm">Plataforma CvLAC</p>
                           {user.cv_lac_url ? (
-                            <Badge variant="success" className="text-[9px] font-black">Registrado</Badge>
+                            <Badge variant="success" className="text-[9px] font-semibold">Registrado</Badge>
                           ) : (
-                            <Badge variant="warning" className="text-[9px] font-black">Pendiente</Badge>
+                            <Badge variant="warning" className="text-[9px] font-semibold">Pendiente</Badge>
                           )}
                         </div>
                         <p className="text-xs text-slate-500 mt-0.5">Hoja de vida MinCiencias</p>
@@ -1326,7 +1326,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                     <div className="mt-4 pt-3 border-t border-slate-100 flex gap-2">
                       {user.cv_lac_url && (
                         <Button variant="outline" size="sm" className="flex-1 text-xs" onClick={() => window.open(user.cv_lac_url, '_blank')}>
-                          <Eye size={14} className="mr-1.5" /> Abrir CVLaC
+                          <Eye size={14} className="mr-1.5" /> Abrir CvLAC
                         </Button>
                       )}
                       <Button variant="secondary" size="sm" className="flex-1 text-xs" onClick={() => setShowCvModal(true)}>
@@ -1343,11 +1343,11 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center justify-between">
-                          <p className="font-black text-slate-900 text-sm">Soporte de Identidad</p>
+                          <p className="font-semibold text-slate-900 text-sm">Soporte de Identidad</p>
                           {identityDoc ? (
-                            <Badge variant="success" className="text-[9px] font-black">Cargado</Badge>
+                            <Badge variant="success" className="text-[9px] font-semibold">Cargado</Badge>
                           ) : (
-                            <Badge variant="default" className="text-[9px] font-black">Sin Archivo</Badge>
+                            <Badge variant="default" className="text-[9px] font-semibold">Sin Archivo</Badge>
                           )}
                         </div>
                         <p className="text-xs text-slate-500 mt-0.5">Documento de identidad (PDF)</p>
@@ -1381,7 +1381,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                 {/* Semilleros Vinculados */}
                 <div className="space-y-4 pt-2">
                   <div className="flex justify-between items-center">
-                    <h4 className="text-xs font-black text-slate-500 uppercase tracking-widest flex items-center gap-2">
+                    <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wide flex items-center gap-2">
                       <BookOpen size={15} className="text-indigo-500" /> Semilleros Vinculados ({stats?.semilleros_lista?.length || 0})
                     </h4>
                     <Button variant="outline" size="sm" onClick={() => handleOpenLink('semillero')}>
@@ -1407,11 +1407,11 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                           }}
                         >
                           <div className="flex items-center gap-3.5">
-                            <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-black text-xs group-hover:scale-110 transition-transform">
+                            <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-semibold text-xs group-hover:scale-110 transition-transform">
                               {i+1}
                             </div>
                             <div>
-                              <span className="text-sm font-black text-slate-800 group-hover:text-indigo-700">{sem.nombre}</span>
+                              <span className="text-sm font-semibold text-slate-800 group-hover:text-indigo-700">{sem.nombre}</span>
                               <p className="text-[10px] text-slate-400 font-medium">Línea: {sem.lineas?.[0] || 'General'}</p>
                             </div>
                           </div>

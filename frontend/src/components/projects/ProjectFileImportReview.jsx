@@ -55,7 +55,7 @@ export default function ProjectFileImportReview({
       {/* Barra de KPIs y acciones masivas */}
       <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-600">Resumen de selección</p>
+          <p className="text-xs font-bold uppercase tracking-normal text-slate-600">Resumen de selección</p>
           <p className="text-sm font-semibold text-slate-900">
             {selectedCount} de {totalFiles} archivos seleccionados ({formatFileSize(selectedBytes)})
           </p>

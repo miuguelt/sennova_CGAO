@@ -164,7 +164,7 @@ const PresupuestoModule = ({ currentUser, onNotify, initialAction, onActionHandl
             <DollarSign size={28} />
           </div>
           <div>
-            <h1 className="text-2xl font-black text-slate-900 tracking-tight">Presupuesto y Finanzas</h1>
+            <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">Presupuesto y Finanzas</h1>
             <p className="text-sm text-slate-500 font-medium">Gestión de rubros y montos estimados del proyecto</p>
           </div>
         </div>
@@ -186,7 +186,7 @@ const PresupuestoModule = ({ currentUser, onNotify, initialAction, onActionHandl
 
       {/* ── Project Selector ── */}
       <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col md:flex-row items-center gap-4">
-        <label className="text-xs font-black text-slate-700 uppercase tracking-widest">Proyecto:</label>
+        <label className="text-xs font-semibold text-slate-700 uppercase tracking-wide">Proyecto:</label>
         <select 
           className="flex-1 w-full px-4 py-2.5 bg-white border-0 ring-1 ring-slate-300 rounded-xl text-sm font-bold text-slate-800 outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
           value={selectedProjectId}
@@ -196,8 +196,8 @@ const PresupuestoModule = ({ currentUser, onNotify, initialAction, onActionHandl
         </select>
         <div className="flex items-center gap-3">
           <div className="text-right">
-            <p className="text-[10px] font-black text-slate-700 uppercase tracking-widest">Total Estimado</p>
-            <p className="text-lg font-black text-emerald-800 tabular-nums">{formatMoney(totalPresupuesto)}</p>
+            <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide">Total Estimado</p>
+            <p className="text-lg font-semibold text-emerald-800 tabular-nums">{formatMoney(totalPresupuesto)}</p>
           </div>
           <div className="p-2 bg-emerald-100 text-emerald-800 rounded-xl">
             <TrendingUp size={20} />
@@ -211,7 +211,7 @@ const PresupuestoModule = ({ currentUser, onNotify, initialAction, onActionHandl
         {/* Breakdown Sidebar */}
         <div className="space-y-6">
           <Card className="p-6 border border-slate-200 shadow-sm bg-white">
-            <h3 className="text-xs font-black text-slate-700 uppercase tracking-widest mb-6 flex items-center gap-2">
+            <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-wide mb-6 flex items-center gap-2">
               <PieChart size={14} className="text-emerald-600" /> Distribución por Rubro
             </h3>
             <div className="space-y-4">
@@ -231,7 +231,7 @@ const PresupuestoModule = ({ currentUser, onNotify, initialAction, onActionHandl
                         </div>
                         <span className="text-xs font-bold text-slate-800">{cat.value}</span>
                       </div>
-                      <span className="text-[11px] font-black text-slate-700 tabular-nums">{formatMoney(catTotal)}</span>
+                      <span className="text-[11px] font-semibold text-slate-700 tabular-nums">{formatMoney(catTotal)}</span>
                     </div>
                     <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
                       <div 
@@ -248,14 +248,13 @@ const PresupuestoModule = ({ currentUser, onNotify, initialAction, onActionHandl
             </div>
           </Card>
 
-          <Card className="p-6 bg-slate-900 text-white border-0 shadow-xl shadow-slate-200 overflow-hidden relative">
-            <div className="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-emerald-500/20 rounded-full blur-2xl" />
-            <h3 className="text-[10px] font-black text-emerald-400 uppercase tracking-widest mb-4">Estado de Ejecución</h3>
+          <Card className="p-6 bg-white border border-slate-200 shadow-sm">
+            <h3 className="text-xs font-medium text-slate-600 mb-3">Estado de ejecución</h3>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-2xl font-black tabular-nums">0%</span>
-              <Badge variant="outline" className="text-emerald-400 border-emerald-500/30 font-black">PLANEACIÓN</Badge>
+              <span className="text-2xl font-semibold text-slate-900 tabular-nums">0%</span>
+              <Badge variant="emerald">Planeación</Badge>
             </div>
-            <p className="text-[11px] text-slate-300 font-medium leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               El presupuesto se encuentra en fase de formulación técnica. No se registran gastos ejecutados.
             </p>
           </Card>
@@ -282,13 +281,13 @@ const PresupuestoModule = ({ currentUser, onNotify, initialAction, onActionHandl
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className={`text-[9px] font-black uppercase tracking-widest ${info.color}`}>{item.categoria}</span>
+                        <span className={`text-[9px] font-semibold uppercase tracking-wide ${info.color}`}>{item.categoria}</span>
                       </div>
-                      <h4 className="font-black text-slate-900">{item.item}</h4>
+                      <h4 className="font-semibold text-slate-900">{item.item}</h4>
                       <p className="text-xs text-slate-500 font-medium">{item.descripcion || 'Sin descripción técnica'}</p>
                     </div>
                     <div className="text-right px-4 border-l border-slate-50">
-                      <p className="text-lg font-black text-slate-900 tabular-nums">{formatMoney(item.valor)}</p>
+                      <p className="text-lg font-semibold text-slate-900 tabular-nums">{formatMoney(item.valor)}</p>
                       <div className="flex justify-end gap-2 mt-2">
                         <button onClick={() => openEdit(idx)} aria-label={`Editar rubro ${item.item}`} className="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all"><Edit2 size={14} /></button>
                         <button onClick={() => removeItem(idx)} aria-label={`Eliminar rubro ${item.item}`} className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-all"><Trash2 size={14} /></button>

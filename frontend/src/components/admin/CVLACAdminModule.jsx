@@ -148,7 +148,7 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
           <div className="flex items-center gap-3">
             <div className="p-2 bg-emerald-100 rounded-lg" aria-hidden="true"><CheckCircle2 className="text-emerald-800" size={18} /></div>
             <div>
-              <p className="text-2xl font-black text-emerald-900 tabular-nums">{usuariosActualizados.length}</p>
+              <p className="text-2xl font-semibold text-emerald-900 tabular-nums">{usuariosActualizados.length}</p>
               <p className="text-xs font-bold text-emerald-800">Actualizados</p>
             </div>
           </div>
@@ -157,7 +157,7 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
           <div className="flex items-center gap-3">
             <div className="p-2 bg-amber-100 rounded-lg" aria-hidden="true"><AlertTriangle className="text-amber-800" size={18} /></div>
             <div>
-              <p className="text-2xl font-black text-amber-950 tabular-nums">{usuariosDesactualizados.length}</p>
+              <p className="text-2xl font-semibold text-amber-950 tabular-nums">{usuariosDesactualizados.length}</p>
               <p className="text-xs font-bold text-amber-900">Desactualizados</p>
             </div>
           </div>
@@ -166,7 +166,7 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
           <div className="flex items-center gap-3">
             <div className="p-2 bg-rose-100 rounded-lg" aria-hidden="true"><XCircle className="text-rose-800" size={18} /></div>
             <div>
-              <p className="text-2xl font-black text-rose-950 tabular-nums">{usuariosSinCVLAC.length}</p>
+              <p className="text-2xl font-semibold text-rose-950 tabular-nums">{usuariosSinCVLAC.length}</p>
               <p className="text-xs font-bold text-rose-900">Sin CVLAC</p>
             </div>
           </div>
@@ -175,7 +175,7 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
           <div className="flex items-center gap-3">
             <div className="p-2 bg-slate-100 rounded-lg" aria-hidden="true"><Users className="text-slate-800" size={18} /></div>
             <div>
-              <p className="text-2xl font-black text-slate-900 tabular-nums">{resumen?.porcentaje_actualizados || 0}%</p>
+              <p className="text-2xl font-semibold text-slate-900 tabular-nums">{resumen?.porcentaje_actualizados || 0}%</p>
               <p className="text-xs font-bold text-slate-700">Tasa Actualización</p>
             </div>
           </div>
@@ -235,11 +235,11 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
           <table className="w-full">
             <thead className="bg-slate-50/80 border-b border-slate-200">
               <tr>
-                <th className="text-left px-4 py-3 text-xs font-black text-slate-700 uppercase tracking-wide">Investigador</th>
-                <th className="text-left px-4 py-3 text-xs font-black text-slate-700 uppercase tracking-wide">Email</th>
-                <th className="text-left px-4 py-3 text-xs font-black text-slate-700 uppercase tracking-wide">Estado CVLAC</th>
-                <th className="text-left px-4 py-3 text-xs font-black text-slate-700 uppercase tracking-wide">URL CVLAC</th>
-                <th className="text-center px-4 py-3 text-xs font-black text-slate-700 uppercase tracking-wide">Acciones</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold text-slate-700 uppercase tracking-wide">Investigador</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold text-slate-700 uppercase tracking-wide">Email</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold text-slate-700 uppercase tracking-wide">Estado CVLAC</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold text-slate-700 uppercase tracking-wide">URL CVLAC</th>
+                <th className="text-center px-4 py-3 text-xs font-semibold text-slate-700 uppercase tracking-wide">Acciones</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -326,7 +326,7 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
         {selectedUser && (
           <div className="space-y-4">
             <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200">
-              <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest mb-0.5">Investigador</p>
+              <p className="text-[10px] font-semibold text-slate-600 uppercase tracking-wide mb-0.5">Investigador</p>
               <p className="font-bold text-slate-900 text-sm">{selectedUser.nombre}</p>
               <p className="text-xs text-slate-500">{selectedUser.email}</p>
             </div>

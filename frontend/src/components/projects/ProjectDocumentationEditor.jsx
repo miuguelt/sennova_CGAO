@@ -243,10 +243,10 @@ export default function ProjectDocumentationEditor({ projectId, currentUser, onN
   }, [fieldFocus]);
   const coherenceButton = record?.revision_coherencia && <button type="button" className={documentationButtonClass} onClick={() => setCoherenceOpen(true)}>Revisar coherencia ({record.revision_coherencia.length})</button>;
 
-  return <FormulationRelationsProvider options={record?.opciones_relaciones}><section ref={editorRef} aria-label="Construcción de documentación" className={`documentation-editor min-w-0 space-y-5 rounded-2xl border border-emerald-200 bg-white p-4 sm:p-5 ${workspace ? 'documentation-editor--workspace' : ''}`}>
+  return <FormulationRelationsProvider options={record?.opciones_relaciones}><section ref={editorRef} aria-label="Construcción de documentación" className={`documentation-editor min-w-0 space-y-3 rounded-2xl border border-emerald-200 bg-white p-4 sm:p-5 ${workspace ? 'documentation-editor--workspace' : ''}`}>
     <div className="documentation-heading"><div>
       <h3>{workspace ? 'Construye la documentación de tu proyecto' : 'Construir documentación'}</h3>
-      <p>Desarrolla tus ideas, completa los datos compartidos y prepara los documentos para su revisión.</p>
+      <p>{workspace ? 'Completa los datos compartidos y prepara tus documentos.' : 'Desarrolla tus ideas, completa los datos compartidos y prepara los documentos para su revisión.'}</p>
       {!workspace && <p>La aplicación prepara borradores; confirma su vigencia y tramita las firmas y la presentación por el canal de la convocatoria.</p>}
     </div>{workspace && record && <ProjectDocumentationProgress summary={record.avance_documental} disclosure />}{!workspace && <button type="button" aria-expanded={opened} className={documentationButtonClass} onClick={() => setOpened(value => !value)}>{opened ? 'Ocultar constructor' : 'Construir documentación'}</button>}</div>
     {opened && <>
@@ -276,11 +276,15 @@ export default function ProjectDocumentationEditor({ projectId, currentUser, onN
           {[['redactar', 'Redactar proyecto'], ['documentos', 'Documentos y versiones'], ['comunes', 'Datos compartidos']].map(([key, title]) => <button key={key} type="button" aria-pressed={view === key} onClick={() => setView(key)}>{title}</button>)}
           {coherenceButton}
         </nav>}
-        {record.advertencias?.length > 0 && <section aria-label="Datos por aclarar" className="documentation-warnings space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950"><h4 className="font-bold">Datos por aclarar antes de revisar</h4><ul className="w-full list-disc pl-5">{record.advertencias.map((warning, index) => <li key={index}>{warning}</li>)}</ul>
-          {commonValues.inconsistencias_fuente && <div className="flex w-full flex-wrap items-center gap-2"><button type="button" className={documentationButtonClass} onClick={() => goToField({ campo: 'comunes.inconsistencias_fuente' })}>Aclarar datos de la fuente</button>
-            {record.campos_comunes.some(field => field.key === 'aclaraciones_fuente') && <button type="button" className={documentationButtonClass} onClick={() => goToField({ campo: 'comunes.aclaraciones_fuente' })}>Registrar aclaración con soporte</button>}
-            <details className="documentation-source-detail"><summary className="cursor-pointer py-2">Ver el pendiente y cómo aclararlo</summary><p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{commonValues.inconsistencias_fuente}</p><p>Conserva el pendiente original y registra el valor confirmado, el soporte, la fecha y la persona que verificó la información en el registro de aclaraciones.</p></details>
-          </div>}
+        {record.advertencias?.length > 0 && <section aria-label="Datos por aclarar" className="documentation-warnings rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-sm text-amber-950">
+          <details className="w-full">
+            <summary className="cursor-pointer font-semibold py-1">Datos por aclarar antes de revisar ({record.advertencias.length})</summary>
+            <ul className="w-full list-disc pl-5 mt-2 space-y-1">{record.advertencias.map((warning, index) => <li key={index}>{warning}</li>)}</ul>
+            {commonValues.inconsistencias_fuente && <div className="mt-2 flex w-full flex-wrap items-center gap-2"><button type="button" className={documentationButtonClass} onClick={() => goToField({ campo: 'comunes.inconsistencias_fuente' })}>Aclarar datos de la fuente</button>
+              {record.campos_comunes.some(field => field.key === 'aclaraciones_fuente') && <button type="button" className={documentationButtonClass} onClick={() => goToField({ campo: 'comunes.aclaraciones_fuente' })}>Registrar aclaración con soporte</button>}
+              <details className="documentation-source-detail"><summary className="cursor-pointer py-2">Ver el pendiente y cómo aclararlo</summary><p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{commonValues.inconsistencias_fuente}</p><p>Conserva el pendiente original y registra el valor confirmado, el soporte, la fecha y la persona que verificó la información en el registro de aclaraciones.</p></details>
+            </div>}
+          </details>
         </section>}
         {(!workspace || !record.ruta_formulacion) && coherenceButton}
         <Modal isOpen={coherenceOpen} onClose={() => setCoherenceOpen(false)} title="Coherencia del proyecto" variant="clean" size="xl" footer={<button type="button" className={documentationButtonClass} onClick={() => setCoherenceOpen(false)}>Volver al formulario</button>}>

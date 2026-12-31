@@ -120,7 +120,7 @@ const AprendizCard = ({
       <div className="space-y-4">
         {/* Cabecera de la Tarjeta */}
         <div className="flex items-start gap-3.5 pr-8">
-          <div className={`w-13 h-13 min-w-[3.25rem] rounded-2xl flex items-center justify-center font-black text-xl shadow-md uppercase transition-all ${
+          <div className={`w-13 h-13 min-w-[3.25rem] rounded-2xl flex items-center justify-center font-semibold text-xl shadow-md uppercase transition-all ${
             user.is_active 
               ? 'bg-gradient-to-br from-indigo-600 to-indigo-800 text-white shadow-indigo-500/20 ring-2 ring-indigo-100' 
               : 'bg-slate-100 text-slate-400 ring-1 ring-slate-200'
@@ -129,7 +129,7 @@ const AprendizCard = ({
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5 mb-1">
-              <Badge variant="indigo" className="font-extrabold text-[9px] uppercase tracking-wider px-2 py-0.5">
+              <Badge variant="indigo" className="font-extrabold text-[9px] uppercase tracking-normal px-2 py-0.5">
                 {user.rol_sennova || 'Aprendiz'}
               </Badge>
               {user.is_active ? (
@@ -142,7 +142,7 @@ const AprendizCard = ({
                 </span>
               )}
             </div>
-            <h3 className="font-black text-slate-900 text-base leading-tight group-hover:text-indigo-600 transition-colors">
+            <h3 className="font-semibold text-slate-900 text-base leading-tight group-hover:text-indigo-600 transition-colors">
               {user.nombre}
             </h3>
           </div>
@@ -151,7 +151,7 @@ const AprendizCard = ({
         {/* Ficha y Programa de Formación */}
         <div className="bg-slate-50/90 p-3 rounded-2xl border border-slate-200/70 space-y-1.5">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-black font-mono bg-slate-900 text-white px-2 py-0.5 rounded-md tracking-wider">
+            <span className="text-[10px] font-semibold font-mono bg-slate-900 text-white px-2 py-0.5 rounded-md tracking-normal">
               FICHA {user.ficha || 'S/N'}
             </span>
             {user.documento && (
@@ -191,7 +191,7 @@ const AprendizCard = ({
         {isLinked ? (
           <div className="p-3 bg-gradient-to-br from-indigo-50 to-blue-50/60 rounded-2xl border border-indigo-100/90 relative group/semillero">
             <div className="flex items-center justify-between gap-1 mb-1">
-              <span className="text-[9px] font-black text-indigo-700 uppercase tracking-widest flex items-center gap-1">
+              <span className="text-[9px] font-semibold text-indigo-700 uppercase tracking-wide flex items-center gap-1">
                 <GraduationCap size={12} className="text-indigo-600" /> Semillero CGAO
               </span>
               <button 
@@ -201,7 +201,7 @@ const AprendizCard = ({
                 Cambiar
               </button>
             </div>
-            <p className="text-xs font-black text-slate-900">
+            <p className="text-xs font-semibold text-slate-900">
               {semilleroAsignado?.sigla ? `${semilleroAsignado.sigla} — ` : ''}{semilleroAsignado?.nombre}
             </p>
             {semilleroAsignado?.linea_investigacion && (
@@ -215,13 +215,13 @@ const AprendizCard = ({
             <div className="flex items-center gap-2">
               <AlertTriangle size={14} className="text-amber-600 shrink-0" />
               <div>
-                <p className="text-[10px] font-black text-amber-800 uppercase tracking-tight">Sin Semillero</p>
+                <p className="text-[10px] font-semibold text-amber-800 uppercase tracking-tight">Sin Semillero</p>
                 <p className="text-[10px] text-amber-700 font-medium">Pendiente por vincular</p>
               </div>
             </div>
             <button 
               onClick={(e) => { e.stopPropagation(); onOpenQuickLink(user); }}
-              className="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-[10px] font-black uppercase tracking-wider transition-colors shrink-0 shadow-xs"
+              className="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-[10px] font-semibold uppercase tracking-normal transition-colors shrink-0 shadow-xs"
             >
               + Vincular
             </button>
@@ -233,7 +233,7 @@ const AprendizCard = ({
       {isDragOver && (
         <div className="absolute inset-0 bg-indigo-700/95 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center animate-fadeIn z-30 text-white">
           <Zap size={44} className="text-amber-300 animate-pulse mb-2" />
-          <h4 className="font-black text-lg">Asignar Semillero</h4>
+          <h4 className="font-semibold text-lg">Asignar Semillero</h4>
           <p className="text-indigo-100 text-xs mt-1 font-medium">Suelta aquí para vincular a este aprendiz</p>
         </div>
       )}
@@ -242,13 +242,13 @@ const AprendizCard = ({
       <div className="mt-4 pt-3.5 flex items-center justify-between border-t border-slate-100 relative z-10">
         <div className="flex items-center gap-1.5">
           <Award size={14} className="text-emerald-600" />
-          <span className="text-[10px] font-black text-slate-500 uppercase tracking-tight">
+          <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-tight">
             {user.vinculacion?.estado || (user.is_active ? 'Activo' : 'Inactivo')}
           </span>
         </div>
         <button 
           onClick={(e) => { e.stopPropagation(); onViewActivity(user); }}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl transition-all text-[10px] font-black uppercase tracking-wider shadow-2xs"
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl transition-all text-[10px] font-semibold uppercase tracking-normal shadow-2xs"
         >
           Ver perfil <Activity size={12} />
         </button>
@@ -603,15 +603,15 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
           <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/15 rounded-full -translate-y-1/3 translate-x-1/3 blur-3xl pointer-events-none" />
           <div className="relative z-10">
             <div className="flex items-center gap-2 mb-4">
-              <Badge className="bg-indigo-500/25 text-indigo-200 border-indigo-500/40 text-[10px] font-black uppercase tracking-[0.25em] px-3 py-1">
+              <Badge className="bg-indigo-500/25 text-indigo-200 border-indigo-500/40 text-[10px] font-semibold uppercase tracking-[0.25em] px-3 py-1">
                 SENNOVA • Regional Santander
               </Badge>
-              <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/30 text-[10px] font-black uppercase tracking-wider px-3 py-1">
+              <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/30 text-[10px] font-semibold uppercase tracking-normal px-3 py-1">
                 Centro de Gestión Empresarial del Oriente
               </Badge>
             </div>
             
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight mb-4">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight mb-4">
               Semilleros de <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-indigo-100">Talento</span> CGAO
             </h1>
             <p className="text-slate-300 font-normal text-sm sm:text-base leading-relaxed mb-8">
@@ -629,7 +629,7 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
               
               <button
                 onClick={() => setIsPoolVisible(!isPoolVisible)}
-                className={`h-12 px-5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 border ${
+                className={`h-12 px-5 rounded-xl font-bold text-xs uppercase tracking-normal transition-all flex items-center gap-2 border ${
                   isPoolVisible 
                     ? 'bg-indigo-600 text-white border-indigo-400 shadow-lg shadow-indigo-600/30 ring-2 ring-indigo-400/40' 
                     : 'bg-white/10 text-slate-200 hover:bg-white/20 hover:text-white border-white/20'
@@ -641,7 +641,7 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
 
               <button
                 onClick={handleExportCSV}
-                className="h-12 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-slate-800/80 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 transition-all flex items-center gap-2"
+                className="h-12 px-4 rounded-xl font-bold text-xs uppercase tracking-normal bg-slate-800/80 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 transition-all flex items-center gap-2"
                 title="Exportar listado a Excel/CSV"
               >
                 <Download size={16} className="text-emerald-400" /> Exportar Reporte
@@ -657,11 +657,11 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
               <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-2xl">
                 <Users size={22} />
               </div>
-              <Badge variant="indigo" className="text-[10px] font-black">TOTAL</Badge>
+              <Badge variant="indigo" className="text-[10px] font-semibold">TOTAL</Badge>
             </div>
             <div className="mt-3">
-              <p className="text-3xl font-black text-slate-900 tracking-tight tabular-nums">{stats.total}</p>
-              <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-0.5">Aprendices Registrados</p>
+              <p className="text-3xl font-semibold text-slate-900 tracking-tight tabular-nums">{stats.total}</p>
+              <p className="text-[10px] font-bold text-slate-500 uppercase tracking-normal mt-0.5">Aprendices Registrados</p>
             </div>
           </Card>
 
@@ -670,11 +670,11 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
               <div className="p-2.5 bg-emerald-50 text-emerald-600 rounded-2xl">
                 <GraduationCap size={22} />
               </div>
-              <Badge variant="emerald" className="text-[10px] font-black">{stats.porcentajeVinculacion}%</Badge>
+              <Badge variant="emerald" className="text-[10px] font-semibold">{stats.porcentajeVinculacion}%</Badge>
             </div>
             <div className="mt-3">
-              <p className="text-3xl font-black text-emerald-700 tracking-tight tabular-nums">{stats.vinculados}</p>
-              <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-0.5">Con Semillero Asignado</p>
+              <p className="text-3xl font-semibold text-emerald-700 tracking-tight tabular-nums">{stats.vinculados}</p>
+              <p className="text-[10px] font-bold text-slate-500 uppercase tracking-normal mt-0.5">Con Semillero Asignado</p>
             </div>
           </Card>
 
@@ -686,16 +686,16 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
                 <AlertTriangle size={22} />
               </div>
               {stats.huerfanos > 0 && (
-                <span className="animate-pulse bg-amber-200 text-amber-900 text-[9px] font-black px-2 py-0.5 rounded-full uppercase">
+                <span className="animate-pulse bg-amber-200 text-amber-900 text-[9px] font-semibold px-2 py-0.5 rounded-full uppercase">
                   Pendientes
                 </span>
               )}
             </div>
             <div className="mt-3">
-              <p className={`text-3xl font-black tracking-tight tabular-nums ${stats.huerfanos > 0 ? 'text-amber-800' : 'text-slate-800'}`}>
+              <p className={`text-3xl font-semibold tracking-tight tabular-nums ${stats.huerfanos > 0 ? 'text-amber-800' : 'text-slate-800'}`}>
                 {stats.huerfanos}
               </p>
-              <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-0.5">Sin Semillero</p>
+              <p className="text-[10px] font-bold text-slate-500 uppercase tracking-normal mt-0.5">Sin Semillero</p>
             </div>
           </Card>
 
@@ -704,11 +704,11 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
               <div className="p-2.5 bg-white/10 text-indigo-300 rounded-2xl">
                 <BookOpen size={22} />
               </div>
-              <Badge className="bg-white/20 text-white border-0 text-[10px] font-black">CGAO</Badge>
+              <Badge className="bg-white/20 text-white border-0 text-[10px] font-semibold">CGAO</Badge>
             </div>
             <div className="mt-3">
-              <p className="text-3xl font-black text-white tracking-tight tabular-nums">{stats.semillerosCount}</p>
-              <p className="text-[10px] font-bold text-indigo-200 uppercase tracking-wider mt-0.5">Semilleros Activos</p>
+              <p className="text-3xl font-semibold text-white tracking-tight tabular-nums">{stats.semillerosCount}</p>
+              <p className="text-[10px] font-bold text-indigo-200 uppercase tracking-normal mt-0.5">Semilleros Activos</p>
             </div>
           </Card>
         </div>
@@ -721,7 +721,7 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
           
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 relative z-10">
             <div>
-              <h3 className="text-lg sm:text-xl font-black text-white flex items-center gap-2.5">
+              <h3 className="text-lg sm:text-xl font-semibold text-white flex items-center gap-2.5">
                 <BookOpen size={22} className="text-indigo-400" />
                 Semilleros de Investigación del Centro CGAO
               </h3>
@@ -738,7 +738,7 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
                   Mostrar Todos
                 </button>
               )}
-              <Badge className="bg-indigo-500/30 text-indigo-200 border-indigo-400/30 uppercase font-black text-[9px] tracking-widest px-3 py-1">
+              <Badge className="bg-indigo-500/30 text-indigo-200 border-indigo-400/30 uppercase font-semibold text-[9px] tracking-wide px-3 py-1">
                 Catálogo Activo
               </Badge>
             </div>
@@ -766,7 +766,7 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-black uppercase font-mono bg-indigo-500 text-white px-2.5 py-0.5 rounded-lg">
+                    <span className="text-[10px] font-semibold uppercase font-mono bg-indigo-500 text-white px-2.5 py-0.5 rounded-lg">
                       {s.sigla || s.nombre.substring(0, 8)}
                     </span>
                     <span className="text-[10px] font-bold text-indigo-200 bg-white/10 px-2 py-0.5 rounded-md flex items-center gap-1">
@@ -774,7 +774,7 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
                     </span>
                   </div>
 
-                  <h4 className="text-sm font-black text-white leading-snug group-hover:text-indigo-200 transition-colors mb-2">
+                  <h4 className="text-sm font-semibold text-white leading-snug group-hover:text-indigo-200 transition-colors mb-2">
                     {s.nombre}
                   </h4>
 
@@ -845,7 +845,7 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
             </div>
 
             {/* Contador de Resultados */}
-            <Badge variant="indigo" className="h-10 px-4 font-black text-xs uppercase tracking-wider">
+            <Badge variant="indigo" className="h-10 px-4 font-semibold text-xs uppercase tracking-normal">
               {filteredUsers.length} Aprendices
             </Badge>
           </div>
@@ -853,7 +853,7 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
 
         {/* Fila 2: Filtros por Semillero y Programa */}
         <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-black text-slate-400 uppercase tracking-wider mr-2 flex items-center gap-1">
+          <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-normal mr-2 flex items-center gap-1">
             <Filter size={12} /> Semillero:
           </span>
 
@@ -907,7 +907,7 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
           {/* Selector de Programas si hay múltiples */}
           {availablePrograms.length > 0 && (
             <div className="ml-auto flex items-center gap-2">
-              <span className="text-[11px] font-black text-slate-400 uppercase tracking-wider">Programa:</span>
+              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-normal">Programa:</span>
               <select
                 value={selectedProgramaFilter}
                 onChange={(e) => setSelectedProgramaFilter(e.target.value)}
@@ -945,7 +945,7 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
           <div className="w-18 h-18 bg-indigo-50 text-indigo-500 rounded-3xl flex items-center justify-center mx-auto mb-4">
             <Users size={36} />
           </div>
-          <h3 className="text-lg font-black text-slate-900">No se encontraron aprendices semilleristas</h3>
+          <h3 className="text-lg font-semibold text-slate-900">No se encontraron aprendices semilleristas</h3>
           <p className="text-slate-500 text-sm mt-1 mx-auto font-medium">
             Intenta cambiar los filtros de búsqueda o registra un nuevo aprendiz en el Centro de Gestión Empresarial del Oriente.
           </p>
@@ -991,13 +991,13 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
       >
         <div className="space-y-5">
           <div className="p-4 bg-indigo-50/70 border border-indigo-100 rounded-2xl">
-            <p className="text-xs font-black text-indigo-900">Aprendiz Seleccionado:</p>
+            <p className="text-xs font-semibold text-indigo-900">Aprendiz Seleccionado:</p>
             <p className="text-sm font-bold text-slate-800 mt-0.5">{quickLinkModal.user?.nombre}</p>
             <p className="text-xs text-slate-500">Ficha: {quickLinkModal.user?.ficha || 'S/N'} • {quickLinkModal.user?.programa_formacion}</p>
           </div>
 
           <div>
-            <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-semibold text-slate-700 uppercase tracking-normal mb-2">
               Seleccionar Semillero CGAO:
             </label>
             <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
@@ -1015,10 +1015,10 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
                   >
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-black uppercase font-mono bg-indigo-600 text-white px-2 py-0.5 rounded-md">
+                        <span className="text-[10px] font-semibold uppercase font-mono bg-indigo-600 text-white px-2 py-0.5 rounded-md">
                           {s.sigla || 'SEM'}
                         </span>
-                        <h4 className="text-xs font-black text-slate-900">{s.nombre}</h4>
+                        <h4 className="text-xs font-semibold text-slate-900">{s.nombre}</h4>
                       </div>
                       {s.linea_investigacion && (
                         <p className="text-[11px] text-slate-500 mt-1">📍 {s.linea_investigacion}</p>
@@ -1041,7 +1041,7 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
               onChange={(e) => setQuickLinkModal({ ...quickLinkModal, estado: e.target.value })}
             />
             <div>
-              <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-normal mb-1.5">
                 Centro / Regional
               </label>
               <div className="px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-600">
@@ -1100,7 +1100,7 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
               />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-normal mb-1.5">
                 Programa de Formación
               </label>
               <input

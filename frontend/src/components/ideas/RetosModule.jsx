@@ -202,9 +202,9 @@ const RetosModule = ({ currentUser, onNotify, onModuleAction, initialAction, onA
         <div>
           <div className="flex items-center gap-1.5 text-amber-600 mb-1">
             <Zap size={16} fill="currentColor" />
-            <span className="text-[10px] font-bold uppercase tracking-widest">Semillero de Oportunidades</span>
+            <span className="text-[10px] font-bold uppercase tracking-wide">Semillero de Oportunidades</span>
           </div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">Banco de Retos</h1>
+          <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">Banco de Retos</h1>
           <p className="text-sm text-slate-500">Identificación de necesidades del sector productivo para transformarlas en proyectos de investigación e innovación.</p>
         </div>
         <Button onClick={handleOpenCreate} variant="primary" className="bg-amber-600 hover:bg-amber-700 h-11 px-6 shadow-lg shadow-amber-200/50 border-0">
@@ -249,7 +249,7 @@ const RetosModule = ({ currentUser, onNotify, onModuleAction, initialAction, onA
         {/* Pool de Semilleros para Arrastrar */}
         <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 overflow-hidden">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-[10px] font-black text-slate-700 uppercase tracking-widest flex items-center gap-2">
+            <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide flex items-center gap-2">
               <Users size={14} className="text-amber-600" /> Semilleros Disponibles para Asignar
             </p>
             <span className="text-[9px] text-slate-600 font-bold uppercase italic">Arrastra un semillero hacia un reto</span>
@@ -298,12 +298,12 @@ const RetosModule = ({ currentUser, onNotify, onModuleAction, initialAction, onA
                     <div className={`p-2 rounded-lg ${sector.bg} ${sector.color} group-hover:scale-110 transition-transform`}>
                       <Icon size={20} />
                     </div>
-                    <Badge variant={estado.variant} dot className="text-[10px] font-black uppercase tracking-tighter">
+                    <Badge variant={estado.variant} dot className="text-[10px] font-semibold uppercase tracking-tighter">
                       {estado.label}
                     </Badge>
                   </div>
 
-                  <h3 className="font-black text-slate-900 text-lg mb-2 leading-tight group-hover:text-amber-700 transition-colors">
+                  <h3 className="font-semibold text-slate-900 text-lg mb-2 leading-tight group-hover:text-amber-700 transition-colors">
                     {reto.titulo}
                   </h3>
                   
@@ -320,7 +320,7 @@ const RetosModule = ({ currentUser, onNotify, onModuleAction, initialAction, onA
                       <span className="text-[10px] font-bold text-slate-600">{new Date(reto.created_at).toLocaleDateString('es-CO')}</span>
                     </div>
                     <div className="flex flex-col gap-2">
-                      <div className={`px-2 py-1 rounded text-[10px] font-black uppercase tracking-widest w-fit ${sector.bg} ${sector.color}`}>
+                      <div className={`px-2 py-1 rounded text-[10px] font-semibold uppercase tracking-wide w-fit ${sector.bg} ${sector.color}`}>
                         {reto.sector_productivo || 'General'}
                       </div>
                       {reto.semillero_asignado_id && (
@@ -340,7 +340,7 @@ const RetosModule = ({ currentUser, onNotify, onModuleAction, initialAction, onA
               <div className="w-20 h-20 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Target size={40} className="text-amber-300" />
               </div>
-              <h3 className="text-xl font-black text-slate-900 mb-2">No encontramos lo que buscas</h3>
+              <h3 className="text-xl font-semibold text-slate-900 mb-2">No encontramos lo que buscas</h3>
               <p className="text-slate-500 mx-auto">Ajusta los filtros o busca con palabras más generales para encontrar retos de investigación.</p>
               <Button variant="outline" className="mt-6" onClick={() => { setSearchTerm(''); setSectorFilter(''); setEstadoFilter(''); }}>
                 Limpiar Filtros
@@ -364,8 +364,8 @@ const RetosModule = ({ currentUser, onNotify, onModuleAction, initialAction, onA
             title={selectedReto.titulo}
             badge={
               <div className="flex flex-wrap gap-2">
-                <Badge variant={estado.variant} className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">{estado.label}</Badge>
-                <Badge variant="amber" className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">{selectedReto.prioridad} prioridad</Badge>
+                <Badge variant={estado.variant} className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-normal">{estado.label}</Badge>
+                <Badge variant="amber" className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-normal">{selectedReto.prioridad} prioridad</Badge>
               </div>
             }
             footer={
@@ -397,7 +397,7 @@ const RetosModule = ({ currentUser, onNotify, onModuleAction, initialAction, onA
           >
             <div className="space-y-6">
               <section>
-                <h3 className="text-xs font-black text-slate-700 uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
+                <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
                   <Info size={14} className="text-amber-600" /> Descripción del Problema
                 </h3>
                 <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 text-slate-800 leading-relaxed text-xs font-medium">
@@ -407,14 +407,14 @@ const RetosModule = ({ currentUser, onNotify, onModuleAction, initialAction, onA
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
-                  <p className="text-[10px] font-black text-slate-700 uppercase mb-1">Sector Impactado</p>
+                  <p className="text-[10px] font-semibold text-slate-700 uppercase mb-1">Sector Impactado</p>
                   <p className="text-xs font-bold text-slate-900 flex items-center gap-2">
                     <span className={`w-2 h-2 rounded-full ${sector.bg.replace('50', '500')}`} />
                     {selectedReto.sector_productivo}
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
-                  <p className="text-[10px] font-black text-slate-700 uppercase mb-1">Empresa / Origen</p>
+                  <p className="text-[10px] font-semibold text-slate-700 uppercase mb-1">Empresa / Origen</p>
                   <p className="text-xs font-bold text-slate-900 flex items-center gap-2">
                     <Building size={14} className="text-slate-600" />
                     {selectedReto.empresa_solicitante || 'No especificada'}
@@ -422,7 +422,7 @@ const RetosModule = ({ currentUser, onNotify, onModuleAction, initialAction, onA
                 </div>
                 {selectedReto.semillero_asignado_id && (
                   <div className="sm:col-span-2 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 shadow-sm">
-                    <p className="text-[10px] font-black text-emerald-800 uppercase mb-1">Semillero Vinculado a la Solución</p>
+                    <p className="text-[10px] font-semibold text-emerald-800 uppercase mb-1">Semillero Vinculado a la Solución</p>
                     <p className="text-xs font-bold text-emerald-950 flex items-center gap-2">
                       <Users size={14} className="text-emerald-600" />
                       {semilleros.find(s => s.id === selectedReto.semillero_asignado_id)?.nombre || selectedReto.semillero_nombre || 'Semillero Asignado'}

@@ -18,28 +18,28 @@ const DRAWER_VARIANTS = {
     headerBg: 'bg-gradient-to-br from-emerald-50 via-teal-50/80 to-emerald-100/60 border-b border-emerald-200',
     iconBg: 'bg-emerald-700 text-white shadow-md shadow-emerald-900/20',
     titleColor: 'text-slate-900',
-    activeTab: 'text-emerald-800 border-b-2 border-emerald-600 bg-white shadow-sm font-black',
+    activeTab: 'text-emerald-800 border-b-2 border-emerald-600 bg-white shadow-sm font-semibold',
     inactiveTab: 'text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 font-bold',
   },
   sena: {
     headerBg: 'bg-gradient-to-br from-emerald-50 via-white to-emerald-100/60 border-b border-emerald-200',
     iconBg: 'bg-[#1e6800] text-white shadow-md shadow-emerald-950/20',
     titleColor: 'text-slate-900',
-    activeTab: 'text-emerald-800 border-b-2 border-emerald-600 bg-white shadow-sm font-black',
+    activeTab: 'text-emerald-800 border-b-2 border-emerald-600 bg-white shadow-sm font-semibold',
     inactiveTab: 'text-slate-600 hover:text-slate-950 hover:bg-white/80 font-bold',
   },
   indigo: {
     headerBg: 'bg-gradient-to-br from-indigo-50 via-blue-50/80 to-indigo-100/60 border-b border-indigo-200',
     iconBg: 'bg-indigo-700 text-white shadow-md shadow-indigo-900/20',
     titleColor: 'text-slate-900',
-    activeTab: 'text-indigo-800 border-b-2 border-indigo-600 bg-white shadow-sm font-black',
+    activeTab: 'text-indigo-800 border-b-2 border-indigo-600 bg-white shadow-sm font-semibold',
     inactiveTab: 'text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 font-bold',
   },
   clean: {
     headerBg: 'bg-white border-b border-slate-200',
     iconBg: 'bg-slate-100 text-slate-900',
     titleColor: 'text-slate-900',
-    activeTab: 'text-slate-900 border-b-2 border-slate-900 bg-white shadow-sm font-black',
+    activeTab: 'text-slate-900 border-b-2 border-slate-900 bg-white shadow-sm font-semibold',
     inactiveTab: 'text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 font-bold',
   },
 };
@@ -195,7 +195,7 @@ export const Drawer = ({
             <div className="space-y-2">
               <h2
                 id={titleId}
-                className={`text-xl sm:text-2xl font-black leading-tight tracking-tight ${style.titleColor}`}
+                className={`text-xl sm:text-2xl font-semibold leading-tight tracking-tight ${style.titleColor}`}
               >
                 {title}
               </h2>

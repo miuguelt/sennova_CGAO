@@ -67,7 +67,7 @@ export const ErrorBanner = ({
         </div>
         <div className="space-y-1 min-w-0">
           {title && (
-            <h4 className={cn('text-sm font-black tracking-tight leading-snug', config.titleColor)}>
+            <h4 className={cn('text-sm font-semibold tracking-tight leading-snug', config.titleColor)}>
               {title}
             </h4>
           )}

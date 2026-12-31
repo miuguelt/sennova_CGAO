@@ -152,7 +152,7 @@ export default function ProjectFormulationGuide({ guide, step, projectId, curren
                 {review.failed && <p role="alert" className="text-sm text-amber-900">El navegador no pudo guardar tus marcas. Puedes revisar aquí, pero las marcas se perderán al cerrar la guía.</p>}
                 <div className="flex items-center justify-between text-sm font-bold text-slate-700">
                   <span>Aspectos que has revisado</span>
-                  <span className="text-emerald-700 font-black">{checklistPercent}%</span>
+                  <span className="text-emerald-700 font-semibold">{checklistPercent}%</span>
                 </div>
                 <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
                   <div

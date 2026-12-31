@@ -68,9 +68,9 @@ const QuickActionHub = ({ isOpen, currentUser, onClose, onAction }) => {
           <div>
             <div className="flex items-center gap-2 text-emerald-700 mb-1">
               <Zap size={16} className="fill-emerald-600 text-emerald-600" aria-hidden="true" />
-              <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest">Centro de Acción Rápida</span>
+              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wide">Centro de Acción Rápida</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-tight tracking-tight">¿Qué deseas gestionar?</h2>
+            <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 leading-tight tracking-tight">¿Qué deseas gestionar?</h2>
           </div>
           <button
             onClick={onClose}
@@ -110,13 +110,13 @@ const QuickActionHub = ({ isOpen, currentUser, onClose, onAction }) => {
         <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between pb-safe">
           <div className="hidden sm:flex items-center gap-4 text-xs text-slate-600 font-medium">
             <span className="flex items-center gap-1.5 font-bold">
-              <kbd className="px-1.5 py-0.5 bg-slate-200 rounded text-[10px] font-black border border-slate-300 text-slate-700" aria-hidden="true">Ctrl</kbd>
+              <kbd className="px-1.5 py-0.5 bg-slate-200 rounded text-[10px] font-semibold border border-slate-300 text-slate-700" aria-hidden="true">Ctrl</kbd>
               <span>+</span>
-              <kbd className="px-1.5 py-0.5 bg-slate-200 rounded text-[10px] font-black border border-slate-300 text-slate-700" aria-hidden="true">J</kbd>
+              <kbd className="px-1.5 py-0.5 bg-slate-200 rounded text-[10px] font-semibold border border-slate-300 text-slate-700" aria-hidden="true">J</kbd>
               <span>para alternar</span>
             </span>
           </div>
-          <div className="flex items-center gap-1.5 text-[10px] font-black text-emerald-700 uppercase tracking-widest mx-auto sm:mx-0">
+          <div className="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-700 uppercase tracking-wide mx-auto sm:mx-0">
             <LayoutGrid size={14} aria-hidden="true" />
             <span>SISTEMA SENNOVA CGAO</span>
           </div>

@@ -52,22 +52,22 @@ const UserCard = ({ user, onEdit, onDelete, onToggleActive, onViewActivity }) =>
       </div>
 
       <div className="flex justify-between items-start">
-        <div className={`w-12 h-12 rounded-xl flex items-center justify-center font-black text-xl transition-colors uppercase ${user.is_active ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-400'}`}>
+        <div className={`w-12 h-12 rounded-xl flex items-center justify-center font-semibold text-xl transition-colors uppercase ${user.is_active ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-400'}`}>
           {user.nombre.charAt(0)}
         </div>
         <div className="flex gap-2 mr-6">
           <Badge
             variant={user.rol === 'admin' ? 'danger' : 'success'}
-            className="font-black text-[9px] uppercase tracking-wider"
+            className="font-semibold text-[9px] uppercase tracking-normal"
           >
             {user.rol === 'admin' ? 'ADMIN' : 'INVESTIGADOR'}
           </Badge>
-          {!user.is_active && <Badge variant="default" className="text-[9px] font-black uppercase">Inactivo</Badge>}
+          {!user.is_active && <Badge variant="default" className="text-[9px] font-semibold uppercase">Inactivo</Badge>}
         </div>
       </div>
 
       <div>
-        <h3 className="font-black text-slate-900 group-hover:text-emerald-700 transition-colors">{user.nombre}</h3>
+        <h3 className="font-semibold text-slate-900 group-hover:text-emerald-700 transition-colors">{user.nombre}</h3>
         <p className="text-[11px] font-medium text-slate-500 flex items-center gap-1.5 mt-1">
           <Mail size={12} className="text-slate-400" /> {user.email}
         </p>
@@ -87,7 +87,7 @@ const UserCard = ({ user, onEdit, onDelete, onToggleActive, onViewActivity }) =>
       <div className="flex items-center justify-between pt-4 border-t border-slate-100">
         <div className="flex items-center gap-1.5">
           <Activity size={14} className="text-emerald-500" />
-          <span className="text-[10px] font-black text-slate-400 uppercase tracking-tighter">Impacto: {user.impacto || 0}%</span>
+          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-tighter">Impacto: {user.impacto || 0}%</span>
         </div>
         {user.cv_lac_url && (
           <a
@@ -235,7 +235,7 @@ const InvestigadoresModule = ({ onNotify }) => {
         <div className="lg:w-2/3 bg-white/40 backdrop-blur-md p-10 rounded-3xl border border-white shadow-sm flex flex-col justify-center relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
           <div className="relative z-10">
-            <h1 className="text-4xl font-black text-slate-900 tracking-tight leading-none mb-4">Talento SENNOVA</h1>
+            <h1 className="text-4xl font-semibold text-slate-900 tracking-tight leading-none mb-4">Talento SENNOVA</h1>
             <p className="text-slate-500 font-medium leading-relaxed">
               Gestione el capital intelectual del Centro. Supervise los perfiles de investigadores, asigne roles y audite su impacto formativo y científico.
             </p>
@@ -254,15 +254,15 @@ const InvestigadoresModule = ({ onNotify }) => {
           <Card className="p-8 bg-gradient-to-br from-emerald-600 to-emerald-800 text-white flex flex-col justify-between border-0 shadow-xl shadow-emerald-500/20">
             <Users size={32} className="opacity-50" />
             <div>
-              <p className="text-5xl font-black tabular-nums">{stats?.total || users.length}</p>
-              <p className="text-[10px] font-black uppercase tracking-widest opacity-80 mt-2">Investigadores</p>
+              <p className="text-5xl font-semibold tabular-nums">{stats?.total || users.length}</p>
+              <p className="text-[10px] font-semibold uppercase tracking-wide opacity-80 mt-2">Investigadores</p>
             </div>
           </Card>
           <Card className="p-8 bg-gradient-to-br from-indigo-600 to-indigo-800 text-white flex flex-col justify-between border-0 shadow-xl shadow-indigo-500/20">
             <GraduationCap size={32} className="opacity-50" />
             <div>
-              <p className="text-5xl font-black tabular-nums">{stats?.por_nivel?.Doctorado || 0}</p>
-              <p className="text-[10px] font-black uppercase tracking-widest opacity-80 mt-2">Doctorados</p>
+              <p className="text-5xl font-semibold tabular-nums">{stats?.por_nivel?.Doctorado || 0}</p>
+              <p className="text-[10px] font-semibold uppercase tracking-wide opacity-80 mt-2">Doctorados</p>
             </div>
           </Card>
         </div>
@@ -300,7 +300,7 @@ const InvestigadoresModule = ({ onNotify }) => {
             <option value="false">Inactivos</option>
           </select>
         </div>
-        <Badge variant="indigo" className="h-10 px-4 font-black">EXHIBIENDO {filteredUsers.length} PERFILES</Badge>
+        <Badge variant="indigo" className="h-10 px-4 font-semibold">EXHIBIENDO {filteredUsers.length} PERFILES</Badge>
       </div>
 
       {/* ── User Grid ── */}
@@ -395,30 +395,30 @@ const InvestigadoresModule = ({ onNotify }) => {
               { cls: 'bg-emerald-50 border-emerald-100', vCls: 'text-emerald-700', lCls: 'text-emerald-600', tCls: 'text-emerald-500', rol: 'investigador', label: 'Investigadores', desc: 'Liderazgo de proyectos I+D+i.' },
             ].map(r => (
               <div key={r.rol} className={`${r.cls} p-5 rounded-3xl border`}>
-                <p className={`text-3xl font-black ${r.vCls}`}>{users.filter(u => u.rol === r.rol).length}</p>
-                <p className={`text-[10px] font-black ${r.lCls} uppercase tracking-widest mt-1`}>{r.label}</p>
+                <p className={`text-3xl font-semibold ${r.vCls}`}>{users.filter(u => u.rol === r.rol).length}</p>
+                <p className={`text-[10px] font-semibold ${r.lCls} uppercase tracking-wide mt-1`}>{r.label}</p>
                 <p className={`text-[9px] ${r.tCls} mt-2 italic font-medium`}>{r.desc}</p>
               </div>
             ))}
           </div>
 
           <div className="space-y-3">
-            <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2 mb-2">
+            <h4 className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide flex items-center gap-2 mb-2">
               <Key size={14} className="text-indigo-500" /> Privilegios y Seguridad
             </h4>
             <div className="space-y-2 max-h-60 overflow-y-auto custom-scrollbar pr-1">
               {users.map(u => (
                 <div key={u.id} className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
                   <div className="flex items-center gap-3">
-                    <div className={`w-8 h-8 rounded-xl flex items-center justify-center font-black text-xs ${u.rol === 'admin' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}`}>
+                    <div className={`w-8 h-8 rounded-xl flex items-center justify-center font-semibold text-xs ${u.rol === 'admin' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}`}>
                       {u.nombre.charAt(0)}
                     </div>
                     <div>
-                      <p className="text-xs font-black text-slate-900">{u.nombre}</p>
+                      <p className="text-xs font-semibold text-slate-900">{u.nombre}</p>
                       <p className="text-[10px] font-medium text-slate-500">{u.email}</p>
                     </div>
                   </div>
-                  <Badge variant={u.rol === 'admin' ? 'danger' : 'success'} className="text-[8px] font-black">
+                  <Badge variant={u.rol === 'admin' ? 'danger' : 'success'} className="text-[8px] font-semibold">
                     {u.rol.toUpperCase()}
                   </Badge>
                 </div>

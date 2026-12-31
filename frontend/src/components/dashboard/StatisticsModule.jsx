@@ -24,10 +24,10 @@ const MetricCard = ({ label, value, trend, icon: Icon, colorCls }) => (
     <div className={`absolute top-0 right-0 w-24 h-24 -mr-8 -mt-8 rounded-full opacity-5 group-hover:scale-110 transition-transform ${colorCls.replace('text', 'bg')}`} />
     <div className="flex items-center justify-between relative z-10">
       <div>
-        <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest mb-1">{label}</p>
-        <h3 className="text-3xl font-black text-slate-900 tracking-tighter tabular-nums">{value}</h3>
+        <p className="text-[10px] font-semibold text-slate-600 uppercase tracking-wide mb-1">{label}</p>
+        <h3 className="text-3xl font-semibold text-slate-900 tracking-tighter tabular-nums">{value}</h3>
         {trend && (
-          <div className={`flex items-center mt-2 text-[10px] font-black ${trend > 0 ? 'text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-200' : 'text-rose-800 bg-rose-100 px-2 py-0.5 rounded-full border border-rose-200'}`}>
+          <div className={`flex items-center mt-2 text-[10px] font-semibold ${trend > 0 ? 'text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-200' : 'text-rose-800 bg-rose-100 px-2 py-0.5 rounded-full border border-rose-200'}`}>
             {trend > 0 ? <ArrowUpRight size={10} className="mr-1" /> : <ArrowDownRight size={10} className="mr-1" />}
             <span>{Math.abs(trend)}% vs mes anterior</span>
           </div>
@@ -109,7 +109,7 @@ const StatisticsModule = ({ onNotify }) => {
             <BarChart3 size={28} />
           </div>
           <div>
-            <h1 className="text-2xl font-black text-slate-900 tracking-tight">Analítica SENNOVA</h1>
+            <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">Analítica SENNOVA</h1>
             <p className="text-sm text-slate-500 font-medium">Visualización de impacto y rendimiento institucional</p>
           </div>
         </div>
@@ -135,12 +135,12 @@ const StatisticsModule = ({ onNotify }) => {
       <div className="hidden print:block mb-10 border-b-4 border-emerald-600 pb-6">
         <div className="flex justify-between items-end">
           <div>
-            <h1 className="text-3xl font-black text-slate-900 uppercase">Reporte Ejecutivo de Gestión Científica</h1>
-            <p className="text-emerald-600 font-black tracking-widest mt-1">SISTEMA SENNOVA - CENTRO CGAO</p>
+            <h1 className="text-3xl font-semibold text-slate-900 uppercase">Reporte Ejecutivo de Gestión Científica</h1>
+            <p className="text-emerald-600 font-semibold tracking-wide mt-1">SISTEMA SENNOVA - CENTRO CGAO</p>
           </div>
           <div className="text-right">
             <p className="text-xs font-bold text-slate-500">FECHA DE GENERACIÓN</p>
-            <p className="text-lg font-black text-slate-900">{new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+            <p className="text-lg font-semibold text-slate-900">{new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
           </div>
         </div>
       </div>
@@ -160,8 +160,8 @@ const StatisticsModule = ({ onNotify }) => {
         <Card className="p-8 border border-slate-200 shadow-sm bg-white">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h3 className="font-black text-slate-900 text-lg">Estado de la Cartera</h3>
-              <p className="text-[10px] text-slate-700 font-bold uppercase tracking-widest mt-1">Distribución operativa de proyectos</p>
+              <h3 className="font-semibold text-slate-900 text-lg">Estado de la Cartera</h3>
+              <p className="text-[10px] text-slate-700 font-bold uppercase tracking-wide mt-1">Distribución operativa de proyectos</p>
             </div>
             <div className="p-2 bg-slate-100 rounded-xl"><Activity size={18} className="text-slate-700" /></div>
           </div>
@@ -196,7 +196,7 @@ const StatisticsModule = ({ onNotify }) => {
                     <div className="w-3 h-3 rounded-full" style={{ backgroundColor: COLORS[idx % COLORS.length] }} />
                     <span className="text-xs font-bold text-slate-700">{item.name}</span>
                   </div>
-                  <span className="text-sm font-black text-slate-900 tabular-nums">{item.value}</span>
+                  <span className="text-sm font-semibold text-slate-900 tabular-nums">{item.value}</span>
                 </div>
               ))}
             </div>
@@ -207,8 +207,8 @@ const StatisticsModule = ({ onNotify }) => {
         <Card className="p-8 border border-slate-200 shadow-sm bg-white">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h3 className="font-black text-slate-900 text-lg">Inversión por Tipología</h3>
-              <p className="text-[10px] text-slate-700 font-bold uppercase tracking-widest mt-1">Recursos asignados según categoría</p>
+              <h3 className="font-semibold text-slate-900 text-lg">Inversión por Tipología</h3>
+              <p className="text-[10px] text-slate-700 font-bold uppercase tracking-wide mt-1">Recursos asignados según categoría</p>
             </div>
             <div className="p-2 bg-slate-100 rounded-xl"><Target size={18} className="text-slate-700" /></div>
           </div>
@@ -247,42 +247,42 @@ const StatisticsModule = ({ onNotify }) => {
       <Card className="p-0 border border-slate-200 shadow-sm overflow-hidden bg-white">
         <div className="p-8 border-b border-slate-100 flex items-center justify-between">
           <div>
-            <h3 className="font-black text-slate-900 text-lg">Proyectos de Mayor Impacto</h3>
-            <p className="text-[10px] text-slate-700 font-bold uppercase tracking-widest mt-1">Basado en productos y presupuesto</p>
+            <h3 className="font-semibold text-slate-900 text-lg">Proyectos de Mayor Impacto</h3>
+            <p className="text-[10px] text-slate-700 font-bold uppercase tracking-wide mt-1">Basado en productos y presupuesto</p>
           </div>
-          <Button variant="outline" size="sm" className="text-[10px] font-black uppercase border-slate-300 text-slate-800">Ver Auditoría Completa</Button>
+          <Button variant="outline" size="sm" className="text-[10px] font-semibold uppercase border-slate-300 text-slate-800">Ver Auditoría Completa</Button>
         </div>
         
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
               <tr className="bg-slate-50 border-b border-slate-200">
-                <th className="px-8 py-4 text-[10px] font-black text-slate-700 uppercase tracking-widest">Proyecto</th>
-                <th className="px-8 py-4 text-[10px] font-black text-slate-700 uppercase tracking-widest">Líder</th>
-                <th className="px-8 py-4 text-[10px] font-black text-slate-700 uppercase tracking-widest">Productos</th>
-                <th className="px-8 py-4 text-[10px] font-black text-slate-700 uppercase tracking-widest text-right">Inversión</th>
-                <th className="px-8 py-4 text-[10px] font-black text-slate-700 uppercase tracking-widest text-center">Documentación</th>
+                <th className="px-8 py-4 text-[10px] font-semibold text-slate-700 uppercase tracking-wide">Proyecto</th>
+                <th className="px-8 py-4 text-[10px] font-semibold text-slate-700 uppercase tracking-wide">Líder</th>
+                <th className="px-8 py-4 text-[10px] font-semibold text-slate-700 uppercase tracking-wide">Productos</th>
+                <th className="px-8 py-4 text-[10px] font-semibold text-slate-700 uppercase tracking-wide text-right">Inversión</th>
+                <th className="px-8 py-4 text-[10px] font-semibold text-slate-700 uppercase tracking-wide text-center">Documentación</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {projectsData.sort((a,b) => (b.presupuesto_total || 0) - (a.presupuesto_total || 0)).slice(0, 5).map(p => (
                 <tr key={p.id} className="hover:bg-slate-50/80 transition-colors group">
                   <td className="px-8 py-5">
-                    <p className="text-sm font-black text-slate-900 group-hover:text-emerald-700 transition-colors">{p.nombre_corto || p.nombre}</p>
+                    <p className="text-sm font-semibold text-slate-900 group-hover:text-emerald-700 transition-colors">{p.nombre_corto || p.nombre}</p>
                     <p className="text-[10px] text-slate-600 font-bold uppercase mt-1">{p.codigo_sgps || 'SIN CÓDIGO'}</p>
                   </td>
                   <td className="px-8 py-5">
                     <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-[10px] font-black text-slate-700 uppercase">
+                      <div className="w-6 h-6 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-[10px] font-semibold text-slate-700 uppercase">
                         {(p.lider || 'I').charAt(0)}
                       </div>
                       <span className="text-xs font-bold text-slate-700">{p.lider || 'Investigador Principal'}</span>
                     </div>
                   </td>
                   <td className="px-8 py-5">
-                    <Badge variant="emerald" className="font-black text-[10px]">{p.total_productos || 0}</Badge>
+                    <Badge variant="emerald" className="font-semibold text-[10px]">{p.total_productos || 0}</Badge>
                   </td>
-                  <td className="px-8 py-5 text-right font-black text-slate-900 text-sm tabular-nums">
+                  <td className="px-8 py-5 text-right font-semibold text-slate-900 text-sm tabular-nums">
                     ${(p.presupuesto_total || 0).toLocaleString('es-CO')}
                   </td>
                   <td className="px-8 py-5">
@@ -299,7 +299,7 @@ const StatisticsModule = ({ onNotify }) => {
       <div className="p-6 bg-amber-50 rounded-3xl border border-amber-100 flex gap-4 no-print">
         <Info size={24} className="text-amber-500 shrink-0" />
         <div className="space-y-1">
-          <p className="text-sm font-black text-amber-900">Nota sobre la veracidad de los datos</p>
+          <p className="text-sm font-semibold text-amber-900">Nota sobre la veracidad de los datos</p>
           <p className="text-xs text-amber-800 leading-relaxed font-medium">
             El avance documental reúne la información guardada y los documentos vigentes de cada proyecto. El estado administrativo no determina este porcentaje. Consulte los reportes disponibles para revisar los demás indicadores institucionales.
           </p>

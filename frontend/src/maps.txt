@@ -1,4 +1,4 @@
-﻿api\config.js:40:    return detail.map((item) => item.msg || item.message).filter(Boolean).join('. ') || fallback;
+api\config.js:40:    return detail.map((item) => item.msg || item.message).filter(Boolean).join('. ') || fallback;
 components\admin\AuditoriaModule.jsx:64:    const rows = filteredLogs.map(log => [
 components\admin\AuditoriaModule.jsx:73:    const csv = [headers, ...rows].map(r => r.join(',')).join('\n');
 components\admin\AuditoriaModule.jsx:217:              ) : filteredLogs.map(log => (
@@ -24,11 +24,6 @@ components\deliverables\CronogramaModule.jsx:284:               {['Fase I', 'Fas
 components\deliverables\CronogramaModule.jsx:295:                       {items.map(item => (
 components\deliverables\CronogramaModule.jsx:347:                  options={['Fase I', 'Fase II', 'Fase III', 'Fase Final'].map(f => ({value: f, label: f}))}
 components\deliverables\CronogramaModule.jsx:360:                options={proyectos.map(p => ({value: p.id, label: p.nombre_corto || p.nombre}))}
-components\groups\GruposModule.jsx:288:          Array(6).fill(0).map((_, i) => <GroupCardSkeleton key={i} />)
-components\groups\GruposModule.jsx:290:          filtered.map(g => (
-components\groups\GruposModule.jsx:393:                      ).map((l, i) => (
-components\groups\GruposModule.jsx:579:                    options={usuarios.map(u => ({ value: u.id, label: u.nombre }))}
-components\groups\GruposModule.jsx:603:                    integrantes.map(i => (
 components\ideas\RetosModule.jsx:162:            {SECTORES.map(s => <option key={s.value} value={s.value}>{s.value}</option>)}
 components\ideas\RetosModule.jsx:170:            {ESTADOS.map(e => <option key={e.value} value={e.value}>{e.label}</option>)}
 components\ideas\RetosModule.jsx:184:          {filteredRetos.map(reto => {

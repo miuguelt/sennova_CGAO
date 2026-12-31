@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 const TAB_VARIANTS = {
   emerald: {
     container: 'bg-slate-50/90 border-b border-slate-200',
-    activeTab: 'text-emerald-800 border-b-2 border-emerald-600 bg-white shadow-xs font-black',
+    activeTab: 'text-emerald-800 border-b-2 border-emerald-600 bg-white shadow-xs font-semibold',
     inactiveTab: 'text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 font-bold',
     activeBadge: 'bg-emerald-100 text-emerald-900',
     inactiveBadge: 'bg-slate-200 text-slate-800',
@@ -12,7 +12,7 @@ const TAB_VARIANTS = {
   },
   sena: {
     container: 'bg-emerald-50/50 border-b border-emerald-200',
-    activeTab: 'text-emerald-900 border-b-2 border-emerald-700 bg-white shadow-xs font-black',
+    activeTab: 'text-emerald-900 border-b-2 border-emerald-700 bg-white shadow-xs font-semibold',
     inactiveTab: 'text-slate-700 hover:text-slate-950 hover:bg-white/80 font-bold',
     activeBadge: 'bg-emerald-100 text-emerald-900',
     inactiveBadge: 'bg-slate-200 text-slate-800',
@@ -20,7 +20,7 @@ const TAB_VARIANTS = {
   },
   indigo: {
     container: 'bg-indigo-50/40 border-b border-indigo-200',
-    activeTab: 'text-indigo-900 border-b-2 border-indigo-700 bg-white shadow-xs font-black',
+    activeTab: 'text-indigo-900 border-b-2 border-indigo-700 bg-white shadow-xs font-semibold',
     inactiveTab: 'text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 font-bold',
     activeBadge: 'bg-indigo-100 text-indigo-900',
     inactiveBadge: 'bg-slate-200 text-slate-800',
@@ -28,7 +28,7 @@ const TAB_VARIANTS = {
   },
   clean: {
     container: 'bg-white border-b border-slate-200',
-    activeTab: 'text-slate-950 border-b-2 border-slate-950 bg-white shadow-xs font-black',
+    activeTab: 'text-slate-950 border-b-2 border-slate-950 bg-white shadow-xs font-semibold',
     inactiveTab: 'text-slate-600 hover:text-slate-950 hover:bg-slate-50 font-bold',
     activeBadge: 'bg-slate-900 text-white',
     inactiveBadge: 'bg-slate-200 text-slate-800',
@@ -36,7 +36,7 @@ const TAB_VARIANTS = {
   },
   pills: {
     container: 'bg-slate-100 p-1 rounded-2xl border border-slate-200',
-    activeTab: 'bg-white text-emerald-800 shadow-sm font-black rounded-xl',
+    activeTab: 'bg-white text-emerald-800 shadow-sm font-semibold rounded-xl',
     inactiveTab: 'text-slate-600 hover:text-slate-950 font-bold rounded-xl',
     activeBadge: 'bg-emerald-100 text-emerald-900',
     inactiveBadge: 'bg-slate-200 text-slate-800',
@@ -205,7 +205,7 @@ export const ScrollableTabs = ({
               aria-controls={`tabpanel-${tab.id}`}
               disabled={tab.disabled}
               onClick={() => onTabChange && onTabChange(tab.id)}
-              className={`flex items-center shrink-0 tracking-wider uppercase whitespace-nowrap transition-all select-none ${sizeCls} ${tabRounded} ${
+              className={`flex items-center shrink-0 tracking-normal uppercase whitespace-nowrap transition-all select-none ${sizeCls} ${tabRounded} ${
                 isActive ? style.activeTab : style.inactiveTab
               } ${tab.disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'} ${tabClassName}`}
               title={tab.label}
@@ -214,7 +214,7 @@ export const ScrollableTabs = ({
               <span className="whitespace-normal break-words">{tab.label}</span>
               {typeof tab.count !== 'undefined' && (
                 <span
-                  className={`text-[10px] px-1.5 py-0.5 rounded-full font-black ml-0.5 shrink-0 ${
+                  className={`text-[10px] px-1.5 py-0.5 rounded-full font-semibold ml-0.5 shrink-0 ${
                     isActive ? style.activeBadge : style.inactiveBadge
                   }`}
                 >

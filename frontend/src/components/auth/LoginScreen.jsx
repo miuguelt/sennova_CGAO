@@ -94,7 +94,7 @@ const LoginScreen = ({ onLogin, onRegister, apiError: externalApiError }) => {
         <Icon size={18} aria-hidden="true" />
       </div>
       <h4 className="text-xs font-semibold text-slate-900">{title}</h4>
-      <p className="text-xs text-slate-600 leading-snug">{desc}</p>
+      <p className="text-xs text-slate-600 leading-snug text-center">{desc}</p>
     </div>
   );
 
@@ -154,7 +154,7 @@ const LoginScreen = ({ onLogin, onRegister, apiError: externalApiError }) => {
               <Lightbulb size={26} className="text-white" aria-hidden="true" />
             </div>
             <h1 className="text-xl font-semibold text-slate-900">SENNOVA CGAO</h1>
-            <p className="text-sm text-slate-600 mt-0.5">Gestión de investigación y semilleros</p>
+            <p className="text-sm text-slate-600 mt-0.5 text-center">Gestión de investigación y semilleros</p>
           </div>
 
           <Card className="p-8 shadow-2xl shadow-slate-200/50 border-0 ring-1 ring-slate-100">
@@ -170,7 +170,7 @@ const LoginScreen = ({ onLogin, onRegister, apiError: externalApiError }) => {
                   aria-selected={isLogin === value}
                   onClick={() => switchMode(value)}
                   className={[
-                    'flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-xl transition-all',
+                    'flex-1 py-3 text-xs font-semibold uppercase tracking-wide rounded-xl transition-all',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500',
                     isLogin === value
                       ? 'bg-white text-slate-950 shadow-md border border-slate-200'
@@ -252,7 +252,7 @@ const LoginScreen = ({ onLogin, onRegister, apiError: externalApiError }) => {
                 type="submit"
                 variant="sena"
                 size="lg"
-                className="w-full h-14 text-sm font-black uppercase tracking-widest shadow-xl shadow-emerald-500/20"
+                className="w-full h-14 text-sm font-semibold uppercase tracking-wide shadow-xl shadow-emerald-500/20"
                 disabled={loading}
               >
                 {loading && <Loader2 size={18} className="animate-spin mr-2" aria-hidden="true" />}

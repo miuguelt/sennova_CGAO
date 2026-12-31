@@ -31,7 +31,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       outline: "border-2 border-slate-300 bg-white text-slate-800 hover:bg-slate-50 hover:border-slate-400 hover:text-slate-950 font-bold",
       ghost: "text-slate-700 hover:bg-slate-100 hover:text-slate-950 font-bold",
       danger: "bg-rose-700 text-white hover:bg-rose-800 shadow-md shadow-rose-900/20 active:scale-95 transition-all font-bold",
-      warning: "bg-amber-500 text-slate-950 hover:bg-amber-400 border border-amber-600 shadow-md shadow-amber-900/10 active:scale-95 transition-all font-black",
+      warning: "bg-amber-500 text-slate-950 hover:bg-amber-400 border border-amber-600 shadow-md shadow-amber-900/10 active:scale-95 transition-all font-semibold",
       indigo: "bg-indigo-700 text-white hover:bg-indigo-800 shadow-md shadow-indigo-900/20 active:scale-95 transition-all font-bold",
       success: "bg-emerald-700 text-white hover:bg-emerald-800 shadow-md shadow-emerald-900/20 active:scale-95 transition-all font-bold",
     };

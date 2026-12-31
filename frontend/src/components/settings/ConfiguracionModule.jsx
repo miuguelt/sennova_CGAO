@@ -30,7 +30,7 @@ const SidebarItem = ({ id, label, icon: Icon, active, onClick }) => (
 
 const SectionHeader = ({ title, subtitle }) => (
   <div className="mb-8">
-    <h2 className="text-2xl font-black text-slate-900 tracking-tight">{title}</h2>
+    <h2 className="text-2xl font-semibold text-slate-900 tracking-tight">{title}</h2>
     <p className="text-slate-500 text-sm mt-1 font-medium">{subtitle}</p>
   </div>
 );
@@ -76,7 +76,7 @@ const ConfiguracionModule = ({ currentUser, onUpdateUser, onNotify }) => {
       
       {/* Header */}
       <div className="mb-10">
-        <h1 className="text-4xl font-black text-slate-900 tracking-tighter">Control de Sistema</h1>
+        <h1 className="text-4xl font-semibold text-slate-900 tracking-tighter">Control de Sistema</h1>
         <p className="text-slate-500 mt-2 font-medium">Gestiona tu identidad digital y parámetros de la plataforma.</p>
       </div>
 
@@ -89,7 +89,7 @@ const ConfiguracionModule = ({ currentUser, onUpdateUser, onNotify }) => {
           <SidebarItem id="notifications" label="Notificaciones" icon={Bell} active={activeTab === 'notifications'} onClick={setActiveTab} />
           {currentUser?.rol === 'admin' && (
             <div className="pt-4 mt-4 border-t border-slate-100">
-              <p className="px-5 text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Admin Panel</p>
+              <p className="px-5 text-[10px] font-semibold text-slate-400 uppercase tracking-wide mb-3">Admin Panel</p>
               <SidebarItem id="system" label="Infraestructura" icon={Cpu} active={activeTab === 'system'} onClick={setActiveTab} />
             </div>
           )}
@@ -120,7 +120,7 @@ const ConfiguracionModule = ({ currentUser, onUpdateUser, onNotify }) => {
                 <form onSubmit={handleUpdateProfile} className="space-y-8">
                   <div className="flex flex-col md:flex-row items-center gap-8 mb-10 pb-10 border-b border-slate-50">
                     <div className="relative group">
-                      <div className="w-24 h-24 rounded-[2rem] bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-3xl font-black shadow-2xl shadow-emerald-500/20 transform group-hover:rotate-6 transition-transform">
+                      <div className="w-24 h-24 rounded-[2rem] bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-3xl font-semibold shadow-2xl shadow-emerald-500/20 transform group-hover:rotate-6 transition-transform">
                         {(profile.nombre || '?').charAt(0)}
                       </div>
                       <button type="button" className="absolute -bottom-2 -right-2 p-2 bg-white rounded-xl shadow-lg border border-slate-100 text-slate-600 hover:text-emerald-600 transition-colors">
@@ -131,15 +131,15 @@ const ConfiguracionModule = ({ currentUser, onUpdateUser, onNotify }) => {
                       <h4 className="text-xl font-bold text-slate-900">{profile.nombre || 'Sin nombre'}</h4>
                       <p className="text-sm text-slate-500 font-medium">{profile.email}</p>
                       <div className="flex gap-2 mt-3">
-                        <Badge variant="outline" className="bg-emerald-50 border-emerald-100 text-emerald-700 font-black text-[10px]">{currentUser?.rol_sennova || 'S/R'}</Badge>
-                        <Badge variant="outline" className="bg-slate-50 border-slate-100 text-slate-500 font-black text-[10px]">{profile.sede || 'Sede No Definida'}</Badge>
+                        <Badge variant="outline" className="bg-emerald-50 border-emerald-100 text-emerald-700 font-semibold text-[10px]">{currentUser?.rol_sennova || 'S/R'}</Badge>
+                        <Badge variant="outline" className="bg-slate-50 border-slate-100 text-slate-500 font-semibold text-[10px]">{profile.sede || 'Sede No Definida'}</Badge>
                       </div>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black text-slate-700 uppercase tracking-widest ml-1">Nombre Completo</label>
+                      <label className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide ml-1">Nombre Completo</label>
                       <input 
                         className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-bold text-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:bg-white outline-none transition-all"
                         value={profile.nombre}
@@ -147,7 +147,7 @@ const ConfiguracionModule = ({ currentUser, onUpdateUser, onNotify }) => {
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black text-slate-700 uppercase tracking-widest ml-1">Nivel Académico</label>
+                      <label className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide ml-1">Nivel Académico</label>
                       <select 
                         className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-bold text-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:bg-white outline-none transition-all appearance-none"
                         value={profile.nivel_academico}
@@ -163,7 +163,7 @@ const ConfiguracionModule = ({ currentUser, onUpdateUser, onNotify }) => {
                       </select>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black text-slate-700 uppercase tracking-widest ml-1">Documento de Identidad</label>
+                      <label className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide ml-1">Documento de Identidad</label>
                       <input 
                         className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-bold text-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:bg-white outline-none transition-all"
                         value={profile.documento || ''}
@@ -171,7 +171,7 @@ const ConfiguracionModule = ({ currentUser, onUpdateUser, onNotify }) => {
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black text-slate-700 uppercase tracking-widest ml-1">Celular / WhatsApp</label>
+                      <label className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide ml-1">Celular / WhatsApp</label>
                       <input 
                         className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-bold text-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:bg-white outline-none transition-all"
                         value={profile.celular || ''}
@@ -181,7 +181,7 @@ const ConfiguracionModule = ({ currentUser, onUpdateUser, onNotify }) => {
                     {currentUser?.rol === 'aprendiz' && (
                       <>
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black text-slate-700 uppercase tracking-widest ml-1">Ficha de Caracterización</label>
+                          <label className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide ml-1">Ficha de Caracterización</label>
                           <input 
                             className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-bold text-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:bg-white outline-none transition-all"
                             value={profile.ficha || ''}
@@ -189,7 +189,7 @@ const ConfiguracionModule = ({ currentUser, onUpdateUser, onNotify }) => {
                           />
                         </div>
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black text-slate-700 uppercase tracking-widest ml-1">Programa de Formación</label>
+                          <label className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide ml-1">Programa de Formación</label>
                           <input 
                             className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-bold text-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:bg-white outline-none transition-all"
                             value={profile.programa_formacion || ''}
@@ -199,7 +199,7 @@ const ConfiguracionModule = ({ currentUser, onUpdateUser, onNotify }) => {
                       </>
                     )}
                     <div className="space-y-2 md:col-span-2">
-                      <label className="text-[10px] font-black text-slate-700 uppercase tracking-widest ml-1">URL CVLAC (Scienti)</label>
+                      <label className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide ml-1">URL CVLAC (Scienti)</label>
                       <div className="relative">
                         <input 
                           className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-bold text-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:bg-white outline-none transition-all"
@@ -240,7 +240,7 @@ const ConfiguracionModule = ({ currentUser, onUpdateUser, onNotify }) => {
                           <Key size={24} strokeWidth={2.5} />
                         </div>
                         <div>
-                          <p className="text-sm font-black text-slate-900">Autenticación por Contraseña</p>
+                          <p className="text-sm font-semibold text-slate-900">Autenticación por Contraseña</p>
                           <p className="text-xs text-slate-500 mt-1 font-medium italic">Protege tu cuenta con una contraseña fuerte.</p>
                         </div>
                       </div>
@@ -277,11 +277,11 @@ const ConfiguracionModule = ({ currentUser, onUpdateUser, onNotify }) => {
                         <Trash2 size={20} />
                       </div>
                       <div>
-                        <p className="text-sm font-black text-rose-700">Eliminar Cuenta</p>
-                        <p className="text-[10px] text-rose-500 font-bold uppercase tracking-widest mt-0.5">Esta acción es irreversible</p>
+                        <p className="text-sm font-semibold text-rose-700">Eliminar Cuenta</p>
+                        <p className="text-[10px] text-rose-500 font-bold uppercase tracking-wide mt-0.5">Esta acción es irreversible</p>
                       </div>
                     </div>
-                    <button onClick={handleRequestBaja} className="text-rose-600 font-black text-xs hover:underline decoration-2 underline-offset-4">Solicitar Baja</button>
+                    <button onClick={handleRequestBaja} className="text-rose-600 font-semibold text-xs hover:underline decoration-2 underline-offset-4">Solicitar Baja</button>
                   </div>
                 </div>
               </div>
@@ -309,7 +309,7 @@ const ConfiguracionModule = ({ currentUser, onUpdateUser, onNotify }) => {
                         <input type="checkbox" defaultChecked className="w-5 h-5 rounded-lg text-indigo-600 focus:ring-indigo-500/20 border-slate-300" />
                       </div>
                       <div>
-                        <p className="text-sm font-black text-slate-900">{n.label}</p>
+                        <p className="text-sm font-semibold text-slate-900">{n.label}</p>
                         <p className="text-[11px] text-slate-600 font-semibold leading-relaxed mt-1">{n.desc}</p>
                       </div>
                     </label>

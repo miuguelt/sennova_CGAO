@@ -349,3 +349,10 @@
 }
 :where(dd, blockquote) { margin-inline: 0; }
 /* devbrain-prose-contract:end */
+
+/* Respeta el centrado explícito en estados vacíos, tarjetas informativas y encabezados cortos */
+.text-center p:not(.text-left):not(.text-start),
+p.text-center {
+  text-align: center;
+  text-align-last: center;
+}

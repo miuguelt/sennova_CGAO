@@ -63,7 +63,7 @@ const StatusBadge = ({ status }) => {
   const Icon = config.icon;
 
   return (
-    <Badge variant={config.variant} dot className="text-[10px] font-black uppercase tracking-tighter">
+    <Badge variant={config.variant} dot className="text-[10px] font-semibold uppercase tracking-tighter">
       <Icon size={12} className="mr-1" />
       {config.label}
     </Badge>
@@ -87,7 +87,7 @@ const ProyectoVinculadoItem = ({ proyecto, onUnlink, onNavigate, isDraggable = t
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0">
-          <Badge variant="emerald" className="text-[9px] font-black uppercase px-2 py-0.5 shrink-0">
+          <Badge variant="emerald" className="text-[9px] font-semibold uppercase px-2 py-0.5 shrink-0">
             {proyecto.codigo_sgps || 'SGPS'}
           </Badge>
           <h4 className="text-xs font-bold text-slate-800 group-hover/item:text-emerald-700 transition-colors">
@@ -180,7 +180,7 @@ const ConvocatoriaCard = ({
         <div className="absolute inset-0 bg-emerald-600/15 backdrop-blur-[2px] flex items-center justify-center pointer-events-none z-20">
           <div className="bg-emerald-600 text-white px-5 py-3 rounded-2xl shadow-2xl animate-bounce flex items-center gap-3">
             <Zap size={22} />
-            <span className="font-black text-sm">Vincular Proyecto a {convocatoria.numero_oe || 'Convocatoria'}</span>
+            <span className="font-semibold text-sm">Vincular Proyecto a {convocatoria.numero_oe || 'Convocatoria'}</span>
           </div>
         </div>
       )}
@@ -234,7 +234,7 @@ const ConvocatoriaCard = ({
             <span className="text-slate-500 flex items-center gap-1">
               <Clock size={12} className="text-slate-400" /> Cierre
             </span>
-            <span className={dl !== null && dl > 0 && dl <= 15 ? 'text-amber-900 font-black' : 'text-slate-700 font-bold'}>
+            <span className={dl !== null && dl > 0 && dl <= 15 ? 'text-amber-900 font-semibold' : 'text-slate-700 font-bold'}>
               {convocatoria.fecha_cierre || 'No definida'}
             </span>
           </div>
@@ -260,7 +260,7 @@ const ConvocatoriaCard = ({
           <div className="flex items-center justify-between mb-2">
             <button
               onClick={(e) => { e.stopPropagation(); setShowProjectsList(!showProjectsList); }}
-              className="text-xs font-black text-slate-700 hover:text-emerald-700 flex items-center gap-1.5 transition-colors"
+              className="text-xs font-semibold text-slate-700 hover:text-emerald-700 flex items-center gap-1.5 transition-colors"
             >
               <Target size={14} className="text-emerald-600" />
               <span>Proyectos Postulados ({proyectosVinculados.length})</span>
@@ -304,7 +304,7 @@ const ConvocatoriaCard = ({
       <div className="px-6 py-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between">
         <div className="text-[11px] text-slate-600">
           <span className="text-slate-700 block text-[9px] uppercase font-bold">Presupuesto Postulado</span>
-          <span className="font-black text-slate-900">{formatCurrency(presupuestoTotalConvocatoria)}</span>
+          <span className="font-semibold text-slate-900">{formatCurrency(presupuestoTotalConvocatoria)}</span>
         </div>
         <Button 
           variant="ghost" 
@@ -576,11 +576,11 @@ const ConvocatoriasModule = ({ currentUser, onNotify, onModuleAction, onNavigate
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase tracking-wider">
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-semibold uppercase tracking-normal">
                 Centro de Gestión Agroempresarial del Oriente
               </span>
             </div>
-            <h1 className="text-2xl font-black text-slate-900 tracking-tight mt-1">Convocatorias I+D+i SENNOVA</h1>
+            <h1 className="text-2xl font-semibold text-slate-900 tracking-tight mt-1">Convocatorias I+D+i SENNOVA</h1>
             <p className="text-slate-500 text-sm mt-0.5">
               Gestiona, postula y realiza seguimiento a los proyectos de investigación del CGAO.
             </p>
@@ -615,8 +615,8 @@ const ConvocatoriasModule = ({ currentUser, onNotify, onModuleAction, onNavigate
                 <k.Icon size={20} />
               </div>
               <div>
-                <p className="text-[10px] font-black text-slate-700 uppercase tracking-wider">{k.label}</p>
-                <p className={`text-xl font-black text-slate-900 ${k.valueCls || ''}`}>{k.value}</p>
+                <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-normal">{k.label}</p>
+                <p className={`text-xl font-semibold text-slate-900 ${k.valueCls || ''}`}>{k.value}</p>
               </div>
             </div>
           ))}
@@ -685,14 +685,14 @@ const ConvocatoriasModule = ({ currentUser, onNotify, onModuleAction, onNavigate
             <div className="absolute inset-0 bg-rose-900/30 backdrop-blur-[2px] flex items-center justify-center z-20 pointer-events-none">
               <div className="bg-rose-600 text-white px-6 py-3 rounded-2xl shadow-2xl animate-bounce flex items-center gap-3">
                 <Unlink size={22} />
-                <span className="font-black text-sm">Soltar aquí para Desvincular de la Convocatoria</span>
+                <span className="font-semibold text-sm">Soltar aquí para Desvincular de la Convocatoria</span>
               </div>
             </div>
           )}
 
           <div className="flex items-center justify-between mb-4 relative z-10">
             <div>
-              <h3 className="text-white font-black text-base flex items-center gap-2.5">
+              <h3 className="text-white font-semibold text-base flex items-center gap-2.5">
                 <div className="p-2 bg-emerald-500/20 rounded-xl text-emerald-400">
                   <Layers size={18} />
                 </div>
@@ -702,7 +702,7 @@ const ConvocatoriasModule = ({ currentUser, onNotify, onModuleAction, onNavigate
                 Arrastra un proyecto hacia una convocatoria para vincularlo. O arrastra un proyecto de una convocatoria aquí para desvincularlo.
               </p>
             </div>
-            <Badge className="bg-white/10 text-white border-white/20 uppercase font-black text-[9px] tracking-widest px-3 py-1">
+            <Badge className="bg-white/10 text-white border-white/20 uppercase font-semibold text-[9px] tracking-wide px-3 py-1">
               Recursos de Investigación CGAO
             </Badge>
           </div>
@@ -721,12 +721,12 @@ const ConvocatoriasModule = ({ currentUser, onNotify, onModuleAction, onNavigate
                   className="flex-shrink-0 w-64 p-4 bg-white/5 border border-white/10 rounded-2xl cursor-grab active:cursor-grabbing hover:bg-white/10 hover:border-emerald-400 transition-all group"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <Badge variant="indigo" className="text-[8px] font-black uppercase border-0">
+                    <Badge variant="indigo" className="text-[8px] font-semibold uppercase border-0">
                       {p.codigo_sgps || 'SIN CÓDIGO'}
                     </Badge>
                     <Target size={13} className="text-emerald-400" />
                   </div>
-                  <p className="text-xs font-black text-white leading-snug group-hover:text-emerald-300 transition-colors">
+                  <p className="text-xs font-semibold text-white leading-snug group-hover:text-emerald-300 transition-colors">
                     {p.nombre}
                   </p>
                   <div className="text-[9px] text-slate-400 mt-2 flex items-center justify-between font-medium">
@@ -790,11 +790,11 @@ const ConvocatoriasModule = ({ currentUser, onNotify, onModuleAction, onNavigate
           selectedConvocatoria && (
             <div className="flex flex-wrap gap-2 items-center">
               <StatusBadge status={selectedConvocatoria.estado} />
-              <Badge variant="emerald" className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+              <Badge variant="emerald" className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-normal">
                 {selectedConvocatoria.año} {selectedConvocatoria.fuente || 'SENNOVA'}
               </Badge>
               {selectedConvocatoria.numero_oe && (
-                <Badge variant="indigo" className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+                <Badge variant="indigo" className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-normal">
                   OE: {selectedConvocatoria.numero_oe}
                 </Badge>
               )}
@@ -842,7 +842,7 @@ const ConvocatoriasModule = ({ currentUser, onNotify, onModuleAction, onNavigate
           <div className="space-y-8 animate-fadeIn">
             {/* Descripción */}
             <section>
-              <h3 className="text-xs font-black text-slate-700 uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
+              <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
                 <Info size={14} className="text-emerald-600" /> Descripción y Términos de Referencia
               </h3>
               <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 text-slate-800 leading-relaxed text-sm">
@@ -853,7 +853,7 @@ const ConvocatoriasModule = ({ currentUser, onNotify, onModuleAction, onNavigate
             {/* Proyectos Postulados */}
             <section className="space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-black text-slate-700 uppercase tracking-[0.2em] flex items-center gap-2">
+                <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-[0.2em] flex items-center gap-2">
                   <Target size={14} className="text-emerald-600" /> Proyectos Postulados / Vinculados
                 </h3>
                 <Badge variant="emerald" className="font-bold text-[10px]">
@@ -867,7 +867,7 @@ const ConvocatoriasModule = ({ currentUser, onNotify, onModuleAction, onNavigate
                     <div key={p.id} className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <span className="text-[10px] font-black text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md">
+                          <span className="text-[10px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md">
                             {p.codigo_sgps || 'SIN CÓDIGO SGPS'}
                           </span>
                           <h4 className="font-bold text-slate-900 text-sm mt-1">{p.nombre}</h4>
@@ -919,16 +919,16 @@ const ConvocatoriasModule = ({ currentUser, onNotify, onModuleAction, onNavigate
 
             {/* Cronograma de Cierre */}
             <div className="space-y-3">
-              <h3 className="text-xs font-black text-slate-700 uppercase tracking-[0.2em] flex items-center gap-2">
+              <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-[0.2em] flex items-center gap-2">
                 <Clock size={14} className="text-amber-600" /> Cronograma de Cierre
               </h3>
               <div className="flex items-center justify-between p-4 bg-amber-50 rounded-2xl border border-amber-200">
                 <div>
                   <p className="text-[10px] font-bold text-amber-800 uppercase">Fecha Límite de Recepción</p>
-                  <p className="font-black text-slate-900">{selectedConvocatoria.fecha_cierre || 'No definida'}</p>
+                  <p className="font-semibold text-slate-900">{selectedConvocatoria.fecha_cierre || 'No definida'}</p>
                 </div>
                 {selectedConvocatoria.fecha_cierre && (
-                  <Badge variant="amber" className="font-black">
+                  <Badge variant="amber" className="font-semibold">
                     {calendarDaysUntil(selectedConvocatoria.fecha_cierre) ?? 'Sin fecha'} días restantes
                   </Badge>
                 )}

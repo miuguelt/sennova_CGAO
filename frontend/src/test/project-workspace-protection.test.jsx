@@ -133,6 +133,8 @@ it('descartar limpia el borrador antes de otra acción sin escribir en el servid
 
 it('el pendiente abre el campo de la fuente y conserva su evidencia', async () => {
   mount(); await screen.findByLabelText('Título del proyecto');
+  const warnings = screen.getByRole('region', { name: 'Datos por aclarar' });
+  fireEvent.click(within(warnings).getByText(/Datos por aclarar antes de revisar/));
   fireEvent.click(screen.getByRole('button', { name: 'Aclarar datos de la fuente' }));
   const field = screen.getByLabelText('Datos de la fuente pendientes de aclaración');
   expect(field).toBeVisible();
@@ -146,6 +148,7 @@ it('permite registrar el soporte y mantiene el detalle extenso fuera del área i
   mount(); await screen.findByLabelText('Título del proyecto');
   const warnings = screen.getByRole('region', { name: 'Datos por aclarar' });
   expect(within(warnings).getByText('Confirmar duración con el acta.')).not.toBeVisible();
+  fireEvent.click(within(warnings).getByText(/Datos por aclarar antes de revisar/));
   fireEvent.click(within(warnings).getByText('Ver el pendiente y cómo aclararlo'));
   expect(within(warnings).getByText('Confirmar duración con el acta.')).toBeVisible();
   fireEvent.click(within(warnings).getByRole('button', { name: 'Registrar aclaración con soporte' }));

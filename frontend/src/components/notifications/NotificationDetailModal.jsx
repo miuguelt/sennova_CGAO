@@ -25,15 +25,15 @@ const NotificationDetailModal = ({ notif, target, icon: Icon, onClose, onToggleL
           <Icon size={24} />
         </div>
         <div className="flex-1 min-w-0">
-          <h3 className="font-black text-slate-900 text-base leading-snug">
+          <h3 className="font-semibold text-slate-900 text-base leading-snug">
             {notif.titulo}
           </h3>
           <div className="flex flex-wrap items-center gap-2 mt-2">
-            <span className={`text-[10px] px-2 py-0.5 rounded-md font-bold uppercase tracking-wider border ${PRIORIDAD_COLORS[notif.prioridad] || PRIORIDAD_COLORS.normal}`}>
+            <span className={`text-[10px] px-2 py-0.5 rounded-md font-bold uppercase tracking-normal border ${PRIORIDAD_COLORS[notif.prioridad] || PRIORIDAD_COLORS.normal}`}>
               Prioridad {notif.prioridad}
             </span>
             {notif.entidad_tipo && (
-              <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md uppercase tracking-wider">
+              <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md uppercase tracking-normal">
                 {notif.entidad_tipo}
               </span>
             )}
@@ -45,7 +45,7 @@ const NotificationDetailModal = ({ notif, target, icon: Icon, onClose, onToggleL
       </div>
 
       <div className="bg-white p-4 rounded-2xl border border-slate-200">
-        <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Mensaje</h4>
+        <h4 className="text-xs font-bold text-slate-400 uppercase tracking-normal mb-2">Mensaje</h4>
         <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
           {notif.mensaje}
         </p>

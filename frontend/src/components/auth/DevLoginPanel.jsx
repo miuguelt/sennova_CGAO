@@ -39,11 +39,11 @@ const DevLoginPanel = ({ onSelect }) => {
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <h4 className="text-[11px] font-black uppercase tracking-widest text-slate-700">
-          ⚡ Accesos Rápidos de Desarrollo
+      <div className="flex items-center justify-between gap-2">
+        <h4 className="text-[11px] font-semibold uppercase tracking-wide text-slate-700 leading-tight">
+          Accesos rápidos de desarrollo
         </h4>
-        <span className="text-[10px] bg-emerald-100 text-emerald-900 border border-emerald-300 font-black px-2 py-0.5 rounded-full">
+        <span className="text-[10px] bg-emerald-100 text-emerald-900 border border-emerald-300 font-semibold px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">
           DEV MODE
         </span>
       </div>
@@ -58,22 +58,22 @@ const DevLoginPanel = ({ onSelect }) => {
               key={u.email}
               type="button"
               onClick={() => onSelect(u.email, u.pass)}
-              className="w-full py-2.5 px-3 text-left text-xs bg-white hover:bg-slate-50 border border-slate-300 rounded-xl transition-all font-medium text-slate-800 flex items-center justify-between group hover:border-slate-400 shadow-2xs"
+              className="w-full py-2.5 px-3 text-left text-xs bg-white hover:bg-slate-50 border border-slate-300 rounded-xl transition-all font-medium text-slate-800 flex items-center justify-between gap-2 group hover:border-slate-400 shadow-2xs"
             >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className={`p-1.5 rounded-lg border ${u.badgeColor}`}>
-                  <Icon size={14} />
+              <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                <div className={`p-1.5 rounded-lg border shrink-0 ${u.badgeColor}`}>
+                  <Icon size={14} aria-hidden="true" />
                 </div>
-                <div className="whitespace-normal break-words">
-                  <div className="font-bold text-slate-900 text-[11px] whitespace-normal break-words leading-tight">
+                <div className="min-w-0 flex-1">
+                  <div className="font-semibold text-slate-900 text-[11px] leading-tight truncate">
                     {u.name}
                   </div>
-                  <div className="text-[10px] text-slate-600 font-mono font-semibold whitespace-normal break-words">
+                  <div className="text-[10px] text-slate-600 font-mono truncate" title={u.email}>
                     {u.email}
                   </div>
                 </div>
               </div>
-              <span className={`text-[10px] font-black px-2 py-0.5 rounded-md border shrink-0 ${u.badgeColor}`}>
+              <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border shrink-0 whitespace-nowrap ${u.badgeColor}`}>
                 {u.role}
               </span>
             </button>

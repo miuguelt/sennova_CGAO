@@ -21,7 +21,7 @@ const TextArea = ({
       {label && (
         <label htmlFor={id} className="block text-sm font-bold text-slate-800 mb-1.5">
           {label}
-          {required && <span className="text-rose-600 font-black ml-1" aria-hidden="true">*</span>}
+          {required && <span className="text-rose-600 font-semibold ml-1" aria-hidden="true">*</span>}
         </label>
       )}
       <textarea

@@ -286,7 +286,7 @@ const PerfilModule = ({ currentUser, onUpdateUser, onNotify }) => {
                           try {
                             setValidandoURL(true);
                             const res = await CVLACAPI.importar(user.cv_lac_url);
-                            notify(`¡Éxito! Se importaron ${res.importados} productos desde tu CVLaC.`);
+                            notify(`¡Éxito! Se importaron ${res.importados} productos desde tu CvLAC.`);
                           } catch (err) {
                             notify('Error al sincronizar: ' + err.message, 'error');
                           } finally {
@@ -294,11 +294,11 @@ const PerfilModule = ({ currentUser, onUpdateUser, onNotify }) => {
                           }
                         }}
                         className="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors border border-indigo-100 flex items-center gap-2"
-                        title="Sincronizar producción desde CVLaC"
+                        title="Sincronizar producción desde CvLAC"
                         disabled={validandoURL}
                       >
                         {validandoURL ? <Loader2 size={16} className="animate-spin" /> : <RefreshCw size={16} />}
-                        <span className="text-[10px] font-black uppercase">Sincronizar</span>
+                        <span className="text-[11px] font-semibold">Sincronizar</span>
                       </button>
                       <a
                         href={user.cv_lac_url}

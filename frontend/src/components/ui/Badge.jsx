@@ -16,7 +16,7 @@ const VARIANTS = {
   blue:    'bg-blue-50 text-blue-950 border border-blue-300',
   dark:    'bg-slate-900 text-white border border-slate-700',
   outline: 'bg-white text-slate-800 border border-slate-300',
-  sena:    'bg-emerald-50 text-[#144600] border border-emerald-300 font-black',
+  sena:    'bg-emerald-50 text-[#144600] border border-emerald-300 font-semibold',
 };
 
 const Badge = ({ children, variant = 'default', dot = false, className = '' }) => (

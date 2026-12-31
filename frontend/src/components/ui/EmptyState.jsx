@@ -27,7 +27,7 @@ export const EmptyState = ({
         aria-hidden="true"
       />
     )}
-    <h3 className="text-sm font-black text-slate-800 leading-snug">{title}</h3>
+    <h3 className="text-sm font-semibold text-slate-800 leading-snug">{title}</h3>
     {description && (
       <p className="text-xs font-medium text-slate-600 mt-1 mx-auto leading-relaxed">
         {description}
