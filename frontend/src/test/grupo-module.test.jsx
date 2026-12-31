@@ -283,7 +283,7 @@ describe('GrupoModule Integration Tests', () => {
     expect(screen.getByRole('region', { name: 'Construcción de documentación' })).toBe(workspace);
     expect(ProjectDocumentationAPI.get).toHaveBeenCalledTimes(previousCalls);
     expect(within(workspace).getByLabelText('Centro de formación')).toHaveValue('CGAO: trabajo sin guardar');
-    expect(screen.getByRole('tab', { name: /Proyectos y documentación/ })).toHaveAttribute('aria-selected', 'true');
+    expect(document.getElementById('tab-proyectos')).toHaveAttribute('aria-selected', 'true');
     expect(within(screen.getByRole('dialog')).getByRole('heading', { name: 'Pectina actualizada' })).toBeVisible();
   });
 
@@ -382,7 +382,7 @@ describe('GrupoModule Integration Tests', () => {
     fireEvent.change(screen.getByLabelText('Filtrar proyectos por estado'), { target: { value: 'enviado' } });
     expect(screen.getByText('Proyecto enviado')).toBeVisible();
     fireEvent.click(screen.getByText('Proyecto enviado').closest('.cursor-pointer'));
-    fireEvent.click(await screen.findByRole('button', { name: 'Editar' }));
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Editar' }));
     expect(screen.getByLabelText('Estado')).toHaveValue('Enviado');
     expect(screen.getByLabelText('Duración confirmada (meses)')).toHaveValue(null);
   });
@@ -400,15 +400,16 @@ describe('GrupoModule Integration Tests', () => {
     });
 
     expect(screen.getByText(/Centro de Gestión Agroempresarial del Oriente/)).toBeDefined();
-    expect(screen.getByRole('tab', { name: /Estadísticas e Indicadores/i })).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByRole('heading', { name: /Tablero de Impacto Científico & Formativo CGAO/i })).toBeVisible();
+    expect(document.getElementById('tab-stats')).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('heading', { name: /Resumen de resultados/i })).toBeVisible();
     expect(screen.queryByText(/Monitoreo y Control GrupLAC/i)).not.toBeInTheDocument();
   });
 
   it('presenta como pendientes la clasificación y el código que no están registrados', async () => {
     GruposAPI.list.mockResolvedValue([{ ...mockGrupo, codigo_gruplac: null, clasificacion: null }]);
     render(<GrupoModule currentUser={{ id: 'u-2', rol: 'admin', nombre: 'Admin General' }} onNotify={vi.fn()} />);
-    fireEvent.click(await screen.findByRole('tab', { name: /Control GrupLAC \/ CvLAC/i }));
+    await screen.findByText('GRUPO CGAO');
+    fireEvent.click(document.getElementById('tab-gruplac'));
     expect(await screen.findByText('Clasificación no registrada')).toBeVisible();
     expect(screen.getByText('No registrado')).toBeVisible();
     expect(screen.queryByText('COL000000')).not.toBeInTheDocument();
@@ -467,7 +468,7 @@ describe('GrupoModule Integration Tests', () => {
       />
     );
     await screen.findByText('GRUPO CGAO');
-    expect(screen.getByRole('button', { name: 'Editar Perfil' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Editar' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Registrar Investigador' })).not.toBeInTheDocument();
 
     fireEvent.click(document.getElementById('tab-lineas'));
@@ -477,6 +478,7 @@ describe('GrupoModule Integration Tests', () => {
     fireEvent.click(document.getElementById('tab-plan'));
     expect(screen.getByLabelText(/Subir Plan Operativo/i)).toBeInTheDocument();
 
+    fireEvent.click(document.getElementById('tab-stats'));
     fireEvent.click(screen.getByTitle('Abrir catálogo de productos'));
     expect(screen.getByTitle('Editar producto')).toBeInTheDocument();
     expect(screen.getByTitle('Eliminar producto')).toBeInTheDocument();
@@ -506,7 +508,7 @@ describe('GrupoModule Integration Tests', () => {
 
     // Debe abrir el drawer con la información del proyecto y tabs
     await waitFor(() => {
-      expect(screen.getByText('Resumen & Presupuesto')).toBeDefined();
+      expect(within(screen.getByRole('dialog')).getByRole('tab', { name: 'Resumen' })).toBeDefined();
       expect(screen.getByText('Expediente')).toBeDefined();
       expect(screen.getByText('Línea de Tiempo')).toBeDefined();
     });
@@ -527,7 +529,7 @@ describe('GrupoModule Integration Tests', () => {
     expect(within(editor).getByRole('heading', { name: 'Construye la documentación de tu proyecto' })).toBeVisible();
     fireEvent.click(within(editor).getByText('Datos comunes'));
     fireEvent.change(within(editor).getByLabelText('Centro de formación'), { target: { value: 'CGAO: borrador de trabajo' } });
-    fireEvent.click(within(drawer).getByRole('tab', { name: 'Resumen & Presupuesto' }));
+    fireEvent.click(within(drawer).getByRole('tab', { name: 'Resumen' }));
     expect(editor).not.toBeVisible();
     fireEvent.click(within(drawer).getByRole('tab', { name: 'Expediente' }));
     await within(drawer).findByRole('region', { name: 'Expediente del proyecto' });
@@ -768,15 +770,13 @@ describe('GrupoModule Integration Tests', () => {
     render(<GrupoModule currentUser={{ id: 'u-2', rol: 'admin', nombre: 'Admin General' }} onNotify={onNotify} onNavigate={onNavigate} />);
     await screen.findByText('GRUPO CGAO');
 
-    fireEvent.click(screen.getByTitle('Ir al Dashboard Operativo'));
-    fireEvent.click(screen.getByTitle('Descargar consolidado Excel del grupo'));
-    fireEvent.click(screen.getByTitle('Imprimir Ficha Resumen'));
+    fireEvent.click(screen.getByTitle('Exportar tabla en formato Excel (.xlsx)'));
+    fireEvent.click(screen.getByTitle('Imprimir ficha'));
     await waitFor(() => expect(ReportesAPI.descargarConsolidadoGrupos).toHaveBeenCalledWith('excel'));
     expect(print).toHaveBeenCalledOnce();
-    expect(onNavigate).toHaveBeenCalledWith('dashboard');
 
     fireEvent.click(document.getElementById('tab-stats'));
-    expect(await screen.findByText('Tablero de Impacto Científico & Formativo CGAO')).toBeInTheDocument();
+    expect(await screen.findByText('Resumen de resultados')).toBeInTheDocument();
     fireEvent.click(screen.getByText('Agroindustria'));
     expect(await screen.findByText('Línea Temática de Investigación CGAO')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Cerrar' }));
@@ -837,15 +837,15 @@ describe('GrupoModule Integration Tests', () => {
     await waitFor(() => expect(ProyectosAPI.create).toHaveBeenCalledWith(expect.objectContaining({ nombre: 'Proyecto nuevo', grupo_id: 'g-1', semillero_id: 's-1', investigador_responsable_id: 'u-1' })));
 
     fireEvent.click(screen.getByText('Pectina Guayaba').closest('.cursor-pointer'));
-    fireEvent.click(await screen.findByRole('tab', { name: 'Resumen & Presupuesto' }));
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('tab', { name: 'Resumen' }));
     expect(await screen.findByText('Ejecución Presupuestal por Rubros')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Liquidación' }));
+    fireEvent.click(screen.getByRole('button', { name: /Requisitos.*Liquidación/i }));
     expect(screen.queryByRole('tab', { name: 'Formatos' })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: 'Documentación' }));
     expect(await screen.findByText('Construye la documentación de tu proyecto')).toBeVisible();
     fireEvent.click(screen.getByRole('tab', { name: 'Línea de Tiempo' }));
     expect(screen.getByText(/Línea de Tiempo/i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Editar' }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Editar' }));
     fireEvent.change(await screen.findByLabelText(/Nombre Completo del Proyecto/), { target: { value: 'Proyecto editado' } });
     fireEvent.change(screen.getByLabelText('Semillero de Investigación'), { target: { value: 's-1' } });
     fireEvent.click(screen.getByRole('button', { name: 'Actualizar Proyecto' }));
@@ -982,6 +982,7 @@ describe('GrupoModule Integration Tests', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Guardar Cambios' }));
     await waitFor(() => expect(UsuariosAPI.update).toHaveBeenCalledWith('u-1', expect.objectContaining({ nombre: 'Dra. Marta Editada', estado_cv_lac: 'Desactualizado' })));
 
+    fireEvent.click(document.getElementById('tab-stats'));
     fireEvent.click(screen.getByTitle('Abrir catálogo de productos'));
     fireEvent.change(screen.getByPlaceholderText(/Buscar producto/i), { target: { value: 'Artículo' } });
     expect(screen.getByText('Protocolo de Extracción de Pectina')).toBeInTheDocument();
@@ -1013,7 +1014,7 @@ describe('GrupoModule Integration Tests', () => {
     render(<GrupoModule currentUser={{ id: 'u-2', rol: 'admin' }} onNotify={notify} />);
     await screen.findByText('GRUPO CGAO');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Editar Perfil' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Editar' }));
     const groupName = await screen.findByLabelText(/Nombre del grupo institucional/);
     expect(groupName).toHaveValue('Investigadores CGAO');
     expect(groupName).toBeDisabled();

@@ -20,36 +20,11 @@ import Button from '../ui/Button';
 import Badge from '../ui/Badge';
 import ErrorBanner from '../ui/ErrorBanner';
 import EmptyState from '../ui/EmptyState';
+import StatCard from '../ui/StatCard';
 import { DashboardAPI } from '../../api/dashboard';
 import { PlantillasAPI } from '../../api/plantillas';
 import { PDFGenerator } from '../../utils/pdfGenerator';
 import UserInsightPanel from '../users/UserInsightPanel';
-
-const StatCard = ({ title, value, icon: Icon, color, trend, subtitle, onClick }) => (
-  <Card
-    className={`p-6 relative overflow-hidden group hover:shadow-xl transition-all duration-300 border border-slate-200 shadow-sm bg-white ${onClick ? 'cursor-pointer' : ''}`}
-    onClick={onClick}
-  >
-    <div className={`absolute top-0 right-0 w-32 h-32 -translate-y-1/2 translate-x-1/2 rounded-full opacity-[0.04] group-hover:scale-150 transition-transform duration-700 ${color}`} />
-    <div className="flex items-start justify-between relative z-10">
-      <div>
-        <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest">{title}</p>
-        <h3 className="text-3xl font-black text-slate-900 mt-1 tracking-tighter tabular-nums">{value}</h3>
-        {trend ? (
-          <div className="flex items-center mt-2 text-[10px] font-black text-emerald-800 bg-emerald-100 w-fit px-2 py-0.5 rounded-full border border-emerald-200">
-            <TrendingUp size={10} className="mr-1" />
-            <span>{trend} este mes</span>
-          </div>
-        ) : (
-          <p className="text-[10px] text-slate-600 font-bold mt-2">{subtitle || 'Actualizado en tiempo real'}</p>
-        )}
-      </div>
-      <div className={`p-3 rounded-2xl shadow-md ${color} text-white transform group-hover:rotate-6 transition-transform`}>
-        <Icon size={22} strokeWidth={2.5} />
-      </div>
-    </div>
-  </Card>
-);
 
 const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, onModuleAction }) => {
   const [stats, setStats] = useState({
@@ -168,7 +143,7 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
 
           <div className="flex items-center gap-4 p-5 bg-white/10 rounded-3xl backdrop-blur-md border border-white/15 w-full sm:w-auto self-stretch sm:self-auto justify-around sm:justify-start">
             <div className="text-center px-3">
-              <p className="text-3xl font-black text-white">{userImpact?.semilleros_count || (stats.aprendices?.total ? 1 : 0)}</p>
+              <p className="text-3xl font-black text-white">{userImpact?.semilleros_count ?? 0}</p>
               <p className="text-[10px] font-bold text-emerald-200 uppercase tracking-wider mt-1">Semillero</p>
             </div>
             <div className="h-10 w-px bg-white/20" />
@@ -183,10 +158,9 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
       {/* Métricas Formativas del Aprendiz */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <StatCard
-          title="Semillero Vinculado"
-          value={userImpact?.semilleros_count || 1}
+          title="Semillero vinculado"
+          value={userImpact?.semilleros_count ?? 0}
           icon={GraduationCap}
-          color="bg-emerald-600"
           subtitle="CGAO · Subsede Vélez"
           onClick={() => onModuleAction?.({ module: 'semilleros' })}
         />
@@ -668,137 +642,95 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
   const ResearcherDashboard = () => (
     <div className="space-y-8 animate-fadeIn">
       {/* Header del Investigador */}
-      <div className="bg-white/60 backdrop-blur-md p-8 rounded-[2.5rem] border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4" />
-        <div className="relative z-10">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="p-2 bg-emerald-100 text-emerald-800 rounded-xl font-bold">
-              <Sparkles size={18} fill="currentColor" className="opacity-70" />
-            </div>
-            <span className="text-[10px] font-black text-emerald-800 uppercase tracking-[0.3em]">Portafolio Científico I+D+i</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-none">
-            Hola, {(currentUser?.nombre || '').split(' ')[0]} 👋
+      <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div>
+          <p className="text-xs font-medium text-slate-600 mb-1">Inicio · Investigador</p>
+          <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
+            Hola, {(currentUser?.nombre || '').split(' ')[0]}
           </h1>
-          <p className="text-slate-600 mt-3 font-medium leading-relaxed text-sm">
-            Tienes <span className="text-indigo-700 font-bold">{stats?.tareas_criticas?.proximas?.length || 0} entregables</span> programados para esta etapa. Sigue impulsando la ciencia en el CGAO.
+          <p className="text-slate-600 mt-1.5 text-sm">
+            Tienes <span className="font-semibold text-slate-900">{stats?.tareas_criticas?.proximas?.length || 0} entregables</span> próximos en tus proyectos.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 relative z-10">
+        <div className="flex flex-wrap items-center gap-2.5">
           <Button
             variant="outline"
-            onClick={onOpenSearch}
-            className="px-5 bg-white hover:bg-slate-50 border-slate-300 text-slate-800"
-          >
-            <Search size={16} className="text-slate-500 mr-2" />
-            <span>Búsqueda</span>
-            <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 bg-slate-200 text-[10px] rounded-md ml-3 text-slate-700 font-mono">Ctrl K</kbd>
-          </Button>
-          <Button
-            variant="indigo"
             onClick={handleGenerateMonthlyReport}
-            className="px-5"
+            title="Abre la vista de impresión del resumen (referencia GTH-F-074)"
+            className="bg-white hover:bg-slate-50 border-slate-200 text-slate-700"
           >
-            <FileText size={16} className="mr-2" />
-            <span>Reporte GTH-F-074</span>
-          </Button>
-          <Button
-            variant="outline"
-            onClick={() => onModuleAction?.({ module: 'proyectos' })}
-            className="px-5 bg-white hover:bg-emerald-50 border-emerald-300 text-emerald-900"
-          >
-            <FileCheck2 size={16} className="mr-2" />
-            <span>Construir documentación</span>
+            <FileText size={16} className="mr-2" aria-hidden="true" />
+            <span>Imprimir resumen</span>
           </Button>
           <Button
             variant="sena"
-            className="px-6 shadow-xl shadow-emerald-600/20"
             onClick={onNewProject}
           >
-            <Plus size={18} className="mr-2" strokeWidth={3} /> Nuevo Proyecto
+            <Plus size={16} className="mr-1.5" aria-hidden="true" /> Nuevo proyecto
           </Button>
         </div>
       </div>
 
-      {/* AI Recommendations */}
+      {/* Próximos pasos / Recomendaciones */}
       {userImpact && (
-        <Card className="p-0 border-0 bg-gradient-to-r from-indigo-950 via-slate-900 to-slate-900 text-white overflow-hidden shadow-2xl relative group">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-1000" />
-          <div className="flex flex-col lg:flex-row items-stretch">
-            <div className="p-8 lg:w-2/3 space-y-6 relative z-10">
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-emerald-500/20 text-emerald-400 rounded-xl border border-emerald-500/30">
-                  <Sparkles size={20} fill="currentColor" />
+        <Card className="p-6 border border-slate-200 bg-white shadow-sm rounded-2xl">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 className="text-base font-semibold text-slate-900">Próximos pasos</h3>
+              <p className="text-xs text-slate-600">Sugerencias para mantener tus proyectos al día.</p>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              className="self-start sm:self-auto"
+              onClick={() => onModuleAction?.({ module: 'proyectos' })}
+            >
+              Ver mis proyectos
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {(userImpact.cumplimiento < 90 || stats.tareas_criticas?.vencidas?.length > 0) && (
+              <div className="p-4 bg-rose-50/70 border border-rose-200 rounded-xl flex gap-3 items-start">
+                <div className="p-2 bg-white text-rose-700 rounded-lg border border-rose-200"><AlertCircle size={16} aria-hidden="true" /></div>
+                <div>
+                  <p className="text-sm font-semibold text-slate-900">Tareas pendientes</p>
+                  <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                    Tienes {stats.tareas_criticas?.vencidas?.length || 0} tareas vencidas o por cerrar en tu cronograma.
+                  </p>
                 </div>
-                <h3 className="text-xl font-black tracking-tight text-white">Recomendaciones de seguimiento</h3>
               </div>
+            )}
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {(userImpact.cumplimiento < 90 || stats.tareas_criticas?.vencidas?.length > 0) && (
-                  <div className="p-4 bg-white/10 border border-white/15 rounded-2xl flex gap-4 items-start hover:bg-white/15 transition-colors">
-                    <div className="p-2 bg-rose-500/20 text-rose-300 rounded-lg"><AlertCircle size={18} /></div>
-                    <div>
-                      <p className="text-sm font-bold text-white">Optimizar Cumplimiento</p>
-                      <p className="text-[10px] text-slate-300 mt-1 leading-relaxed">
-                        Tienes {stats.tareas_criticas?.vencidas?.length || 0} tareas pendientes. Resolverlas hoy incrementará tu índice de impacto.
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                <div className="p-4 bg-white/10 border border-white/15 rounded-2xl flex gap-4 items-start hover:bg-white/15 transition-colors">
-                  <div className="p-2 bg-emerald-500/20 text-emerald-300 rounded-lg"><Target size={18} /></div>
-                  <div>
-                    <p className="text-sm font-bold text-white">Convocatorias SENNOVA</p>
-                    <p className="text-[10px] text-slate-300 mt-1 leading-relaxed">
-                      Consulta las convocatorias abiertas para postular proyectos de innovación con tus semilleros.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-4 bg-white/10 border border-white/15 rounded-2xl flex gap-4 items-start hover:bg-white/15 transition-colors">
-                  <div className="p-2 bg-indigo-500/20 text-indigo-300 rounded-lg"><Users size={18} /></div>
-                  <div>
-                      <p className="text-sm font-bold text-white">Acompañamiento de Semilleros</p>
-                    <p className="text-[10px] text-slate-300 mt-1 leading-relaxed">
-                      Consulta los proyectos, entregables y productos asociados a tus semilleristas.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-4 bg-white/10 border border-white/15 rounded-2xl flex gap-4 items-start hover:bg-white/15 transition-colors">
-                  <div className="p-2 bg-amber-500/20 text-amber-300 rounded-lg"><BookOpen size={18} /></div>
-                  <div>
-                    <p className="text-sm font-bold text-white">Productos de investigación</p>
-                    <p className="text-[10px] text-slate-300 mt-1 leading-relaxed">
-                      Registra los artículos, ponencias y software resultantes de tus proyectos aprobados.
-                    </p>
-                  </div>
-                </div>
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex gap-3 items-start">
+              <div className="p-2 bg-white text-emerald-700 rounded-lg border border-slate-200"><Target size={16} aria-hidden="true" /></div>
+              <div>
+                <p className="text-sm font-semibold text-slate-900">Convocatorias abiertas</p>
+                <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                  Revisa los llamados disponibles para postular nuevos proyectos con tus semilleros.
+                </p>
               </div>
             </div>
 
-            <div className="p-8 lg:w-1/3 bg-white/5 border-l border-white/10 flex flex-col justify-center items-center text-center space-y-4">
-              <div className="relative" role="progressbar" aria-label="Avance documental de mis proyectos" aria-valuenow={documentationPercent} aria-valuemin={0} aria-valuemax={100}>
-                <svg className="w-24 h-24 transform -rotate-90">
-                  <circle cx="48" cy="48" r="40" stroke="currentColor" strokeWidth="8" fill="transparent" className="text-white/15" />
-                  <circle cx="48" cy="48" r="40" stroke="currentColor" strokeWidth="8" fill="transparent" strokeDasharray={251.2} strokeDashoffset={251.2 - (251.2 * documentationPercent) / 100} className="text-emerald-400" strokeLinecap="round" />
-                </svg>
-                <div className="absolute inset-0 flex items-center justify-center text-xl font-black text-white">{documentationPercent}%</div>
-              </div>
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex gap-3 items-start">
+              <div className="p-2 bg-white text-indigo-700 rounded-lg border border-slate-200"><Users size={16} aria-hidden="true" /></div>
               <div>
-                <p className="text-sm font-bold text-white">Documentación de mis proyectos</p>
-                <p className="text-[10px] text-emerald-400 font-black uppercase tracking-tighter mt-1">Información y documentos guardados</p>
+                <p className="text-sm font-semibold text-slate-900">Seguimiento a semilleros</p>
+                <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                  Consulta los proyectos, entregables y resultados de tus aprendices.
+                </p>
               </div>
-              <Button
-                variant="outline"
-                size="sm"
-                className="bg-white/10 border-white/20 text-white hover:bg-white/20 w-full text-xs font-bold shadow-sm"
-                onClick={() => onModuleAction?.({ module: 'proyectos' })}
-              >
-                Ver Mis Proyectos
-              </Button>
+            </div>
+
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex gap-3 items-start">
+              <div className="p-2 bg-white text-amber-800 rounded-lg border border-slate-200"><BookOpen size={16} aria-hidden="true" /></div>
+              <div>
+                <p className="text-sm font-semibold text-slate-900">Resultados y productos</p>
+                <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                  Registra artículos, ponencias, software o prototipos de tus proyectos.
+                </p>
+              </div>
             </div>
           </div>
         </Card>
@@ -928,46 +860,50 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
           </div>
         </div>
 
-        {/* Columna Derecha: Impacto 360 & Próximos Vencimientos */}
-        <div className="lg:col-span-4 space-y-8">
+        {/* Columna Derecha: Resumen de tu actividad & Próximos Vencimientos */}
+        <div className="lg:col-span-4 space-y-6">
           <Card
-            className="p-8 border-0 shadow-sm overflow-hidden bg-slate-900 text-white cursor-pointer hover:shadow-2xl hover:shadow-emerald-500/10 transition-all group"
+            className="p-6 border border-slate-200 shadow-sm bg-white cursor-pointer hover:border-emerald-300 transition-colors"
             onClick={() => { setSelectedUser(currentUser); setShowInsight(true); }}
           >
-            <div className="space-y-6">
-              <div className="flex justify-between items-start">
-                <div>
-                  <p className="text-[10px] font-black text-slate-300 uppercase tracking-widest mb-1">Impacto 360</p>
-                  <p className="text-4xl font-black text-emerald-400 tracking-tighter">
-                    {userImpact ? (userImpact.proyectos_count * 100) + (userImpact.productos_count * 50) + (userImpact.cumplimiento * 2) : '---'}
-                  </p>
-                </div>
-                <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/30">Nivel {userImpact?.productos_count > 5 ? 'Senior' : 'Junior'}</Badge>
+            <div className="space-y-4">
+              <div>
+                <h3 className="text-sm font-semibold text-slate-900">Resumen de tu actividad</h3>
+                <p className="text-xs text-slate-600 mt-0.5">Registros vinculados a tu cuenta.</p>
               </div>
-              <div className="space-y-2">
-                <div className="flex justify-between text-[10px] font-bold uppercase text-slate-300">
-                  <span>Avance documental global</span>
-                  <span>{documentationPercent}%</span>
+              <div className="space-y-1.5">
+                <div className="flex justify-between text-xs text-slate-600">
+                  <span>Avance documental</span>
+                  <span className="font-medium text-slate-900 tabular-nums">{documentationPercent}%</span>
                 </div>
-                <div className="h-1.5 bg-white/10 rounded-full overflow-hidden" role="progressbar" aria-label="Avance documental global" aria-valuenow={documentationPercent} aria-valuemin={0} aria-valuemax={100}>
-                  <div className="h-full bg-emerald-400 rounded-full" style={{width: `${documentationPercent}%`}} />
+                <div
+                  className="h-1.5 bg-slate-100 rounded-full overflow-hidden"
+                  role="progressbar"
+                  aria-label="Avance documental"
+                  aria-valuenow={documentationPercent}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                >
+                  <div className="h-full bg-emerald-600 rounded-full" style={{ width: `${documentationPercent}%` }} />
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-2">
-                <div className="text-center p-3 bg-white/5 rounded-2xl border border-white/10">
-                  <p className="text-lg font-black text-white">{userImpact?.proyectos_count || 0}</p>
-                  <p className="text-[9px] font-bold text-slate-300 uppercase">Proyectos</p>
+                <div className="text-center p-3 bg-slate-50 rounded-xl border border-slate-200">
+                  <p className="text-lg font-semibold text-slate-900 tabular-nums">{userImpact?.proyectos_count || 0}</p>
+                  <p className="text-xs text-slate-600">Proyectos</p>
                 </div>
-                <div className="text-center p-3 bg-white/5 rounded-2xl border border-white/10">
-                  <p className="text-lg font-black text-white">{userImpact?.productos_count || 0}</p>
-                  <p className="text-[9px] font-bold text-slate-300 uppercase">Productos</p>
+                <div className="text-center p-3 bg-slate-50 rounded-xl border border-slate-200">
+                  <p className="text-lg font-semibold text-slate-900 tabular-nums">{userImpact?.productos_count || 0}</p>
+                  <p className="text-xs text-slate-600">Resultados</p>
                 </div>
-                <div className="text-center p-3 bg-white/5 rounded-2xl border border-white/10">
-                  <p className="text-lg font-black text-white">{userImpact?.semilleros_count || 0}</p>
-                  <p className="text-[9px] font-bold text-slate-300 uppercase">Semilleros</p>
+                <div className="text-center p-3 bg-slate-50 rounded-xl border border-slate-200">
+                  <p className="text-lg font-semibold text-slate-900 tabular-nums">{userImpact?.semilleros_count || 0}</p>
+                  <p className="text-xs text-slate-600">Semilleros</p>
                 </div>
               </div>
-              <Button variant="ghost" className="w-full text-white hover:bg-white/10 text-[10px] font-black uppercase tracking-widest">Ver Perfil Completo <ArrowUpRight size={14} className="ml-2" /></Button>
+              <Button variant="outline" size="sm" className="w-full">
+                Ver perfil completo <ArrowUpRight size={14} className="ml-1.5" aria-hidden="true" />
+              </Button>
             </div>
           </Card>
 

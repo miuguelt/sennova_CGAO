@@ -313,6 +313,8 @@ describe('interacciones pendientes del módulo de mensajería', () => {
     expect(MensajesAPI.getStats).toHaveBeenCalledOnce();
     expect(MensajesAPI.getConversaciones).toHaveBeenCalledOnce();
     expect(MensajesAPI.getConversacion).toHaveBeenCalledWith(partner.id);
+    fireEvent.click(await screen.findByRole('button', { name: 'Reintentar: Error al cargar mensajes' }));
+    await waitFor(() => expect(MensajesAPI.getConversacion).toHaveBeenCalledTimes(2));
     expect(MensajesAPI.marcarLeidos).toHaveBeenCalledWith(partner.id);
     expect(consoleError).toHaveBeenCalledWith('Error cargando estadísticas de mensajes:', expect.any(Error));
     expect(consoleError).toHaveBeenCalledWith('Error al cargar conversaciones:', expect.any(Error));

@@ -107,9 +107,9 @@ export default forwardRef(function ProjectFormulationWizard({
   return <section aria-label="Asistente de formulación de proyectos" className="formulation-workspace space-y-4">
     <div className="formulation-toolbar formulation-toolbar--compact">
       <div className="formulation-route-summary">
-        <span>{ruta.completados} de {ruta.total} etapas diligenciadas o con borrador generado</span>
-        <progress aria-label="Avance de diligenciamiento y generación" aria-valuenow={ruta.porcentaje} max="100" value={ruta.porcentaje} />
-        <span>{ruta.porcentaje}% de diligenciamiento y generación</span>
+        <span className="text-xs font-medium text-slate-700">
+          {ruta.completados} de {ruta.total} etapas listas ({ruta.porcentaje}%)
+        </span>
         <div className="formulation-save-badge inline-flex items-center">
           {busy || saving ? (
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">

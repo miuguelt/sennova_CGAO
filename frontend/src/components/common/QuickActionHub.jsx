@@ -7,13 +7,13 @@ import { useModalStack } from '../../hooks/useModalStack';
 import { canUseQuickAction } from '../../lib/roleAccess';
 
 const ACTIONS = [
-  { id: 'my-projects', label: 'Ver mis proyectos', desc: 'Consultar proyectos y avances del equipo', Icon: FolderOpen, iconCls: 'bg-indigo-50 text-indigo-600', module: 'proyectos' },
-  { id: 'new-project', label: 'Nuevo Proyecto',       desc: 'Iniciar formulación SGPS',          Icon: FolderPlus, iconCls: 'bg-blue-50 text-blue-600',    module: 'proyectos',      form: 'create' },
-  { id: 'new-product', label: 'Reportar Producto',     desc: 'Artículos, software o prototipos',  Icon: Award,      iconCls: 'bg-amber-50 text-amber-600',   module: 'productos',      form: 'create' },
-  { id: 'new-user',    label: 'Invitar Investigador',  desc: 'Añadir talento al centro',          Icon: UserPlus,   iconCls: 'bg-emerald-50 text-emerald-700',module: 'investigadores', form: 'create' },
-  { id: 'new-call',    label: 'Crear Convocatoria',    desc: 'Abrir nueva línea de fomento',      Icon: Calendar,   iconCls: 'bg-rose-50 text-rose-600',     module: 'convocatorias',  form: 'create' },
-  { id: 'upload-doc',  label: 'Subir Documento',       desc: 'Actas, contratos o guías',          Icon: FilePlus,   iconCls: 'bg-violet-50 text-violet-600', module: 'documentos',     form: 'upload' },
-  { id: 'sync-cvlac',  label: 'Sincronizar CVLaC',     desc: 'Actualizar producción científica',  Icon: LayoutGrid, iconCls: 'bg-orange-50 text-orange-600', module: 'perfil',         form: 'cvlac' },
+  { id: 'my-projects', label: 'Ver mis proyectos', desc: 'Consultar proyectos y avances', Icon: FolderOpen, iconCls: 'bg-indigo-50 text-indigo-700', module: 'proyectos' },
+  { id: 'new-project', label: 'Nuevo proyecto', desc: 'Iniciar formulación paso a paso', Icon: FolderPlus, iconCls: 'bg-blue-50 text-blue-700', module: 'proyectos', form: 'create' },
+  { id: 'new-product', label: 'Registrar resultado', desc: 'Artículos, software o prototipos', Icon: Award, iconCls: 'bg-amber-50 text-amber-800', module: 'productos', form: 'create' },
+  { id: 'new-user', label: 'Invitar investigador', desc: 'Agregar integrante al grupo', Icon: UserPlus, iconCls: 'bg-emerald-50 text-emerald-700', module: 'investigadores', form: 'create' },
+  { id: 'new-call', label: 'Crear convocatoria', desc: 'Abrir nueva línea de postulación', Icon: Calendar, iconCls: 'bg-rose-50 text-rose-700', module: 'convocatorias', form: 'create' },
+  { id: 'upload-doc', label: 'Subir documento', desc: 'Actas, contratos o guías', Icon: FilePlus, iconCls: 'bg-violet-50 text-violet-700', module: 'documentos', form: 'upload' },
+  { id: 'sync-cvlac', label: 'Actualizar perfil investigador', desc: 'Sincronizar CvLAC', Icon: LayoutGrid, iconCls: 'bg-orange-50 text-orange-700', module: 'perfil', form: 'cvlac' },
 ];
 
 const QuickActionHub = ({ isOpen, currentUser, onClose, onAction }) => {

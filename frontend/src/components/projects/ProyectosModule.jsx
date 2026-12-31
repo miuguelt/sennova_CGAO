@@ -42,6 +42,7 @@ import ProjectCard from './ProjectCard';
 import ProjectDocumentationProgress from './ProjectDocumentationProgress';
 import ProjectSourceDocuments from './ProjectSourceDocuments';
 import ProjectTimelinePanel from './ProjectTimelinePanel';
+import ProjectWorkspaceDrawer from './ProjectWorkspaceDrawer';
 import { useUnsavedChangesGuard } from '../../context/UnsavedChangesContext';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -148,7 +149,8 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
   const [grupos,           setGrupos]           = useState([]);
   const [loading,          setLoading]          = useState(true);
   const [loadError,        setLoadError]        = useState('');
-  const [viewMode,         setViewMode]         = useState('kanban');
+  const [viewMode,         setViewMode]         = useState('table');
+  const [challengeTargetProject, setChallengeTargetProject] = useState(null);
   const [showLiquidation,  setShowLiquidation]  = useState(false);
   const [liqChecklist,     setLiqChecklist]     = useState(null);
   const [showElaboracionModal, setShowElaboracionModal] = useState(false);
@@ -549,23 +551,27 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
     if (pending?.id) return moveProjectToState(pending.id, 'Aprobado');
   };
 
+  const handleLinkChallenge = async (targetProjectId, retoId) => {
+    try {
+      const proy = proyectos.find(p => String(p.id) === String(targetProjectId));
+      await ProyectosAPI.update(targetProjectId, { ...proy, reto_origen_id: retoId });
+      onNotify?.('Reto vinculado al proyecto correctamente', 'success');
+      setChallengeTargetProject(null);
+      loadData();
+    } catch {
+      onNotify?.('Error al vincular reto', 'error');
+    }
+  };
+
   const handleDrop = async (e, newState) => {
     e.preventDefault();
     const id = e.dataTransfer.getData('projectId');
     const retoId = e.dataTransfer.getData('retoId');
     
     if (retoId) {
-      // Logic for dropping a RETO into a PROJECT
       const targetProjectId = e.target.closest?.('[data-projectid]')?.dataset.projectid || e.currentTarget.dataset.projectid;
       if (targetProjectId) {
-        try {
-          const proy = proyectos.find(p => String(p.id) === targetProjectId);
-          await ProyectosAPI.update(targetProjectId, { ...proy, reto_origen_id: retoId });
-          onNotify?.('Reto vinculado al proyecto correctamente', 'success');
-          loadData();
-        } catch (err) {
-          onNotify?.('Error al vincular reto', 'error');
-        }
+        await handleLinkChallenge(targetProjectId, retoId);
       }
       setDragOverProjectId(null);
       return;
@@ -668,10 +674,10 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
           <Button 
             variant="ghost" 
             size="sm" 
-            className={`text-[10px] font-black uppercase tracking-widest ${isPoolVisible ? 'bg-amber-100 text-amber-700' : 'text-slate-400'}`}
+            className={`text-xs font-medium ${isPoolVisible ? 'bg-amber-100 text-amber-800' : 'text-slate-600'}`}
             onClick={() => setIsPoolVisible(!isPoolVisible)}
           >
-            <Target size={14} className="mr-1.5" /> Pool de Retos
+            <Target size={14} className="mr-1.5" /> Retos
           </Button>
           <div className="w-px h-5 bg-slate-200 mx-1" aria-hidden="true" />
           <div className="flex items-center gap-1">
@@ -794,7 +800,8 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
 
       {/* ── Kanban ── */}
       {viewMode === 'kanban' ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 pb-6 min-h-[60vh]">
+        <div className="overflow-x-auto pb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 xl:min-w-[1180px] gap-4 min-h-[60vh]">
           {visibleStates.map(state => {
             const cards = byState(state);
             const totalBudget = cards.reduce((sum, c) => sum + (Number(c.presupuesto_total) || 0), 0);
@@ -882,6 +889,7 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
             );
           })}
         </div>
+        </div>
       ) : (
         /* ── Table view — responsive ── */
         <Card variant="elevated" className="overflow-hidden border-0 shadow-sm ring-1 ring-slate-100">
@@ -947,28 +955,40 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                       {menuOpenId === p.id && (
                         <div className="absolute right-10 top-1/2 -translate-y-1/2 w-60 bg-white/95 backdrop-blur-md rounded-xl shadow-xl border border-slate-100 z-50 py-1.5 animate-in fade-in slide-in-from-right-2 duration-200">
                           <button
+                            onClick={(e) => { e.stopPropagation(); handleOpenElaboracionDiagnostic(p); }}
+                            className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+                          >
+                            <Sparkles size={14} className="text-emerald-700" /> Diagnóstico Elaboración
+                          </button>
+                          <button
                             onClick={(e) => { e.stopPropagation(); handleOpenLiquidation(p); }}
-                            className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-bold text-emerald-700 hover:bg-emerald-50 transition-colors"
+                            className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-emerald-700 hover:bg-emerald-50 transition-colors"
                           >
                             <ShieldCheck size={14} /> Liquidación Técnica SENNOVA
                           </button>
                           {isOwnerOrAdmin(p) && (
                             <>
                               <button
+                                onClick={(e) => { e.stopPropagation(); setChallengeTargetProject(p); setMenuOpenId(null); }}
+                                className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-amber-800 hover:bg-amber-50 transition-colors"
+                              >
+                                <Target size={14} /> Vincular reto
+                              </button>
+                              <button
                                 onClick={(e) => { e.stopPropagation(); handleOpenMoveSemillero(p); }}
-                                className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-bold text-indigo-700 hover:bg-indigo-50 transition-colors"
+                                className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-indigo-700 hover:bg-indigo-50 transition-colors"
                               >
                                 <GraduationCap size={14} /> Mover a Semillero
                               </button>
                               <button
                                 onClick={(e) => { e.stopPropagation(); handleEdit(p); }}
-                                className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50 hover:text-emerald-600 transition-colors"
+                                className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-emerald-700 transition-colors"
                               >
                                 <Edit2 size={14} /> Editar Proyecto
                               </button>
                               <button
                                 onClick={(e) => { e.stopPropagation(); handleDelete(p.id); }}
-                                className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-bold text-rose-500 hover:bg-rose-50 transition-colors"
+                                className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 transition-colors"
                               >
                                 <Trash2 size={14} /> Eliminar Proyecto
                               </button>
@@ -988,11 +1008,17 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
                         title="No hay proyectos que coincidan"
                         description="Prueba ajustando los filtros de búsqueda o registra un nuevo proyecto."
                         action={
-                          isAprendiz ? undefined : (
+                          currentUser?.rol === 'aprendiz' ? undefined : (
                             <Button
                               variant="outline"
                               size="sm"
-                              onClick={() => onModuleAction?.({ module: 'proyectos', form: 'create' })}
+                              onClick={() => {
+                                setFormulationFile(null);
+                                setFormData({ ...EMPTY_FORM });
+                                setIsEditing(false);
+                                setFormTab('basic');
+                                setShowForm(true);
+                              }}
                             >
                               Crear Proyecto
                             </Button>
@@ -1009,66 +1035,19 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
         </Card>
       )}
 
-      {/* ── Detail Drawer (Estandarizado en Pila) ── */}
-      <Drawer
+      {/* ── Detail Drawer (Unificado con GrupoModule) ── */}
+      <ProjectWorkspaceDrawer
         isOpen={isDetailOpen && !!selectedProyecto}
-        onClose={() => setIsDetailOpen(false)}
-        protectUnsavedChanges
-        size="full"
-        allowExpand={false}
-        className="project-workspace"
-        bodyClassName="project-workspace-body"
-        variant="emerald"
-        title={<span title={selectedProyecto?.nombre}>{selectedProyecto?.nombre_corto || selectedProyecto?.nombre}</span>}
-        badge={selectedProyecto && <StatusBadge estado={selectedProyecto.estado || 'Sin estado'} />}
-        headerActions={
-          selectedProyecto && (
-            <div className="flex min-w-0 flex-wrap items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => handleOpenElaboracionDiagnostic(selectedProyecto)}
-                className="h-8 px-2.5 sm:px-3 text-xs font-bold text-slate-700 bg-white hover:bg-slate-50 border-slate-200 shadow-sm flex items-center gap-1.5"
-              >
-                <Sparkles size={13} className="text-emerald-600" aria-hidden="true" />
-                <span className="hidden sm:inline">Diagnóstico</span> Elaboración
-              </Button>
-              <Button
-                variant="sena"
-                size="sm"
-                onClick={() => handleOpenLiquidation(selectedProyecto)}
-                className="h-8 px-2.5 sm:px-3 text-[11px] font-black tracking-wide bg-gradient-to-r from-emerald-600 to-indigo-600 hover:from-emerald-700 hover:to-indigo-700 text-white shadow-sm flex items-center gap-1.5"
-              >
-                <ShieldCheck size={14} />
-                <span className="hidden sm:inline">Requisitos</span> Liquidación
-              </Button>
-              {isOwnerOrAdmin(selectedProyecto) && (
-                <>
-                  <Button variant="sena" size="sm" onClick={() => handleEdit(selectedProyecto)}><Edit2 size={14} /> Editar Proyecto</Button>
-                  <details className="rounded-xl border border-slate-200 bg-white text-slate-700">
-                    <summary className="min-h-[42px] cursor-pointer px-3 py-2 text-xs font-bold">Más acciones</summary>
-                    <Button variant="ghost" className="text-rose-700" onClick={() => handleDelete(selectedProyecto.id)}><Trash2 size={14} /> Eliminar Proyecto</Button>
-                  </details>
-                </>
-              )}
-            </div>
-          )
-        }
-        tabs={[
-          { id: 'guia', label: 'Documentación', icon: FileText },
-          { id: 'summary', label: 'Resumen', icon: FileText },
-
-          { id: 'evidence', label: 'Expediente', icon: FolderOpen },
-          { id: 'team', label: 'Equipo', icon: Users },
-          { id: 'timeline', label: 'Línea de Tiempo', icon: Clock3 },
-        ]}
+        onClose={() => requestLeave(() => setIsDetailOpen(false))}
+        project={selectedProyecto}
         activeTab={activeTab}
         onTabChange={setActiveTab}
-        footer={
-          <div className="project-workspace-footer flex gap-3 w-full justify-end">
-            <Button className="justify-center" variant="secondary" onClick={() => requestLeave(() => setIsDetailOpen(false))}>Cerrar</Button>
-          </div>
-        }
+        documentationTabId="guia"
+        onOpenDiagnostic={handleOpenElaboracionDiagnostic}
+        onOpenLiquidation={handleOpenLiquidation}
+        canEdit={selectedProyecto ? isOwnerOrAdmin(selectedProyecto) : false}
+        onEdit={handleEdit}
+        onDelete={(project) => handleDelete(project.id)}
       >
         {selectedProyecto && (
           <div>
@@ -1291,7 +1270,49 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
 
           </div>
         )}
-      </Drawer>
+      </ProjectWorkspaceDrawer>
+
+      <Modal
+        isOpen={!!challengeTargetProject}
+        onClose={() => setChallengeTargetProject(null)}
+        title="Vincular reto al proyecto"
+        variant="clean"
+        size="md"
+        footer={
+          <Button variant="secondary" onClick={() => setChallengeTargetProject(null)}>
+            Cancelar
+          </Button>
+        }
+      >
+        <div className="space-y-3">
+          {challengeTargetProject && (
+            <p className="text-xs text-slate-600">
+              Selecciona el reto que deseas asociar a <span className="font-semibold text-slate-900">{challengeTargetProject.nombre_corto || challengeTargetProject.nombre}</span>.
+            </p>
+          )}
+          <div className="space-y-2 max-h-72 overflow-y-auto">
+            {retosDisponibles.filter((r) => r.estado !== 'resuelto').map((reto) => (
+              <button
+                key={reto.id}
+                type="button"
+                onClick={() => handleLinkChallenge(challengeTargetProject.id, reto.id)}
+                className="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/40 transition-colors flex items-center justify-between gap-3"
+              >
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-slate-900 truncate">{reto.titulo}</p>
+                  {reto.categoria && <p className="text-xs text-slate-600">{reto.categoria}</p>}
+                </div>
+                <span className="text-xs font-medium text-emerald-700 flex-shrink-0">
+                  {challengeTargetProject?.reto_origen_id === reto.id ? 'Vinculado' : 'Elegir'}
+                </span>
+              </button>
+            ))}
+            {retosDisponibles.filter((r) => r.estado !== 'resuelto').length === 0 && (
+              <p className="text-xs text-slate-600 py-6 text-center">No hay retos abiertos disponibles para vincular.</p>
+            )}
+          </div>
+        </div>
+      </Modal>
 
       {/* ── Create / Edit Form Modal (Estandarizado en Pila) ── */}
       {(() => {

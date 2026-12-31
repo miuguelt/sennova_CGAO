@@ -23,7 +23,7 @@ vi.mock('../context/AuthContext', () => ({
   }),
 }));
 vi.mock('../components/layout/Navbar', () => ({
-  default: ({ onNavigate, onModuleAction, onOpenSearch, onLogout }) => {
+  default: ({ onNavigate, onModuleAction, onOpenSearch, onOpenQuickActions, onLogout }) => {
     React.useEffect(() => { refreshState.navbarMounts += 1; }, []);
     return (
     <div>
@@ -34,6 +34,7 @@ vi.mock('../components/layout/Navbar', () => ({
       <button onClick={() => onNavigate('auditoria')}>Abrir auditoría</button>
       <button onClick={() => onModuleAction({ module: 'proyectos', form: 'create' })}>Crear proyecto</button>
       {onOpenSearch && <button onClick={onOpenSearch}>Abrir búsqueda desde menú</button>}
+      {onOpenQuickActions && <button onClick={onOpenQuickActions}>Abrir acciones rápidas desde menú</button>}
     </div>
     );
   },
@@ -126,6 +127,7 @@ describe('Acceso a vistas desde la aplicación', () => {
   it('actualiza el grupo sin desmontar el proyecto ni su borrador en edición', () => {
     authState.currentUser = { id: 'admin-1', rol: 'admin' };
     render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Volver al grupo' }));
     fireEvent.click(screen.getByRole('button', { name: 'Abrir proyecto del grupo' }));
     fireEvent.change(screen.getByLabelText('Borrador del grupo'), { target: { value: 'Trabajo sin guardar' } });
     act(() => refreshState.listener({ endpoint: '/proyectos/example/documentacion/comunes', method: 'PUT' }));
@@ -152,6 +154,7 @@ describe('Acceso a vistas desde la aplicación', () => {
   function editGroupProject() {
     authState.currentUser = { id: 'admin-1', rol: 'admin' };
     render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Volver al grupo' }));
     fireEvent.click(screen.getByRole('button', { name: 'Abrir proyecto del grupo' }));
     fireEvent.change(screen.getByLabelText('Borrador del grupo'), { target: { value: 'Trabajo en construcción' } });
   }
@@ -215,15 +218,12 @@ describe('Acceso a vistas desde la aplicación', () => {
 
   it('redirige al aprendiz desde una vista de gestión y le permite abrir sus proyectos', () => {
     render(<App />);
-    expect(screen.getByTestId('vista-grupos')).toBeInTheDocument();
-    expect(screen.queryByTestId('vista-dashboard')).not.toBeInTheDocument();
+    expect(screen.getByTestId('vista-dashboard')).toBeInTheDocument();
     expect(screen.queryByTestId('busqueda-global')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Abrir investigadores' }));
-    expect(screen.getByTestId('vista-grupos')).toBeInTheDocument();
-    expect(screen.queryByTestId('vista-investigadores')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir tablero desde grupo' }));
     expect(screen.getByTestId('vista-dashboard')).toBeInTheDocument();
+    expect(screen.queryByTestId('vista-investigadores')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Ver mis proyectos desde el panel' }));
     expect(screen.getByTestId('vista-proyectos')).toHaveAttribute('data-action', '');
     expect(screen.queryByText(/Bitácora/i)).not.toBeInTheDocument();
@@ -236,7 +236,6 @@ describe('Acceso a vistas desde la aplicación', () => {
 
   it('permite que el aprendiz consulte proyectos y bloquea su creación', () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir tablero desde grupo' }));
     fireEvent.click(screen.getByRole('button', { name: 'Ver mis proyectos desde el panel' }));
     expect(screen.getByTestId('vista-proyectos')).toHaveAttribute('data-action', '');
     fireEvent.click(screen.getByRole('button', { name: 'Crear proyecto' }));
@@ -246,8 +245,7 @@ describe('Acceso a vistas desde la aplicación', () => {
   it('conserva el acceso amplio del rol investigador a proyectos, gestión y acciones de creación', () => {
     authState.currentUser = { id: 'instructor-1', nombre: 'Instructor', rol: 'investigador' };
     render(<App />);
-    expect(screen.getByTestId('vista-grupos')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir tablero desde grupo' }));
+    expect(screen.getByTestId('vista-dashboard')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Abrir búsqueda global' }));
     expect(screen.getByTestId('busqueda-global')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Crear actividad formativa' }));
@@ -267,6 +265,9 @@ describe('Acceso a vistas desde la aplicación', () => {
     expect(screen.getByTestId('acciones-rapidas')).toHaveAttribute('data-open', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'Cerrar acciones rápidas' }));
     expect(screen.getByTestId('acciones-rapidas')).toHaveAttribute('data-open', 'false');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir acciones rápidas desde menú' }));
+    expect(screen.getByTestId('acciones-rapidas')).toHaveAttribute('data-open', 'true');
   });
 
   it('conserva la búsqueda y la navegación del personal cuando la vista actual queda restringida', () => {
@@ -298,7 +299,6 @@ describe('Acceso a vistas desde la aplicación', () => {
   it('notifica, completa acciones de módulo y aplica el refresco global de datos', () => {
     authState.currentUser = { id: 'staff-1', nombre: 'Instructora', rol: 'investigador' };
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir tablero desde grupo' }));
     fireEvent.click(screen.getByRole('button', { name: 'Mostrar aviso' }));
     expect(toast.success).toHaveBeenCalledWith('Aviso de prueba');
 
@@ -317,7 +317,7 @@ describe('Acceso a vistas desde la aplicación', () => {
     expect(screen.getByTestId('busqueda-global')).toBeInTheDocument();
   });
 
-  it('muestra el Grupo CGAO primero para todos los roles autenticados', () => {
+  it('muestra el Inicio personal primero para los roles autenticados', () => {
     const users = [
       { id: 'admin-1', nombre: 'Administrador', rol: 'admin' },
       { id: 'investigator-1', nombre: 'Investigador', rol: 'investigador' },
@@ -329,12 +329,12 @@ describe('Acceso a vistas desde la aplicación', () => {
       cleanup();
       authState.currentUser = user;
       render(<App />);
-      expect(screen.getByTestId('vista-grupos')).toBeInTheDocument();
-      expect(screen.queryByTestId('vista-dashboard')).not.toBeInTheDocument();
+      expect(screen.getByTestId('vista-dashboard')).toBeInTheDocument();
+      expect(screen.queryByTestId('vista-grupos')).not.toBeInTheDocument();
     });
   });
 
-  it('conserva el Grupo CGAO como inicio después de cargar la sesión', () => {
+  it('conserva el Inicio personal después de cargar la sesión', () => {
     authState.loading = true;
     authState.currentUser = null;
     const { rerender } = render(<App />);
@@ -344,7 +344,7 @@ describe('Acceso a vistas desde la aplicación', () => {
     authState.currentUser = { id: 'instructor-1', nombre: 'Instructor', rol: 'investigador' };
     rerender(<App />);
 
-    expect(screen.getByTestId('vista-grupos')).toBeInTheDocument();
-    expect(screen.queryByTestId('vista-dashboard')).not.toBeInTheDocument();
+    expect(screen.getByTestId('vista-dashboard')).toBeInTheDocument();
+    expect(screen.queryByTestId('vista-grupos')).not.toBeInTheDocument();
   });
 });

@@ -592,5 +592,18 @@ describe('Ergonomía, salvaguardas y accesibilidad del expediente documental (M3
       expect(busyBtn).toBeDisabled();
       expect(busyBtn).toHaveAttribute('aria-busy', 'true');
     });
+
+    it('selecciona todos los archivos mediante onSelect cuando no se pasa onSelectAll', () => {
+      const onSelect = vi.fn();
+      render(
+        <ProjectFileImportReview
+          result={mockAnalysisResult()}
+          selected={{}}
+          onSelect={onSelect}
+        />
+      );
+      fireEvent.click(screen.getAllByRole('button', { name: /Seleccionar todos/i })[0]);
+      expect(onSelect).toHaveBeenCalledTimes(3);
+    });
   });
 });

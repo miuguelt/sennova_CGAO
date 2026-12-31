@@ -89,66 +89,60 @@ const LoginScreen = ({ onLogin, onRegister, apiError: externalApiError }) => {
   };
 
   const UserTypeCard = ({ icon: Icon, title, desc, colorCls, bgCls }) => (
-    <div className={`p-4 rounded-2xl border border-slate-100 bg-white shadow-sm flex flex-col items-center text-center space-y-2 hover:shadow-md transition-all`}>
-      <div className={`p-3 rounded-xl ${bgCls} ${colorCls}`}>
-        <Icon size={20} />
+    <div className="p-4 rounded-2xl border border-slate-200/80 bg-white/80 flex flex-col items-center text-center space-y-2">
+      <div className={`p-2.5 rounded-xl ${bgCls} ${colorCls}`}>
+        <Icon size={18} aria-hidden="true" />
       </div>
-      <h4 className="text-xs font-black uppercase tracking-widest text-slate-900">{title}</h4>
-      <p className="text-[10px] text-slate-500 leading-tight">{desc}</p>
+      <h4 className="text-xs font-semibold text-slate-900">{title}</h4>
+      <p className="text-xs text-slate-600 leading-snug">{desc}</p>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 flex items-center justify-center p-4">
-      <div className="w-full max-w-none grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-emerald-50/30 flex items-center justify-center p-4 sm:p-6">
+      <div className="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         
         {/* Left Side: Info and User Types */}
-        <div className="hidden lg:block space-y-10">
+        <div className="hidden lg:block space-y-8">
           <div className="space-y-4">
-            <div className="w-20 h-20 bg-gradient-to-br from-[#39A900] to-[#2d8000] rounded-[2rem] flex items-center justify-center mb-6 shadow-2xl shadow-emerald-500/20 rotate-3">
-              <Lightbulb size={40} className="text-white" />
+            <div className="w-14 h-14 bg-[#1e6800] rounded-2xl flex items-center justify-center mb-4 shadow-sm">
+              <Lightbulb size={28} className="text-white" aria-hidden="true" />
             </div>
-            <h1 className="text-5xl font-black text-slate-900 tracking-tighter leading-none">
-              Ecosistema de <br />
-              <span className="text-emerald-600">Investigación</span>
+            <h1 className="text-4xl font-semibold text-slate-900 tracking-tight leading-tight">
+              SENNOVA <span className="text-[#1e6800]">CGAO</span>
             </h1>
-            <p className="text-lg text-slate-500 font-medium leading-relaxed">
-              Plataforma integral para gestionar proyectos, semilleros y producción científica del Centro de Gestión Agroempresarial del Oriente.
+            <p className="text-base text-slate-600 leading-relaxed max-w-md">
+              Gestiona proyectos, semilleros y resultados del Centro de Gestión Agroempresarial del Oriente en un solo lugar.
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-4">
-            <UserTypeCard 
-              icon={Briefcase} 
-              title="Investigador" 
-              desc="Lidera proyectos y gestiona producción."
-              colorCls="text-indigo-600"
-              bgCls="bg-indigo-50"
-            />
-            <UserTypeCard 
-              icon={GraduationCap} 
-              title="Aprendiz" 
-              desc="Participa en semilleros, proyectos y retos de innovación."
-              colorCls="text-emerald-600"
-              bgCls="bg-emerald-50"
-            />
-            <UserTypeCard 
-              icon={Shield} 
-              title="Administrador" 
-              desc="Control total y auditoría del sistema."
-              colorCls="text-amber-600"
-              bgCls="bg-amber-50"
-            />
-          </div>
-
-          <div className="flex items-center gap-4 p-5 bg-white/50 backdrop-blur-sm rounded-3xl border border-white shadow-sm">
-            <div className="flex -space-x-3">
-              {[1,2,3,4].map(i => (
-                <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-slate-200 flex items-center justify-center text-[10px] font-bold text-slate-500">U{i}</div>
-              ))}
-              <div className="w-10 h-10 rounded-full border-2 border-white bg-emerald-500 flex items-center justify-center text-[10px] font-bold text-white">+50</div>
+          <div className="space-y-3">
+            <div className="grid grid-cols-3 gap-3">
+              <UserTypeCard 
+                icon={Briefcase} 
+                title="Investigador" 
+                desc="Formula proyectos y registra resultados."
+                colorCls="text-indigo-700"
+                bgCls="bg-indigo-50"
+              />
+              <UserTypeCard 
+                icon={GraduationCap} 
+                title="Aprendiz" 
+                desc="Participa en semilleros y retos."
+                colorCls="text-emerald-700"
+                bgCls="bg-emerald-50"
+              />
+              <UserTypeCard 
+                icon={Shield} 
+                title="Administrador" 
+                desc="Supervisa el grupo y reportes."
+                colorCls="text-amber-800"
+                bgCls="bg-amber-50"
+              />
             </div>
-            <p className="text-xs font-bold text-slate-600">Únete a la red de investigadores del SENA.</p>
+            <p className="text-xs text-slate-600">
+              Tu perfil y permisos se asignan automáticamente según tu cuenta.
+            </p>
           </div>
         </div>
 
@@ -156,11 +150,11 @@ const LoginScreen = ({ onLogin, onRegister, apiError: externalApiError }) => {
         <div className="w-full max-w-sm mx-auto">
           {/* Logo Mobile */}
           <div className="text-center mb-8 lg:hidden">
-            <div className="w-16 h-16 bg-gradient-to-br from-[#39A900] to-[#2d8000] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/20">
-              <Lightbulb size={30} className="text-white" />
+            <div className="w-14 h-14 bg-[#1e6800] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-sm">
+              <Lightbulb size={26} className="text-white" aria-hidden="true" />
             </div>
-            <h1 className="text-xl font-bold text-slate-900">SENNOVA CGAO</h1>
-            <p className="text-sm text-slate-500 mt-0.5">Sistema de Gestión Investigativa</p>
+            <h1 className="text-xl font-semibold text-slate-900">SENNOVA CGAO</h1>
+            <p className="text-sm text-slate-600 mt-0.5">Gestión de investigación y semilleros</p>
           </div>
 
           <Card className="p-8 shadow-2xl shadow-slate-200/50 border-0 ring-1 ring-slate-100">

@@ -44,9 +44,9 @@ describe('Acciones rápidas según el rol', () => {
       />
     );
 
-    expect(screen.getByText('Nuevo Proyecto')).toBeInTheDocument();
-    expect(screen.getByText('Reportar Producto')).toBeInTheDocument();
-    expect(screen.getByText('Invitar Investigador')).toBeInTheDocument();
+    expect(screen.getByText('Nuevo proyecto')).toBeInTheDocument();
+    expect(screen.getByText('Registrar resultado')).toBeInTheDocument();
+    expect(screen.getByText('Invitar investigador')).toBeInTheDocument();
     expect(screen.queryByText('Ver mis proyectos')).not.toBeInTheDocument();
   });
 });

@@ -105,8 +105,7 @@ describe('Asistente de formulación (ProjectFormulationWizard)', () => {
     expect(screen.getByRole('note')).toHaveTextContent(/verifica la autorización y vigencia antes de incluir nombres, identificaciones o contactos/i);
     fireEvent.click(screen.getByRole('button', { name: /Mostrar guía y ejemplos/i }));
     expect(screen.getByText(/Esta orientación local no define requisitos institucionales ni aporta datos para el proyecto/i)).toBeInTheDocument();
-    expect(screen.getByText('1 de 10 etapas diligenciadas o con borrador generado')).toBeInTheDocument();
-    expect(screen.getByText('10% de diligenciamiento y generación')).toBeInTheDocument();
+    expect(screen.getByText('1 de 10 etapas listas (10%)')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Volver al formulario' }));
     fireEvent.click(screen.getByRole('button', { name: 'Ver etapas' }));
     expect(screen.getByText('1. Identificación del proyecto')).toBeInTheDocument();

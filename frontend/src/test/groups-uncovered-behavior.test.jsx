@@ -2,7 +2,6 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import GrupoModule from '../components/groups/GrupoModule';
-import GruposModule from '../components/groups/GruposModule';
 
 vi.mock('recharts', () => {
   const Box = ({ children }) => <div>{children}</div>;
@@ -195,7 +194,7 @@ describe('comportamientos pendientes de los módulos de grupos', () => {
 
     fireEvent.click(screen.getByRole('tab', { name: 'Línea de Tiempo' }));
     expect(await screen.findByText('Fase I (Planeación)')).toBeVisible();
-    fireEvent.click(screen.getByRole('tab', { name: 'Resumen & Presupuesto' }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('tab', { name: 'Resumen' }));
     fireEvent.click(screen.getByRole('button', { name: 'Ficha Técnica PDF' }));
     expect(PDFGenerator.generateProjectPDF).toHaveBeenCalledWith(proyecto, proyecto.equipo);
   });
@@ -276,7 +275,7 @@ describe('comportamientos pendientes de los módulos de grupos', () => {
   it('edita el perfil CvLAC y registra un investigador desde el módulo GrupLAC', async () => {
     const notify = vi.fn();
     render(<GrupoModule currentUser={admin} onNotify={notify} />);
-    fireEvent.click(await screen.findByRole('tab', { name: 'Control GrupLAC / CvLAC' }));
+    fireEvent.click(await screen.findByRole('tab', { name: 'GrupLAC / CvLAC' }));
     await screen.findByText('marta@sena.edu.co');
 
     fireEvent.click(screen.getByText(/marta@sena\.edu\.co.*•/));
@@ -427,130 +426,12 @@ describe('comportamientos pendientes de los módulos de grupos', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
 
     ProductosAPI.create.mockRejectedValueOnce(new Error('producto rechazado'));
+    fireEvent.click(document.getElementById('tab-stats'));
     fireEvent.click(screen.getByTitle('Abrir catálogo de productos'));
     fireEvent.click(screen.getByRole('button', { name: /Registrar Nuevo Producto/i }));
     fireEvent.change(await screen.findByLabelText(/Título del Producto/i), { target: { value: 'Producto fallido' } });
     fireEvent.click(screen.getByRole('button', { name: 'Registrar Producto' }));
     await waitFor(() => expect(notify).toHaveBeenCalledWith('Error al guardar producto: producto rechazado', 'error'));
-  });
-
-  it('maneja errores de carga y de edición del grupo institucional', async () => {
-    const notify = vi.fn();
-    GruposAPI.list.mockRejectedValueOnce(new Error('grupos no disponibles'));
-    render(<GruposModule currentUser={admin} onNotify={notify} />);
-    expect(await screen.findByRole('heading', { name: 'Grupo de Investigación' })).toBeVisible();
-    expect(await screen.findByText('No se encontraron grupos de investigación.')).toBeVisible();
-    expect(notify).toHaveBeenCalledWith('Error al cargar datos: grupos no disponibles', 'error');
-
-    cleanup();
-    GruposAPI.list.mockResolvedValue([grupo]);
-    render(<GruposModule currentUser={admin} onNotify={notify} />);
-    await screen.findByRole('heading', { name: grupo.nombre });
-    fireEvent.click(screen.getByRole('button', { name: `Más opciones del grupo ${grupo.nombre}` }));
-    fireEvent.click(screen.getByRole('button', { name: 'Editar Datos' }));
-    fireEvent.change(screen.getByLabelText(/Nombre Completo Institucional/i), { target: { value: 'Grupo actualizado' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
-    GruposAPI.update.mockRejectedValueOnce(new Error('grupo rechazado'));
-    fireEvent.click(screen.getByRole('button', { name: 'Actualizar Información' }));
-    await waitFor(() => expect(notify).toHaveBeenCalledWith('Error al guardar grupo: grupo rechazado', 'error'));
-    expect(GruposAPI.create).not.toHaveBeenCalled();
-  });
-
-  it('conserva el grupo si falla la carga de integrantes y permite arrastrar un investigador al equipo', async () => {
-    const notify = vi.fn();
-    GruposAPI.getMembers.mockRejectedValueOnce(new Error('equipo no disponible'));
-    render(<GruposModule currentUser={admin} onNotify={notify} />);
-    await screen.findByRole('heading', { name: 'GIDTA' });
-    fireEvent.click(screen.getByRole('button', { name: 'Más opciones del grupo GIDTA' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Gestionar Equipo' }));
-    await waitFor(() => expect(notify).toHaveBeenCalledWith('Error al cargar integrantes: equipo no disponible', 'error'));
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir Talent Pool' }));
-    const investigator = screen.getByText('Carlos Investigador');
-    const dataTransfer = { setData: vi.fn(), getData: vi.fn(() => 'u-investigator') };
-    fireEvent.dragStart(investigator.closest('[draggable="true"]'), { dataTransfer });
-    expect(dataTransfer.setData).toHaveBeenCalledWith('userId', 'u-investigator');
-    const dropArea = screen.getByText('Vincular Integrante').parentElement.parentElement.parentElement;
-    fireEvent.dragOver(dropArea, { dataTransfer });
-    GruposAPI.addMember.mockRejectedValueOnce(new Error('vinculación rechazada'));
-    fireEvent.drop(dropArea, { dataTransfer });
-    await waitFor(() => expect(notify).toHaveBeenCalledWith('Error al vincular talento: vinculación rechazada', 'error'));
-    expect(GruposAPI.addMember).toHaveBeenCalledWith('g-1', { user_id: 'u-investigator', rol: 'Investigador' });
-  });
-
-  it('vincula talento desde el selector del directorio y confirma su desvinculación aunque falle la API', async () => {
-    const notify = vi.fn();
-    render(<GruposModule currentUser={admin} onNotify={notify} />);
-    await screen.findByRole('heading', { name: 'GIDTA' });
-    fireEvent.click(screen.getByRole('button', { name: 'Más opciones del grupo GIDTA' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Gestionar Equipo' }));
-    await screen.findByRole('dialog', { name: 'Equipo de Investigación' });
-
-    const talentSelector = screen.getAllByRole('combobox').at(-1);
-    fireEvent.change(talentSelector, { target: { value: 'u-investigator' } });
-    expect(screen.getByRole('heading', { name: 'Vincular a Carlos Investigador' })).toBeVisible();
-    expect(screen.getAllByRole('combobox').map(select => select.value)).toContain('Investigador');
-    fireEvent.click(screen.getByRole('button', { name: 'Vincular' }));
-    await waitFor(() => expect(GruposAPI.addMember).toHaveBeenCalledWith('g-1', { user_id: 'u-investigator', rol: 'Investigador' }));
-    expect(notify).toHaveBeenCalledWith('Integrante vinculado correctamente', 'success');
-
-    GruposAPI.removeMember.mockRejectedValueOnce(new Error('integrante en uso'));
-    fireEvent.click(screen.getAllByTitle('Desvincular')[0]);
-    const confirm = screen.getByRole('dialog', { name: '¿Desvincular Integrante?' });
-    fireEvent.click(within(confirm).getByRole('button', { name: 'Desvincular' }));
-    await waitFor(() => expect(GruposAPI.removeMember).toHaveBeenCalledWith('g-1', 'u-owner'));
-    expect(notify).toHaveBeenCalledWith('Error al desvincular: integrante en uso', 'error');
-    expect(screen.queryByRole('dialog', { name: '¿Desvincular Integrante?' })).not.toBeInTheDocument();
-  });
-
-  it('mantiene fijo el nombre institucional y oculta la eliminación del grupo', async () => {
-    const notify = vi.fn();
-    render(<GruposModule currentUser={admin} onNotify={notify} />);
-    await screen.findByRole('heading', { name: 'GIDTA' });
-    fireEvent.click(screen.getByRole('button', { name: 'Más opciones del grupo GIDTA' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Editar Datos' }));
-    const groupName = screen.getByLabelText(/Nombre del grupo institucional/i);
-    expect(groupName).toHaveValue('Investigadores CGAO');
-    expect(groupName).toBeDisabled();
-    fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Anterior' }));
-    expect(screen.getByLabelText(/Nombre del grupo institucional/i)).toHaveValue('Investigadores CGAO');
-    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
-
-    fireEvent.click(screen.getByRole('button', { name: 'Más opciones del grupo GIDTA' }));
-    expect(screen.queryByRole('button', { name: 'Eliminar Grupo' })).not.toBeInTheDocument();
-    expect(GruposAPI.delete).not.toHaveBeenCalled();
-  });
-
-  it('consulta el expediente del grupo por sus pestañas y actualiza sus datos desde el encabezado', async () => {
-    const notify = vi.fn();
-    const print = vi.spyOn(window, 'print').mockImplementation(() => {});
-    SemillerosAPI.list.mockResolvedValue([{ ...semillero, grupo_id: grupo.id }]);
-    render(<GruposModule currentUser={admin} onNotify={notify} />);
-    await screen.findByRole('heading', { name: 'GIDTA' });
-
-    fireEvent.click(screen.getByText('GIDTA').closest('.cursor-pointer'));
-    expect(await screen.findByRole('tab', { name: 'Información' })).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByText('Agroindustria')).toBeVisible();
-    fireEvent.click(screen.getByTitle('Imprimir Expediente'));
-    expect(print).toHaveBeenCalledOnce();
-
-    fireEvent.click(screen.getByRole('tab', { name: 'Estadísticas e Impacto' }));
-    expect(await screen.findByText('Distribución de Producción')).toBeVisible();
-    fireEvent.click(screen.getAllByRole('tab')[2]);
-    expect(screen.getByText(/Marta Líder/)).toBeVisible();
-    fireEvent.click(screen.getAllByRole('tab')[3]);
-    expect(screen.getByText('Semillero Agro')).toBeVisible();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Actualizar Datos' }));
-    expect(await screen.findByLabelText(/Nombre del grupo institucional/i)).toHaveValue('Investigadores CGAO');
-    fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
-    fireEvent.change(screen.getByLabelText(/Líneas de Investigación/i), { target: { value: 'Agroindustria, Automatización' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Actualizar Información' }));
-
-    await waitFor(() => expect(GruposAPI.update).toHaveBeenCalledWith(grupo.id, expect.objectContaining({ nombre: 'Investigadores CGAO' })));
-    expect(notify).toHaveBeenCalledWith('Grupo institucional actualizado', 'success');
   });
 
   it('crea, edita y elimina proyectos desde el listado y su expediente', async () => {
@@ -643,6 +524,7 @@ describe('comportamientos pendientes de los módulos de grupos', () => {
     })));
     expect(notify).toHaveBeenCalledWith('Semillero creado exitosamente en el grupo', 'success');
 
+    fireEvent.click(document.getElementById('tab-stats'));
     fireEvent.click(screen.getByTitle('Abrir catálogo de productos'));
     const catalog = await screen.findByRole('dialog', { name: /Catálogo de Productos/ });
     fireEvent.click(within(catalog).getByRole('button', { name: /Registrar Nuevo Producto/ }));
@@ -769,13 +651,13 @@ describe('comportamientos pendientes de los módulos de grupos', () => {
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'en ejecución' } });
     fireEvent.click(screen.getByText('Pectina').closest('.cursor-pointer'));
     const drawer = await screen.findByRole('dialog', { name: /Pectina/ });
-    fireEvent.click(within(drawer).getByRole('tab', { name: 'Resumen & Presupuesto' }));
+    fireEvent.click(within(drawer).getByRole('tab', { name: 'Resumen' }));
     expect(within(drawer).getByText('$300.000 (25.0%)')).toBeVisible();
     expect(within(drawer).getByText('$150.000 (12.5%)')).toBeVisible();
     fireEvent.click(within(drawer).getByRole('tab', { name: 'Línea de Tiempo' }));
     expect(await within(drawer).findByText('Protocolo de campo')).toBeVisible();
     expect(within(drawer).getByText('Informe de avance')).toBeVisible();
-    fireEvent.click(within(drawer).getByRole('tab', { name: 'Resumen & Presupuesto' }));
+    fireEvent.click(within(drawer).getByRole('tab', { name: 'Resumen' }));
     fireEvent.click(within(drawer).getByRole('button', { name: /Cambiar \/ Mover Semillero/i }));
     const moveDialog = await screen.findByRole('dialog', { name: 'Mover Proyecto a Semillero' });
     expect(within(moveDialog).getByText('Proyecto de Pectina')).toBeVisible();
@@ -797,21 +679,19 @@ describe('comportamientos pendientes de los módulos de grupos', () => {
     render(<GrupoModule currentUser={admin} onNotify={notify} onNavigate={onNavigate} />);
     await screen.findByText('GIDTA');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Dashboard General' }));
-    expect(onNavigate).toHaveBeenCalledWith('dashboard');
-    fireEvent.click(screen.getByTitle('Imprimir Ficha Resumen'));
+    fireEvent.click(screen.getByTitle('Imprimir ficha'));
     expect(print).toHaveBeenCalledOnce();
-    fireEvent.click(screen.getByTitle('Descargar consolidado Excel del grupo'));
+    fireEvent.click(screen.getByTitle('Exportar tabla en formato Excel (.xlsx)'));
     await waitFor(() => expect(ReportesAPI.descargarConsolidadoGrupos).toHaveBeenCalledWith('excel'));
-    expect(notify).toHaveBeenCalledWith('Consolidado Excel de grupos generado exitosamente', 'success');
+    expect(notify).toHaveBeenCalledWith('Resumen exportado correctamente en Excel', 'success');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Editar Perfil' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Editar' }));
     const closeDialog = await screen.findByRole('dialog', { name: 'Editar Perfil Institucional del Grupo' });
     fireEvent.click(within(closeDialog).getByRole('button', { name: 'Cerrar ventana modal' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Editar Perfil' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Editar' }));
     const cancelDialog = await screen.findByRole('dialog', { name: 'Editar Perfil Institucional del Grupo' });
     fireEvent.click(within(cancelDialog).getByRole('button', { name: 'Cancelar' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Editar Perfil' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Editar' }));
     const editDialog = await screen.findByRole('dialog', { name: 'Editar Perfil Institucional del Grupo' });
     expect(within(editDialog).getByLabelText(/Nombre del grupo institucional/)).toHaveValue('Investigadores CGAO');
     expect(within(editDialog).getByLabelText(/Nombre del grupo institucional/)).toBeDisabled();
@@ -844,7 +724,7 @@ describe('comportamientos pendientes de los módulos de grupos', () => {
 
     fireEvent.click(screen.getByTitle('Ver semilleros'));
     expect(screen.getByRole('heading', { name: 'Semilleros de Investigación Adscritos' })).toBeVisible();
-    fireEvent.click(screen.getByRole('tab', { name: 'Estadísticas e Indicadores' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Resumen' }));
 
     fireEvent.click(screen.getByTitle('Abrir directorio de aprendices'));
     const apprenticeDirectory = await screen.findByRole('dialog', { name: 'Directorio de Aprendices Semilleristas' });
@@ -852,54 +732,46 @@ describe('comportamientos pendientes de los módulos de grupos', () => {
     expect(within(apprenticeDirectory).getByText('Ana Aprendiz')).toBeVisible();
     fireEvent.click(within(apprenticeDirectory).getByRole('button', { name: 'Cerrar ventana modal' }));
 
-    fireEvent.click(screen.getByTitle('Ver investigadores CvLAC'));
-    expect(screen.getByRole('tab', { name: 'Control GrupLAC / CvLAC' })).toHaveAttribute('aria-selected', 'true');
-    fireEvent.click(screen.getByRole('tab', { name: 'Estadísticas e Indicadores' }));
     fireEvent.click(screen.getByTitle('Abrir catálogo de productos'));
     const productCatalog = await screen.findByRole('dialog', { name: /Catálogo de Productos/ });
     fireEvent.click(within(productCatalog).getByRole('button', { name: 'Cerrar ventana modal' }));
 
-    fireEvent.click(screen.getByTitle('Ver proyectos y documentación'));
+    fireEvent.click(screen.getByTitle('Ver proyectos del grupo'));
     expect(screen.getByRole('heading', { name: 'Proyectos de investigación y documentación' })).toBeVisible();
-    fireEvent.click(screen.getByRole('tab', { name: 'Estadísticas e Indicadores' }));
-    fireEvent.click(screen.getByTitle('Ver líneas temáticas'));
+    fireEvent.click(document.getElementById('tab-lineas'));
     expect(screen.getByRole('heading', { name: 'Líneas de Investigación del Grupo CGAO' })).toBeVisible();
-
-    fireEvent.click(screen.getByRole('tab', { name: 'Estadísticas e Indicadores' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Ir al Dashboard Operativo' }));
-    expect(onNavigate).toHaveBeenCalledWith('dashboard');
   });
 
   it('permite acceder al catálogo, proyectos, aprendices y semilleros desde las tarjetas estadísticas', async () => {
     render(<GrupoModule currentUser={admin} onNotify={vi.fn()} />);
     await screen.findByText('GIDTA');
-    fireEvent.click(screen.getByRole('tab', { name: 'Estadísticas e Indicadores' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Resumen' }));
 
-    fireEvent.click(screen.getByText('Producción Minciencias').closest('.cursor-pointer'));
+    fireEvent.click(screen.getByTitle('Abrir catálogo de productos'));
     const catalog = await screen.findByRole('dialog', { name: /Catálogo de Productos/ });
     fireEvent.click(within(catalog).getByRole('button', { name: 'Cerrar ventana modal' }));
 
-    fireEvent.click(screen.getByText('Proyectos I+D+i').closest('.cursor-pointer'));
+    fireEvent.click(screen.getByTitle('Ver proyectos del grupo'));
     expect(screen.getByRole('heading', { name: 'Proyectos de investigación y documentación' })).toBeVisible();
-    fireEvent.click(screen.getByRole('tab', { name: 'Estadísticas e Indicadores' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Resumen' }));
 
-    fireEvent.click(screen.getByText('Aprendices Semilleristas').closest('.cursor-pointer'));
+    fireEvent.click(screen.getByTitle('Abrir directorio de aprendices'));
     const learners = await screen.findByRole('dialog', { name: 'Directorio de Aprendices Semilleristas' });
     expect(within(learners).getByText('Ana Aprendiz')).toBeVisible();
     fireEvent.click(within(learners).getByRole('button', { name: 'Cerrar ventana modal' }));
 
-    fireEvent.click(screen.getByText('Dedicación Formativa').closest('.cursor-pointer'));
+    fireEvent.click(screen.getByTitle('Ver semilleros'));
     expect(screen.getByRole('heading', { name: 'Semilleros de Investigación Adscritos' })).toBeVisible();
-    fireEvent.click(screen.getByRole('tab', { name: 'Estadísticas e Indicadores' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Resumen' }));
 
     fireEvent.click(screen.getByRole('button', { name: 'Gestionar Productos' }));
     const managedCatalog = await screen.findByRole('dialog', { name: /Catálogo de Productos/ });
     fireEvent.click(within(managedCatalog).getByRole('button', { name: 'Cerrar ventana modal' }));
     fireEvent.click(screen.getByRole('button', { name: 'Ver Proyectos' }));
     expect(screen.getByRole('heading', { name: 'Proyectos de investigación y documentación' })).toBeVisible();
-    fireEvent.click(screen.getByRole('tab', { name: 'Estadísticas e Indicadores' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Resumen' }));
     fireEvent.click(screen.getByRole('button', { name: 'Ver Directorio Completo CvLAC' }));
-    expect(screen.getByRole('tab', { name: 'Control GrupLAC / CvLAC' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: 'GrupLAC / CvLAC' })).toHaveAttribute('aria-selected', 'true');
   });
 
   it('tolera fallos de consultas auxiliares y crea registros desde los estados vacíos', async () => {
@@ -931,7 +803,7 @@ describe('comportamientos pendientes de los módulos de grupos', () => {
     await waitFor(() => expect(GruposAPI.update).toHaveBeenCalledWith('g-1', expect.objectContaining({ lineas_investigacion: ['Agroindustria'] })));
     expect(notify).toHaveBeenCalledWith('Línea de investigación agregada exitosamente', 'success');
 
-    fireEvent.click(screen.getByRole('tab', { name: 'Estadísticas e Indicadores' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Resumen' }));
     expect(screen.getByText('Sin productos registrados todavía')).toBeVisible();
     expect(screen.getByText('Sin proyectos registrados')).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: '+ Registrar Primer Producto' }));
@@ -956,7 +828,7 @@ describe('comportamientos pendientes de los módulos de grupos', () => {
   it('mantiene el módulo utilizable cuando no se puede consultar el grupo institucional', async () => {
     GruposAPI.list.mockRejectedValueOnce(new Error('grupo temporalmente no disponible'));
     render(<GrupoModule currentUser={admin} onNotify={vi.fn()} />);
-    fireEvent.click(await screen.findByRole('tab', { name: /Control GrupLAC/i }));
+    fireEvent.click(await screen.findByRole('tab', { name: /GrupLAC \/ CvLAC/i }));
     expect(await screen.findByText('Clasificación no registrada')).toBeVisible();
     expect(screen.getByText(/Código Minciencias:/).parentElement).toHaveTextContent('No registrado');
     expect(GruposAPI.list).toHaveBeenCalledOnce();

@@ -35,6 +35,8 @@ import Drawer from '../ui/Drawer';
 import ScrollableTabs from '../ui/ScrollableTabs';
 import ConfirmDialog from '../ui/ConfirmDialog';
 import StatusBadge from '../ui/StatusBadge';
+import StatCard from '../ui/StatCard';
+import ProjectWorkspaceDrawer from '../projects/ProjectWorkspaceDrawer';
 import ProyectoEquipoTab from '../projects/ProyectoEquipoTab';
 import ProjectEvidenceFile from '../projects/ProjectEvidenceFile';
 import ProjectDocumentationEditor from '../projects/ProjectDocumentationEditor';
@@ -126,34 +128,6 @@ const EMPTY_PRODUCTO_FORM = {
 };
 
 // ─── Componentes Auxiliares de Visualización ────────────────────────────────
-const StatCard = ({ label, value, icon: Icon, color = 'indigo', subtext, onClick }) => {
-  const colorMap = {
-    emerald: { bg: 'bg-emerald-50', text: 'text-emerald-700', iconBg: 'bg-emerald-100', border: 'border-emerald-100' },
-    indigo:  { bg: 'bg-indigo-50',  text: 'text-indigo-700',  iconBg: 'bg-indigo-100',  border: 'border-indigo-100' },
-    amber:   { bg: 'bg-amber-50',   text: 'text-amber-700',   iconBg: 'bg-amber-100',   border: 'border-amber-100' },
-    blue:    { bg: 'bg-blue-50',    text: 'text-blue-700',    iconBg: 'bg-blue-100',    border: 'border-blue-100' },
-    purple:  { bg: 'bg-purple-50',  text: 'text-purple-700',  iconBg: 'bg-purple-100',  border: 'border-purple-100' },
-  };
-  const c = colorMap[color] || colorMap.indigo;
-
-  return (
-    <div
-      onClick={onClick}
-      className={`p-4 sm:p-5 rounded-2xl bg-white border ${c.border} shadow-sm hover:shadow-md transition-all ${
-        onClick ? 'cursor-pointer hover:scale-[1.01] active:scale-[0.99]' : ''
-      }`}
-    >
-      <div className="flex items-center justify-between gap-3 mb-2">
-        <span className="text-[10px] font-black text-slate-700 uppercase tracking-widest">{label}</span>
-        <div className={`p-2 rounded-xl ${c.iconBg} ${c.text}`}>
-          <Icon size={16} />
-        </div>
-      </div>
-      <p className="text-2xl sm:text-3xl font-black text-slate-900 tabular-nums">{value}</p>
-      {subtext && <p className="text-[11px] text-slate-600 font-medium mt-1">{subtext}</p>}
-    </div>
-  );
-};
 
 const InfoRow = ({ label, value, icon: Icon }) => (
   <div className="flex items-start gap-4 py-3.5 border-b border-slate-100 last:border-0">
@@ -980,220 +954,161 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
   return (
     <div className="space-y-6 animate-fadeIn pb-24">
 
-      {/* ─── Banner Institucional Dinámico ───────────────────────────────── */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-900 text-white shadow-xl shadow-emerald-950/20">
-        <div className="absolute top-0 right-0 w-80 h-80 -mr-20 -mt-20 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-60 h-60 -ml-16 -mb-16 bg-emerald-950/40 rounded-full blur-2xl pointer-events-none" />
-
-        <div className="relative z-10 p-6 sm:p-8">
-          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
-            <div className="flex items-start gap-5">
-              <div className="p-4 bg-white/15 backdrop-blur-md rounded-2xl shadow-lg ring-1 ring-white/20 flex-shrink-0">
-                <Layers size={36} className="text-emerald-200" />
-              </div>
-              <div>
-                <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3">
-                  <Badge className="bg-emerald-400/20 text-emerald-100 border-emerald-400/30 font-black text-[10px] uppercase tracking-widest">
-                    {grupo?.estado?.toUpperCase() || 'VIGENTE'}
-                  </Badge>
-                  <Badge className="bg-white/15 text-white border-white/25 font-mono text-[10px]">
-                    {grupo?.codigo_gruplac ? `GrupLAC: ${grupo.codigo_gruplac}` : 'GrupLAC no configurado'}
-                  </Badge>
-                  {grupo?.clasificacion && (
-                    <Badge className="bg-amber-400/20 text-amber-100 border-amber-400/30 font-black text-[10px]">
-                      CATEGORÍA {grupo.clasificacion}
-                    </Badge>
-                  )}
-                </div>
-                <h1 className="text-2xl sm:text-4xl font-black leading-tight mb-1 tracking-tight">
-                  {grupo?.nombre || 'GRUPO DE INVESTIGACIÓN CGAO'}
-                </h1>
-                <p className="text-emerald-100 font-medium text-xs sm:text-sm opacity-90 mb-3">
-                  {grupo?.nombre_completo || 'Centro de Gestión Agroempresarial del Oriente • SENNOVA Regional Santander'}
-                </p>
-                <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-emerald-200">
-                  {grupo?.director_nombre && (
-                    <span className="flex items-center gap-1.5">
-                      <Users size={14} className="text-emerald-300" /> Director(a): {grupo.director_nombre}
-                    </span>
-                  )}
-                  {grupo?.director_email && (
-                    <span className="flex items-center gap-1.5 opacity-80">
-                      <Globe size={14} className="text-emerald-300" /> {grupo.director_email}
-                    </span>
-                  )}
-                  {grupo?.convocatoria_activa && (
-                    <span className="flex items-center gap-1.5 bg-white/10 px-2.5 py-0.5 rounded-lg">
-                      <Calendar size={12} className="text-emerald-300" /> {grupo.convocatoria_activa}
-                    </span>
-                  )}
-                </div>
-              </div>
+      {/* ─── Encabezado Minimalista del Grupo ─────────────────────────────── */}
+      <div className="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex items-start gap-4 min-w-0">
+            <div className="p-3 bg-emerald-50 text-emerald-800 rounded-xl flex-shrink-0">
+              <Layers size={24} aria-hidden="true" />
             </div>
-
-            {/* Acciones principales */}
-            <div className="flex flex-wrap gap-2.5 print:hidden items-center">
-              <Button
-                onClick={() => onNavigate?.('dashboard')}
-                className="bg-white hover:bg-emerald-50 text-emerald-950 border-0 font-bold text-xs shadow-md flex items-center gap-1.5"
-                title="Ir al Dashboard Operativo"
-              >
-                <BarChart3 size={15} className="text-emerald-700" />
-                <span>{currentUser?.rol === 'admin' ? 'Dashboard General' : currentUser?.rol === 'aprendiz' ? 'Mi Tablero' : 'Mi Dashboard'}</span>
-              </Button>
-              {grupo?.gruplac_url && (
-                <a
-                  href={grupo.gruplac_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-3.5 py-2 bg-white/15 hover:bg-white/25 backdrop-blur-md rounded-xl border border-white/20 text-xs font-bold text-white transition-all shadow-xs"
-                  title="Abrir perfil Scienti Minciencias"
-                >
-                  <Globe size={14} /> GrupLAC <ArrowUpRight size={12} />
-                </a>
-              )}
-              <button
-                onClick={async () => {
-                  try {
-                    await ReportesAPI.descargarConsolidadoGrupos('excel');
-                    onNotify?.('Consolidado Excel de grupos generado exitosamente', 'success');
-                  } catch (err) {
-                    onNotify?.('Error al descargar consolidado: ' + err.message, 'error');
-                  }
-                }}
-                className="flex items-center gap-2 px-3.5 py-2 bg-white/15 hover:bg-white/25 backdrop-blur-md rounded-xl border border-white/20 text-xs font-bold text-white transition-all shadow-xs"
-                title="Descargar consolidado Excel del grupo"
-              >
-                <FileSpreadsheet size={14} /> Consolidado Excel
-              </button>
-              <button onClick={() => window.print()} className="p-2 bg-white/15 hover:bg-white/25 backdrop-blur-md rounded-xl border border-white/20 text-white transition-all shadow-xs" title="Imprimir Ficha Resumen"><Printer size={16} /></button>
-              {canManageGroup && (
-                <Button onClick={handleEditGrupo} className="bg-white hover:bg-emerald-50 text-emerald-900 border-0 font-bold text-xs shadow-md" variant="outline"><Edit2 size={14} className="mr-1.5" /> Editar Perfil</Button>
-              )}
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                <Badge className="bg-emerald-50 text-emerald-800 border-emerald-200 text-xs font-medium">
+                  {grupo?.estado || 'Activo'}
+                </Badge>
+                <Badge className="bg-slate-100 text-slate-700 border-slate-200 text-xs font-normal">
+                  {grupo?.codigo_gruplac ? `GrupLAC: ${grupo.codigo_gruplac}` : 'Ficha pendiente (GrupLAC)'}
+                </Badge>
+                {grupo?.clasificacion && (
+                  <Badge className="bg-amber-50 text-amber-800 border-amber-200 text-xs font-medium">
+                    Categoría {grupo.clasificacion}
+                  </Badge>
+                )}
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight leading-tight">
+                {grupo?.nombre || 'Investigadores CGAO'}
+              </h1>
+              <p className="text-slate-600 text-sm mt-0.5">
+                {grupo?.nombre_completo || 'Centro de Gestión Agroempresarial del Oriente'}
+              </p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 mt-2">
+                {grupo?.director_nombre && (
+                  <span className="flex items-center gap-1.5">
+                    <Users size={13} className="text-slate-500" aria-hidden="true" /> Dirección: {grupo.director_nombre}
+                  </span>
+                )}
+                {grupo?.director_email && (
+                  <span className="flex items-center gap-1.5">
+                    <Globe size={13} className="text-slate-500" aria-hidden="true" /> {grupo.director_email}
+                  </span>
+                )}
+                {grupo?.convocatoria_activa && (
+                  <span className="flex items-center gap-1.5">
+                    <Calendar size={13} className="text-slate-500" aria-hidden="true" /> {grupo.convocatoria_activa}
+                  </span>
+                )}
+              </div>
             </div>
           </div>
 
-          {/* KPI Ribbon Real y Clickeable */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-6 pt-5 border-t border-white/15 text-white">
-            {[
-              { label: 'Semilleros', value: semilleros.length, icon: GraduationCap, action: () => setActiveTab('semilleros'), hint: 'Ver semilleros' },
-              { label: 'Aprendices', value: stats?.total_aprendices || aprendicesGrupo.length || 0, icon: Star, action: () => setShowAprendicesModal(true), hint: 'Abrir directorio de aprendices' },
-              { label: 'Investigadores', value: investigadores.length, icon: Users, action: () => setActiveTab('gruplac'), hint: 'Ver investigadores CvLAC' },
-              { label: 'Productos I+D', value: stats?.total_productos || productosGrupo.length || 0, icon: Award, action: () => setShowProductosModal(true), hint: 'Abrir catálogo de productos' },
-              { label: 'Proyectos', value: stats?.total_proyectos || proyectosGrupo.length || 0, icon: FolderOpen, action: () => setActiveTab('proyectos'), hint: 'Ver proyectos y documentación' },
-              { label: 'Líneas I+D', value: lineas.length, icon: Target, action: () => setActiveTab('lineas'), hint: 'Ver líneas temáticas' },
-            ].map(({ label, value, icon: Icon, action, hint }) => (
-              <div
-                key={label}
-                onClick={action}
-                title={hint}
-                className="bg-white/10 hover:bg-white/20 cursor-pointer backdrop-blur-sm rounded-xl p-3 border border-white/10 transition-all hover:scale-105 active:scale-95 group"
+          <div className="flex flex-wrap gap-2 print:hidden items-center flex-shrink-0">
+            {grupo?.gruplac_url && (
+              <a
+                href={grupo.gruplac_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 transition-colors"
+                title="Abrir ficha GrupLAC"
               >
-                <div className="flex items-center justify-between gap-1.5 mb-0.5">
-                  <div className="flex items-center gap-1.5">
-                    <Icon size={13} className="text-emerald-300 group-hover:text-white transition-colors" />
-                    <span className="text-[9px] font-black text-emerald-200 uppercase tracking-wider">{label}</span>
-                  </div>
-                  <ChevronRight size={11} className="text-white/40 group-hover:text-white transition-colors" />
-                </div>
-                <p className="text-xl sm:text-2xl font-black">{value}</p>
-              </div>
-            ))}
+                <Globe size={14} aria-hidden="true" /> GrupLAC <ArrowUpRight size={12} aria-hidden="true" />
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  await ReportesAPI.descargarConsolidadoGrupos('excel');
+                  onNotify?.('Resumen exportado correctamente en Excel', 'success');
+                } catch (err) {
+                  onNotify?.('Error al exportar tabla: ' + err.message, 'error');
+                }
+              }}
+              className="flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 transition-colors"
+              title="Exportar tabla en formato Excel (.xlsx)"
+            >
+              <FileSpreadsheet size={14} aria-hidden="true" /> Exportar tabla
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="p-2 bg-white hover:bg-slate-50 rounded-xl border border-slate-200 text-slate-600 transition-colors"
+              title="Imprimir ficha"
+              aria-label="Imprimir ficha"
+            >
+              <Printer size={16} aria-hidden="true" />
+            </button>
+            {canManageGroup && (
+              <Button onClick={handleEditGrupo} variant="sena" size="sm" className="text-xs font-medium">
+                <Edit2 size={14} className="mr-1.5" aria-hidden="true" /> Editar
+              </Button>
+            )}
           </div>
         </div>
       </div>
 
       {/* ─── Pestañas de Navegación ─────────────────────────────────────── */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden print:hidden">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print:hidden">
         <ScrollableTabs
           tabs={[
-            { id: 'stats', label: 'Estadísticas e Indicadores', icon: BarChart3 },
-            { id: 'proyectos', label: 'Proyectos y documentación', icon: FolderOpen, count: proyectosGrupo.length },
+            { id: 'stats', label: 'Resumen', icon: BarChart3 },
+            { id: 'proyectos', label: 'Proyectos', icon: FolderOpen, count: proyectosGrupo.length },
             { id: 'semilleros', label: 'Semilleros', icon: GraduationCap, count: semilleros.length },
-            { id: 'lineas', label: 'Líneas de Investigación', icon: Target, count: lineas.length },
-            { id: 'info', label: 'Información Institucional', icon: Info },
-            { id: 'plan', label: 'Plan anual del grupo', icon: FileText },
-            { id: 'gruplac', label: 'Control GrupLAC / CvLAC', icon: Globe }
+            { id: 'lineas', label: 'Líneas', icon: Target, count: lineas.length },
+            { id: 'info', label: 'Información', icon: Info },
+            { id: 'plan', label: 'Plan anual', icon: FileText },
+            { id: 'gruplac', label: 'GrupLAC / CvLAC', icon: Globe }
           ]}
           activeTab={activeTab}
           onTabChange={setActiveTab}
-          variant="emerald"
+          variant="clean"
           size="md"
           ariaLabel="Secciones del Grupo CGAO"
         />
 
-        {/* ─── PESTAÑA 1: Estadísticas e Indicadores CGAO ──────────────── */}
+        {/* ─── PESTAÑA 1: Resumen del Grupo CGAO ──────────────────────── */}
         {activeTab === 'stats' && (
-          <div className="p-6 sm:p-8 space-y-6 animate-fadeIn">
-            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm border border-slate-700/50">
-              <div className="flex items-center gap-3.5">
-                <div className="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl border border-emerald-500/30 flex-shrink-0">
-                  <Activity size={20} />
-                </div>
-                <div>
-                  <p className="text-xs font-black uppercase tracking-wider text-emerald-300">
-                    {currentUser?.rol === 'admin' ? 'Panel de Gestión Institucional' : currentUser?.rol === 'aprendiz' ? 'Mi Espacio de Aprendiz' : 'Espacio de Trabajo I+D+i'}
-                  </p>
-                  <p className="text-xs text-slate-300 font-medium">
-                    {currentUser?.rol === 'admin' 
-                      ? 'Consulta alertas de vencimiento, entregables pendientes y auditoría en tiempo real.'
-                      : currentUser?.rol === 'aprendiz'
-                      ? 'Consulta tus proyectos y entregables asignados, y revisa tu ficha académica.'
-                      : 'Gestiona tus entregables programados y revisa recomendaciones de investigación.'}
-                  </p>
-                </div>
-              </div>
-              <Button
-                onClick={() => onNavigate?.('dashboard')}
-                variant="sena"
-                size="sm"
-                className="text-xs font-bold shadow-sm self-start sm:self-auto"
-              >
-                <BarChart3 size={14} className="mr-1.5" /> Ir al Dashboard Operativo
-              </Button>
-            </div>
-
+          <div className="p-5 sm:p-6 space-y-6 animate-fadeIn">
             <div>
-              <h2 className="text-sm font-black text-slate-800 uppercase tracking-wider flex items-center gap-2 mb-1">
-                <Activity size={16} className="text-emerald-600" /> Tablero de Impacto Científico & Formativo CGAO
+              <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+                <Activity size={17} className="text-emerald-700" aria-hidden="true" /> Resumen de resultados
               </h2>
-              <p className="text-xs text-slate-500 font-medium">
-                Métricas calculadas en tiempo real a partir de los registros de investigación en la base de datos PostgreSQL.
+              <p className="text-xs text-slate-600 mt-0.5">
+                Cifras actualizadas automáticamente a partir de los registros del grupo.
               </p>
             </div>
 
-            {/* Tarjetas Analíticas Clave */}
+            {/* Una sola fila de 4 indicadores clave */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <StatCard
-                label="Producción Minciencias"
+                label="Resultados y productos"
                 value={stats?.total_productos || productosGrupo.length || 0}
                 icon={Award}
-                color="emerald"
-                subtext="Clic para ver y gestionar catálogo I+D"
+                subtitle="Artículos, software y prototipos"
+                tooltip="Abrir catálogo de productos"
                 onClick={() => setShowProductosModal(true)}
               />
               <StatCard
-                label="Proyectos I+D+i"
+                label="Proyectos"
                 value={stats?.total_proyectos || proyectosGrupo.length || 0}
                 icon={FolderOpen}
-                color="indigo"
-                subtext={stats?.avance_documental ? `Avance documental: ${stats.avance_documental.porcentaje}%` : 'Construye la documentación de los proyectos'}
+                subtitle={stats?.avance_documental ? `Avance documental: ${stats.avance_documental.porcentaje}%` : 'Ver proyectos del grupo'}
+                tooltip="Ver proyectos del grupo"
                 onClick={() => setActiveTab('proyectos')}
               />
               <StatCard
-                label="Aprendices Semilleristas"
+                label="Aprendices"
                 value={stats?.total_aprendices || aprendicesGrupo.length || 0}
                 icon={GraduationCap}
-                color="amber"
-                subtext={`En ${semilleros.length} semilleros activos (Clic para ver)`}
+                subtitle={`En ${semilleros.length} semilleros activos`}
+                tooltip="Abrir directorio de aprendices"
                 onClick={() => setShowAprendicesModal(true)}
               />
               <StatCard
-                label="Dedicación Formativa"
+                label="Horas en semilleros"
                 value={`${stats?.horas_formativas || semilleros.reduce((acc, s) => acc + (s.horas_dedicadas || 0), 0) || 0}h`}
                 icon={Clock}
-                color="purple"
-                subtext="Horas declaradas en semilleros"
+                subtitle="Total declarado"
+                tooltip="Ver semilleros"
                 onClick={() => setActiveTab('semilleros')}
               />
             </div>
@@ -2041,66 +1956,17 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
       {/* ══════════════════════════════════════════════════════════════════════ */}
       {/* ─── DRAWER 1: DETALLE COMPLETO DE PROYECTO & CRUD ────────────────── */}
       {/* ══════════════════════════════════════════════════════════════════════ */}
-      <Drawer
+      <ProjectWorkspaceDrawer
         isOpen={isProjectDrawerOpen && !!selectedProyecto}
-        onClose={() => setIsProjectDrawerOpen(false)}
-        protectUnsavedChanges
-        size="full"
-        allowExpand={false}
-        className="project-workspace"
-        bodyClassName="project-workspace-body"
-        variant="emerald"
-        title={<span title={selectedProyecto?.nombre}>{selectedProyecto?.nombre_corto || selectedProyecto?.nombre}</span>}
-        subtitle={`Código SGPS: ${selectedProyecto?.codigo_sgps || 'S/C'} • ${selectedProyecto?.tipologia || 'Innovación'}`}
-        badge={selectedProyecto && <StatusBadge estado={selectedProyecto.estado || 'Sin estado'} />}
-        headerActions={
-          selectedProyecto && (
-            <div className="flex min-w-0 flex-wrap items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setShowLiquidationModal(true)}
-                className="h-8 px-2.5 text-[10px] font-black tracking-wide border-slate-200"
-              >
-                <ShieldCheck size={13} className="mr-1 text-emerald-600" /> Liquidación
-              </Button>
-              {canManageProject && (
-                <>
-                <Button
-                  variant="sena"
-                  size="sm"
-                  onClick={() => handleOpenEditProject(selectedProyecto)}
-                  className="h-8 px-2.5 text-[10px] font-black"
-                >
-                  <Edit2 size={13} className="mr-1" /> Editar
-                </Button>
-                <details className="rounded-xl border border-slate-200 bg-white text-slate-700">
-                  <summary className="min-h-[42px] cursor-pointer px-3 py-2 text-xs font-bold">Más acciones</summary>
-                  <Button variant="ghost" className="text-rose-700" onClick={() => requestLeave(() => setShowDeleteProjectConfirm({ isOpen: true, id: selectedProyecto.id, nombre: selectedProyecto.nombre }))}>
-                    <Trash2 size={14} /> Eliminar Proyecto
-                  </Button>
-                </details>
-                </>
-              )}
-            </div>
-          )
-        }
-        tabs={[
-          { id: 'documentation', label: 'Documentación', icon: FileText },
-          { id: 'summary', label: 'Resumen & Presupuesto', icon: DollarSign },
-          { id: 'evidence', label: 'Expediente', icon: FolderOpen },
-          { id: 'team', label: 'Equipo', icon: Users },
-          { id: 'timeline', label: 'Línea de Tiempo', icon: Clock3 },
-        ]}
+        onClose={() => requestLeave(() => setIsProjectDrawerOpen(false))}
+        project={selectedProyecto}
         activeTab={projectDrawerTab}
         onTabChange={setProjectDrawerTab}
-        footer={
-          <div className="flex items-center justify-end w-full">
-            <Button variant="secondary" onClick={() => requestLeave(() => setIsProjectDrawerOpen(false))}>
-              Cerrar
-            </Button>
-          </div>
-        }
+        documentationTabId="documentation"
+        onOpenLiquidation={() => setShowLiquidationModal(true)}
+        canEdit={canManageProject}
+        onEdit={(project) => handleOpenEditProject(project)}
+        onDelete={(project) => requestLeave(() => setShowDeleteProjectConfirm({ isOpen: true, id: project.id, nombre: project.nombre }))}
       >
         {selectedProyecto && (
           <div>
@@ -2228,7 +2094,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
 
           </div>
         )}
-      </Drawer>
+      </ProjectWorkspaceDrawer>
 
       {/* ══════════════════════════════════════════════════════════════════════ */}
       {/* ─── DRAWER 2: DETALLE COMPLETO DE SEMILLERO & CRUD ───────────────── */}

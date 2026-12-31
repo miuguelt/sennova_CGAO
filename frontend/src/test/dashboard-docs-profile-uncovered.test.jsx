@@ -128,21 +128,19 @@ describe('DashboardModule: acciones y paneles por rol', () => {
     const onNewProject = vi.fn();
     render(<DashboardModule currentUser={{ id: 'staff-1', nombre: 'Ana Investigadora', rol: 'investigador' }} onModuleAction={onModuleAction} onNotify={onNotify} onOpenSearch={onOpenSearch} onNewProject={onNewProject} />);
 
-    expect(await screen.findByText('Optimizar Cumplimiento')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Búsqueda/ }));
-    fireEvent.click(screen.getByRole('button', { name: /Reporte GTH-F-074/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Nuevo Proyecto/i }));
+    expect(await screen.findByText('Tareas pendientes')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Imprimir resumen/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Nuevo proyecto/i }));
     fireEvent.click(screen.getByText('Entregar informe'));
     fireEvent.click(screen.getByText('Mis Proyectos I+D+i').closest('[class*="cursor-pointer"]'));
     fireEvent.click(screen.getByText('Mis productos de investigación').closest('[class*="cursor-pointer"]'));
-    fireEvent.click(screen.getByText('Avance documental').closest('[class*="cursor-pointer"]'));
+    fireEvent.click(screen.getAllByText('Avance documental')[0].closest('[class*="cursor-pointer"]'));
     fireEvent.click(screen.getByText('Aprendices Tutelados').closest('[class*="cursor-pointer"]'));
-    fireEvent.click(screen.getByText('Impacto 360').closest('[class*="cursor-pointer"]'));
-    fireEvent.click(screen.getByRole('button', { name: 'Ver Mis Proyectos' }));
+    fireEvent.click(screen.getByText('Resumen de tu actividad').closest('[class*="cursor-pointer"]'));
+    fireEvent.click(screen.getByRole('button', { name: 'Ver mis proyectos' }));
 
     expect(window.print).toHaveBeenCalledOnce();
     expect(onNotify).toHaveBeenCalledWith('Generando reporte institucional del mes...', 'info');
-    expect(onOpenSearch).toHaveBeenCalledOnce();
     expect(onNewProject).toHaveBeenCalledOnce();
     expect(onModuleAction.mock.calls.map(([action]) => action.module)).toEqual(['cronograma', 'proyectos', 'productos', 'proyectos', 'aprendices', 'proyectos']);
     expect(await screen.findByText('Ana Investigadora — análisis de impacto')).toBeInTheDocument();
@@ -158,7 +156,7 @@ describe('DashboardModule: acciones y paneles por rol', () => {
     fireEvent.click(screen.getByRole('button', { name: /Mis Tareas y Entregables/i }));
     fireEvent.click(screen.getByRole('button', { name: /Explorar Retos CGAO/i }));
     fireEvent.click(screen.getByRole('button', { name: 'Ver Cronograma' }));
-    fireEvent.click(screen.getByText('Semillero Vinculado').closest('[class*="cursor-pointer"]'));
+    fireEvent.click(screen.getByText('Semillero vinculado').closest('[class*="cursor-pointer"]'));
     fireEvent.click(screen.getByText('Proyectos Asignados').closest('[class*="cursor-pointer"]'));
     fireEvent.click(screen.getByText('Avance documental').closest('[class*="cursor-pointer"]'));
     fireEvent.click(screen.getByRole('button', { name: /Ver Perfil Completo/i }));
@@ -179,7 +177,7 @@ describe('DashboardModule: acciones y paneles por rol', () => {
     render(<DashboardModule currentUser={{ id: 'staff-error', nombre: 'Investigador', rol: 'investigador' }} />);
     await waitFor(() => expect(document.body.textContent).toContain('Hola, Investigador'));
     await waitFor(() => expect(DashboardAPI.getUserImpact).toHaveBeenCalledWith('staff-error'));
-    expect(screen.getByText('Impacto 360')).toBeInTheDocument();
+    expect(screen.getByText('Resumen de tu actividad')).toBeInTheDocument();
     expect(screen.queryByText(/no disponibles/)).not.toBeInTheDocument();
   });
 

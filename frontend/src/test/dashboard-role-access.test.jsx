@@ -29,14 +29,14 @@ describe('Acceso a datos del panel principal por rol', () => {
     DashboardAPI.getUserImpact.mockResolvedValue({ proyectos_count: 1, productos_count: 0, semilleros_count: 1, cumplimiento: 87, avance_documental: porcentaje == null ? undefined : { porcentaje } });
     const onModuleAction = vi.fn();
     await act(async () => { render(<DashboardModule currentUser={{ id: 'usuario-1', nombre: 'Usuario', rol }} onModuleAction={onModuleAction} />); });
-    const heading = screen.getByText('Avance documental');
+    const heading = screen.getAllByText('Avance documental')[0];
     const card = heading.closest('[class*="cursor-pointer"]');
     expect(within(card).getByText(`${porcentaje ?? 0}%`)).toBeVisible();
     expect(screen.queryByText('87%')).not.toBeInTheDocument();
     if (rol === 'investigador') {
       const indicators = screen.getAllByRole('progressbar', { name: /Avance documental/ });
-      for (const indicator of indicators) expect(indicator).toHaveAttribute('aria-valuenow', String(porcentaje ?? 0));
-      expect(screen.getByRole('progressbar', { name: 'Avance documental de mis proyectos' }).querySelector('circle[stroke-dasharray]')).toHaveAttribute('stroke-dashoffset', String(251.2 - (251.2 * (porcentaje ?? 0)) / 100));
+      expect(indicators).toHaveLength(1);
+      expect(indicators[0]).toHaveAttribute('aria-valuenow', String(porcentaje ?? 0));
     }
     fireEvent.click(card);
     expect(onModuleAction).toHaveBeenCalledWith({ module: 'proyectos' });
@@ -77,20 +77,20 @@ describe('Acceso a datos del panel principal por rol', () => {
     expect(screen.queryByText('Analítica no disponible')).not.toBeInTheDocument();
   });
 
-  it('ofrece una entrada directa a la construcción documental sin inventar datos personales', async () => {
+  it('ofrece una entrada directa a proyectos y nuevo proyecto sin inventar datos personales', async () => {
     DashboardAPI.getStats.mockResolvedValue(null);
     DashboardAPI.getAnalyticsEvolucion.mockResolvedValue([]);
     DashboardAPI.getUserImpact.mockResolvedValue(null);
     const onModuleAction = vi.fn();
+    const onNewProject = vi.fn();
 
-    render(<DashboardModule currentUser={{ id: 'researcher-1', nombre: 'Investigadora', rol: 'investigador' }} onModuleAction={onModuleAction} />);
+    render(<DashboardModule currentUser={{ id: 'researcher-1', nombre: 'Investigadora', rol: 'investigador' }} onModuleAction={onModuleAction} onNewProject={onNewProject} />);
 
-    await waitFor(() => expect(screen.getByRole('button', { name: /Construir documentación/i })).toBeVisible());
+    await waitFor(() => expect(screen.getByRole('button', { name: /Nuevo proyecto/i })).toBeVisible());
     expect(document.body.textContent).not.toContain('1098123001');
     expect(document.body.textContent).not.toContain('2670123');
-    expect(screen.getByRole('button', { name: /Construir documentación/i })).toBeVisible();
-    fireEvent.click(screen.getByRole('button', { name: /Construir documentación/i }));
-    expect(onModuleAction).toHaveBeenCalledWith({ module: 'proyectos' });
+    fireEvent.click(screen.getByRole('button', { name: /Nuevo proyecto/i }));
+    expect(onNewProject).toHaveBeenCalledOnce();
   });
 
   it('muestra el panel administrativo y sus accesos a reportes', async () => {

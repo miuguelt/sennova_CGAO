@@ -186,6 +186,7 @@ describe('ProyectosModule', () => {
     ]);
     render(<ProyectosModule currentUser={mockUser} />);
     await screen.findByText('SENNOVA Core');
+    fireEvent.click(screen.getByLabelText('Vista tablero'));
     expect(within(screen.getByLabelText('Columna En formulación')).getByText('SENNOVA Core')).toBeVisible();
     expect(within(screen.getByLabelText('Columna Sin estado')).getByText('Pendiente de estado')).toBeVisible();
     expect(within(screen.getByLabelText('Columna En revisión')).getByText('Proyecto en revisión')).toBeVisible();
@@ -210,6 +211,7 @@ describe('ProyectosModule', () => {
     ProyectosAPI.list.mockResolvedValue([{ ...mockProyecto, estado: 'En formulación' }]);
     render(<ProyectosModule currentUser={mockUser} onNotify={vi.fn()} />);
     await screen.findByText('SENNOVA Core');
+    fireEvent.click(screen.getByLabelText('Vista tablero'));
     const dataTransfer = { getData: (key) => key === 'projectId' ? 'p-1' : '' };
     fireEvent.drop(screen.getByLabelText('Columna Aprobado'), { dataTransfer });
     const confirmation = await screen.findByRole('dialog', { name: 'Confirmar aprobación del proyecto' });
@@ -360,6 +362,7 @@ describe('ProyectosModule', () => {
     ProyectosAPI.get.mockResolvedValue(reference);
     render(<ProyectosModule currentUser={mockUser} onNotify={vi.fn()} />);
     await screen.findByText('Ejemplo de referencia');
+    fireEvent.click(screen.getByLabelText('Vista tablero'));
     const referenceColumn = screen.getByLabelText('Columna Referencia');
     expect(within(referenceColumn).getByText('Ejemplo de referencia')).toBeInTheDocument();
     expect(within(referenceColumn).getByText('Referencia')).toBeInTheDocument();
@@ -482,7 +485,7 @@ describe('ProyectosModule', () => {
     fireEvent.click(screen.getByText('SENNOVA Core'));
 
     const detailDialog = await screen.findByRole('dialog');
-    fireEvent.click(within(detailDialog).getByRole('button', { name: /Editar Proyecto/i }));
+    fireEvent.click(within(detailDialog).getByRole('button', { name: /^Editar$/i }));
 
     expect(await screen.findByRole('heading', { name: 'Editar Proyecto' })).toBeInTheDocument();
     const editDialog = screen.getAllByRole('dialog').at(-1);
@@ -762,7 +765,8 @@ describe('ProyectosModule', () => {
     ]);
     render(<ProyectosModule currentUser={mockUser} onNotify={vi.fn()} />);
     await waitFor(() => expect(screen.getByText('SENNOVA Core')).toBeInTheDocument());
-    fireEvent.click(screen.getByRole('button', { name: /Pool de Retos/i }));
+    fireEvent.click(screen.getByLabelText('Vista tablero'));
+    fireEvent.click(screen.getByRole('button', { name: /^Retos$/i }));
     expect(screen.getByText('Reto de riego')).toBeInTheDocument();
     expect(screen.queryByText('Reto cerrado')).not.toBeInTheDocument();
 
@@ -813,6 +817,7 @@ describe('ProyectosModule', () => {
     SemillerosAPI.list.mockResolvedValue([{ id: 'sem-0', nombre: 'Semillero de origen', grupo_id: 'group-0', investigadores: [mockInvestigator, ...mockProyecto.equipo] }, { id: 'sem-1', nombre: 'AgroTech', sigla: 'AT', grupo_id: 'group-1', investigadores: [mockInvestigator, ...mockProyecto.equipo] }]);
     render(<ProyectosModule currentUser={mockUser} onNotify={onNotify} />);
     await waitFor(() => expect(screen.getByText('SENNOVA Core')).toBeInTheDocument());
+    fireEvent.click(screen.getByLabelText('Vista tablero'));
 
     const projectCard = screen.getByText('SENNOVA Core').closest('[tabindex="0"]');
     fireEvent.keyDown(projectCard, { key: 'Enter' });
@@ -896,6 +901,7 @@ describe('ProyectosModule', () => {
     ProyectosAPI.list.mockResolvedValue([{ ...mockProyecto, owner_id: mockInvestigator.id, owner: mockInvestigator }]);
     render(<ProyectosModule currentUser={mockUser} onNotify={vi.fn()} />);
     await waitFor(() => expect(screen.getByText('SENNOVA Core')).toBeInTheDocument());
+    fireEvent.click(screen.getByLabelText('Vista tablero'));
 
     const menuButton = screen.getByLabelText('Opciones del proyecto');
     fireEvent.click(menuButton);
@@ -961,7 +967,7 @@ describe('ProyectosModule', () => {
     render(<ProyectosModule currentUser={mockUser} onNotify={vi.fn()} />);
     await waitFor(() => expect(screen.getByText('SENNOVA Core')).toBeInTheDocument());
     fireEvent.click(screen.getByText('SENNOVA Core'));
-    fireEvent.click(await screen.findByRole('button', { name: /Editar Proyecto/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /^Editar$/i }));
     const editDialog = await screen.findByRole('dialog', { name: 'Editar Proyecto' });
     fireEvent.click(within(editDialog).getByText('Guardar Cambios'));
     const liquidation = await screen.findByRole('dialog', { name: 'Requisitos Institucionales SENNOVA' });
@@ -978,5 +984,53 @@ describe('ProyectosModule', () => {
     expect(within(detail).queryByRole('button', { name: /Ficha Técnica \(PDF\)/i })).not.toBeInTheDocument();
     expect(within(detail).queryByRole('tab', { name: /Formatos/i })).not.toBeInTheDocument();
     expect(within(detail).queryByText(/etapa productiva|bitácora/i)).not.toBeInTheDocument();
+  });
+
+  it('vincula un reto y abre diagnóstico desde la vista de lista por defecto', async () => {
+    const project = { ...mockProyecto, owner_id: mockInvestigator.id, owner: mockInvestigator };
+    ProyectosAPI.list.mockResolvedValue([project]);
+    RetosAPI.list.mockResolvedValue([
+      { id: 'reto-1', titulo: 'Riego eficiente', categoria: 'Agroindustria', estado: 'abierto' },
+      { id: 'reto-2', titulo: 'Cerrado', estado: 'resuelto' },
+    ]);
+    render(<ProyectosModule currentUser={mockUser} onNotify={vi.fn()} />);
+    await waitFor(() => expect(screen.getByText('SENNOVA Core')).toBeInTheDocument());
+
+    const rowMenu = () => screen.getByRole('row', { name: /SENNOVA Core/ }).querySelector('button');
+    fireEvent.click(rowMenu());
+    fireEvent.click(screen.getByText('Diagnóstico Elaboración'));
+    const diag = await screen.findByRole('dialog', { name: 'Diagnóstico de Elaboración SENNOVA' });
+    fireEvent.click(within(diag).getByLabelText('Cerrar ventana modal'));
+
+    fireEvent.click(rowMenu());
+    fireEvent.click(screen.getByText('Vincular reto'));
+    const challengeModal = await screen.findByRole('dialog', { name: 'Vincular reto al proyecto' });
+    fireEvent.click(within(challengeModal).getByRole('button', { name: 'Cancelar' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Vincular reto al proyecto' })).not.toBeInTheDocument());
+
+    fireEvent.click(rowMenu());
+    fireEvent.click(screen.getByText('Vincular reto'));
+    const reopen = await screen.findByRole('dialog', { name: 'Vincular reto al proyecto' });
+    fireEvent.click(within(reopen).getByLabelText('Cerrar ventana modal'));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Vincular reto al proyecto' })).not.toBeInTheDocument());
+
+    fireEvent.click(rowMenu());
+    fireEvent.click(screen.getByText('Vincular reto'));
+    const pickModal = await screen.findByRole('dialog', { name: 'Vincular reto al proyecto' });
+    fireEvent.click(within(pickModal).getByRole('button', { name: /Riego eficiente/i }));
+    await waitFor(() => expect(ProyectosAPI.update).toHaveBeenCalledWith('p-1', expect.objectContaining({ reto_origen_id: 'reto-1' })));
+  });
+
+  it('reintenta la carga ante error y permite crear desde estado vacío navegando pasos', async () => {
+    ProyectosAPI.list.mockRejectedValueOnce(new Error('Fallo de red')).mockResolvedValueOnce([]);
+    render(<ProyectosModule currentUser={mockUser} onNotify={vi.fn()} />);
+    expect(await screen.findByText('No fue posible cargar los proyectos')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Reintentar/i }));
+    const emptyCreate = await screen.findByRole('button', { name: 'Crear Proyecto' });
+    fireEvent.click(emptyCreate);
+    const form = await screen.findByRole('dialog', { name: 'Iniciar Proyecto' });
+    fireEvent.click(within(form).getByRole('button', { name: /Siguiente/i }));
+    fireEvent.click(within(form).getByRole('button', { name: /Anterior/i }));
+    fireEvent.click(within(form).getByRole('button', { name: 'Cancelar' }));
   });
 });

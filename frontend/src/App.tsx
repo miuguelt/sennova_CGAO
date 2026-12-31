@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { UnsavedChangesProvider, useUnsavedChangesGuard } from './context/UnsavedChangesContext';
 import Navbar from './components/layout/Navbar';
+import SectionTabs from './components/layout/SectionTabs';
 import LoginScreen from './components/auth/LoginScreen';
 import DashboardModule from './components/dashboard/DashboardModule';
 import ProyectosModule from './components/projects/ProyectosModule';
@@ -59,7 +60,8 @@ function AppContent() {
 
       if (key === 'j') {
         event.preventDefault();
-        setIsQuickActionsOpen(true);
+        if (canUseGlobalSearch(currentUser?.rol)) setIsSearchOpen(true);
+        else setIsQuickActionsOpen(true);
       }
     };
 
@@ -190,6 +192,7 @@ function AppContent() {
         onOpenQuickActions={() => setIsQuickActionsOpen(true)}
       />
       <main id="main-content" tabIndex={-1} className="w-full max-w-none mx-0 px-4 sm:px-6 lg:px-8 pt-6 pb-12 print:max-w-none print:p-0 print:m-0 print:pt-0">
+        <SectionTabs currentView={currentView} role={currentUser?.rol} onNavigate={navigateTo} />
         <React.Fragment key={`view-${currentView}-${['grupos', 'proyectos', 'mis-proyectos'].includes(currentView) ? 'persistente' : dataVersion}`}>
           {renderView()}
         </React.Fragment>
@@ -197,8 +200,10 @@ function AppContent() {
       {canUseGlobalSearch(currentUser?.rol) && (
         <GlobalSearch
           isOpen={isSearchOpen}
+          currentUser={currentUser}
           onClose={() => setIsSearchOpen(false)}
           onNavigate={handleSearchNavigate}
+          onAction={handleModuleAction}
         />
       )}
       <QuickActionHub

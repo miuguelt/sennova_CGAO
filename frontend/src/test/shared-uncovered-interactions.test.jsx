@@ -78,10 +78,10 @@ describe('interacciones de componentes compartidos', () => {
       <QuickActionHub isOpen currentUser={{ rol: 'admin' }} onAction={onAction} onClose={onClose} />,
     );
 
-    fireEvent.click(screen.getByRole('button', { name: /Crear Convocatoria/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Crear convocatoria/i }));
     expect(onAction).toHaveBeenCalledWith({
       id: 'new-call',
-      label: 'Crear Convocatoria',
+      label: 'Crear convocatoria',
       module: 'convocatorias',
       form: 'create',
     });

@@ -9,13 +9,19 @@ vi.mock('../context/AuthContext', () => ({
   AuthProvider: ({ children }) => <>{children}</>,
   useAuth: () => ({ currentUser: { id: 'admin-1', nombre: 'Administración', rol: 'admin' }, loading: false, logout: vi.fn() }),
 }));
-vi.mock('../components/layout/Navbar', () => ({ default: () => <nav aria-label="Navegación de la prueba" /> }));
+vi.mock('../components/layout/Navbar', () => ({
+  default: ({ onNavigate }) => (
+    <nav aria-label="Navegación de la prueba">
+      <button type="button" onClick={() => onNavigate('grupos')}>Ir a Grupo</button>
+    </nav>
+  ),
+}));
 vi.mock('../components/common/GlobalSearch', () => ({ default: () => null }));
 vi.mock('../components/common/QuickActionHub', () => ({ default: () => null }));
 vi.mock('react-hot-toast', () => ({ Toaster: () => null, toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('recharts', () => {
   const Container = ({ children }) => <div>{children}</div>;
-  return { BarChart: Container, Bar: Container, ResponsiveContainer: Container, PieChart: Container, Pie: Container,
+  return { AreaChart: Container, Area: Container, BarChart: Container, Bar: Container, ResponsiveContainer: Container, PieChart: Container, Pie: Container,
     XAxis: () => null, YAxis: () => null, CartesianGrid: () => null, Tooltip: () => null, Cell: () => null };
 });
 
@@ -54,6 +60,9 @@ beforeEach(() => {
       '/semilleros': [], '/usuarios': [], '/productos': [], '/aprendices': [],
       '/proyectos/project-1/documentacion': serverDocumentation,
       '/proyectos/project-1/documentacion/recomendar': { recomendaciones: ['Relaciona el título con el propósito y el resultado esperado.'] },
+      '/dashboard/stats': { proyectos: { activos: 1, total: 1 }, productos: { total: 0, verificados: 0 }, aprendices: { total: 0, activos: 0 }, investigadores: 0, tareas_criticas: { proximas: [], vencidas: [] }, historial_reciente: [] },
+      '/dashboard/analytics/evolucion': [],
+      '/dashboard/users/admin-1/impact': { proyectos_count: 1, productos_count: 0, semilleros_count: 0, cumplimiento: 0 },
     };
     if (!(endpoint in responses)) throw new Error(`Ruta de prueba sin respuesta: ${endpoint}`);
     return { ok: true, status: 200, json: async () => structuredClone(responses[endpoint]) };
@@ -68,8 +77,9 @@ afterEach(() => {
 
 async function openWritingProject() {
   render(<App />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Ir a Grupo' }));
   await screen.findByRole('heading', { name: 'Investigadores CGAO' });
-  expect(screen.getByRole('tab', { name: /Estadísticas e Indicadores/ })).toHaveAttribute('aria-selected', 'true');
+  expect(document.getElementById('tab-stats')).toHaveAttribute('aria-selected', 'true');
   fireEvent.click(document.getElementById('tab-proyectos'));
   fireEvent.click(screen.getByText('Proyecto de aprendizaje').closest('.cursor-pointer'));
   return screen.findByRole('region', { name: 'Construcción de documentación' });
@@ -95,7 +105,7 @@ describe('Integración del proyecto escrito desde el inicio institucional', () =
       fireEvent.click(within(tips).getByRole('button', { name: 'Volver al formulario' }));
       expect(screen.getByRole('region', { name: 'Construcción de documentación' })).toBe(editor);
       expect(title).toHaveValue('Título elaborado por el usuario');
-      expect(screen.getByRole('tab', { name: /Proyectos y documentación/ })).toHaveAttribute('aria-selected', 'true');
+      expect(document.getElementById('tab-proyectos')).toHaveAttribute('aria-selected', 'true');
     } finally { window.removeEventListener(DATA_REFRESH_EVENT, refreshListener); }
   });
 
@@ -115,7 +125,7 @@ describe('Integración del proyecto escrito desde el inicio institucional', () =
     expect(within(updatedDrawer).getByRole('heading', { name: 'Datos actualizados por el servidor' })).toBeVisible();
     expect(screen.getByRole('region', { name: 'Construcción de documentación' })).toBe(editor);
     expect(within(editor).getByLabelText('Título del proyecto')).toHaveValue('Borrador local pendiente');
-    expect(screen.getByRole('tab', { name: /Proyectos y documentación/ })).toHaveAttribute('aria-selected', 'true');
+    expect(document.getElementById('tab-proyectos')).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('tab', { name: 'Documentación' })).toHaveAttribute('aria-selected', 'true');
   });
 });

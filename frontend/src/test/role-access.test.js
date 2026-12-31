@@ -21,9 +21,9 @@ describe('Matriz de acceso por rol', () => {
     ['productos', 'convocatorias', 'investigadores', 'aprendices',
       'reportes', 'documentos', 'auditoria', 'configuracion', 'cvlac-admin']
       .forEach((module) => expect(canAccessModule('aprendiz', module)).toBe(false));
-    expect(getHomeModule('aprendiz')).toBe('grupos');
-    expect(resolveAccessibleModule('aprendiz', 'auditoria')).toBe('grupos');
-    expect(resolveAccessibleModule('aprendiz', 'bitacora')).toBe('grupos');
+    expect(getHomeModule('aprendiz')).toBe('dashboard');
+    expect(resolveAccessibleModule('aprendiz', 'auditoria')).toBe('dashboard');
+    expect(resolveAccessibleModule('aprendiz', 'bitacora')).toBe('dashboard');
     ['admin', 'investigador', 'instructor', 'aprendiz'].forEach((role) => {
       expect(canAccessModule(role, 'bitacora')).toBe(false);
     });
@@ -37,17 +37,17 @@ describe('Matriz de acceso por rol', () => {
       expect(canAccessModule(role, 'bitacora')).toBe(false);
       expect(canAccessModule(role, 'auditoria')).toBe(false);
       expect(canAccessModule(role, 'configuracion')).toBe(false);
-      expect(getHomeModule(role)).toBe('grupos');
+      expect(getHomeModule(role)).toBe('dashboard');
     });
 
     expect(canAccessModule('admin', 'auditoria')).toBe(true);
     expect(canAccessModule('admin', 'cvlac_admin')).toBe(true);
-    expect(getHomeModule('admin')).toBe('grupos');
+    expect(getHomeModule('admin')).toBe('dashboard');
     expect(getHomeModule('instructor')).toBe('grupos');
     expect(canAccessModule('instructor', 'grupos')).toBe(true);
     expect(canAccessModule('desconocido', 'proyectos')).toBe(false);
     expect(canAccessModule('instructor', 'proyectos')).toBe(false);
-    expect(getHomeModule('desconocido')).toBe('grupos');
+    expect(getHomeModule('desconocido')).toBe('dashboard');
   });
 
   it('filtra menús y acciones rápidas según el rol', () => {
