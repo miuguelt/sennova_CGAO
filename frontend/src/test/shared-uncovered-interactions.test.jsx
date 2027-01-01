@@ -2,7 +2,6 @@ import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import FileUpload from '../components/common/FileUpload';
-import QuickActionHub from '../components/common/QuickActionHub';
 import DevLoginPanel from '../components/auth/DevLoginPanel';
 import ScrollableTabs from '../components/ui/ScrollableTabs';
 import StatisticsModule from '../components/dashboard/StatisticsModule';
@@ -69,29 +68,6 @@ describe('interacciones de componentes compartidos', () => {
     fireEvent.click(screen.getByRole('button', { name: /Adjuntar soporte — haz clic/i }));
 
     expect(click).toHaveBeenCalledOnce();
-  });
-
-  it('ejecuta la acción rápida elegida y cierra con el botón o el atajo Ctrl+J', () => {
-    const onAction = vi.fn();
-    const onClose = vi.fn();
-    const { rerender } = render(
-      <QuickActionHub isOpen currentUser={{ rol: 'admin' }} onAction={onAction} onClose={onClose} />,
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: /Crear convocatoria/i }));
-    expect(onAction).toHaveBeenCalledWith({
-      id: 'new-call',
-      label: 'Crear convocatoria',
-      module: 'convocatorias',
-      form: 'create',
-    });
-    expect(onClose).toHaveBeenCalledOnce();
-
-    rerender(<QuickActionHub isOpen currentUser={{ rol: 'admin' }} onAction={onAction} onClose={onClose} />);
-    fireEvent.keyDown(window, { key: 'j', ctrlKey: true });
-    expect(onClose).toHaveBeenCalledTimes(2);
-    fireEvent.click(screen.getByRole('button', { name: 'Cerrar panel' }));
-    expect(onClose).toHaveBeenCalledTimes(3);
   });
 
   it('envía las credenciales del perfil de desarrollo que se selecciona', () => {

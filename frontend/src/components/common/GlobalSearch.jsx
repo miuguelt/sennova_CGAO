@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { DashboardAPI } from '../../api/dashboard';
 import { useModalStack } from '../../hooks/useModalStack';
-import { canUseQuickAction } from '../../lib/roleAccess';
+import { canUseGlobalSearch, canUseQuickAction } from '../../lib/roleAccess';
 
 const TYPE_ICONS = {
   proyecto:     <Folder   size={18} className="text-blue-600" />,
@@ -16,6 +16,8 @@ const TYPE_ICONS = {
 
 const QUICK_ACTIONS = [
   { id: 'my-projects', label: 'Ver mis proyectos', desc: 'Consultar proyectos y avances', Icon: Folder, module: 'proyectos' },
+  { id: 'my-schedule', label: 'Ver mi cronograma', desc: 'Entregables y fechas próximas', Icon: Calendar, module: 'cronograma' },
+  { id: 'open-challenges', label: 'Explorar retos', desc: 'Retos abiertos para semilleros', Icon: LayoutGrid, module: 'retos' },
   { id: 'new-project', label: 'Crear nuevo proyecto', desc: 'Abrir formulación paso a paso', Icon: FolderPlus, module: 'proyectos', form: 'create' },
   { id: 'new-product', label: 'Registrar resultado', desc: 'Artículos, software o prototipos', Icon: Award, module: 'productos', form: 'create' },
   { id: 'new-user', label: 'Invitar investigador', desc: 'Agregar integrante al grupo', Icon: UserPlus, module: 'investigadores', form: 'create' },
@@ -26,7 +28,7 @@ const QUICK_ACTIONS = [
 
 /**
  * GlobalSearch — Paleta unificada de búsqueda y acciones rápidas (⌘K / Ctrl+J).
- * Reemplaza la separación entre buscador y menú de acciones para reducir ruido visual.
+ * Reemplaza QuickActionHub para ofrecer un solo punto de entrada coherente por rol.
  */
 const GlobalSearch = ({ isOpen, onClose, onNavigate, currentUser, onAction }) => {
   const [query, setQuery] = useState('');
@@ -36,6 +38,7 @@ const GlobalSearch = ({ isOpen, onClose, onNavigate, currentUser, onAction }) =>
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
   const listRef = useRef(null);
+  const canSearch = canUseGlobalSearch(currentUser?.rol);
 
   const { zIndex, isTop } = useModalStack({
     isOpen,
@@ -85,14 +88,14 @@ const GlobalSearch = ({ isOpen, onClose, onNavigate, currentUser, onAction }) =>
   }, [isOpen, results, selectedIndex]);
 
   useEffect(() => {
-    if (query.length < 2) {
+    if (!canSearch || query.length < 2) {
       setResults([]);
       return;
     }
     setError(null);
     const id = setTimeout(performSearch, 300);
     return () => clearTimeout(id);
-  }, [query]);
+  }, [query, canSearch]);
 
   useEffect(() => {
     const el = listRef.current?.querySelector(`[data-index="${selectedIndex}"]`);
@@ -165,7 +168,7 @@ const GlobalSearch = ({ isOpen, onClose, onNavigate, currentUser, onAction }) =>
             aria-autocomplete="list"
             aria-expanded={results.length > 0}
             aria-controls="search-results"
-            placeholder="Buscar o crear… proyectos, personas, acciones"
+            placeholder={canSearch ? 'Buscar o crear… proyectos, personas, acciones' : 'Filtrar accesos rápidos…'}
             className="w-full pl-24 sm:pl-12 pr-14 py-4 text-sm sm:text-base text-slate-900 font-medium placeholder:text-slate-500 focus-visible:outline-none bg-transparent"
             value={query}
             onChange={(e) => setQuery(e.target.value)}

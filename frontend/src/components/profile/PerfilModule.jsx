@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import {
   Edit2, Save, Loader2, AlertCircle, CheckCircle, ExternalLink,
-  FileText, Eye, Trash2, Upload, Hash, X, RefreshCw
+  FileText, Eye, Trash2, Upload, Hash, X, RefreshCw, Compass
 } from 'lucide-react';
 import { AuthAPI } from '../../api/auth';
 import { CVLACAPI } from '../../api/cvlac';
 import { DocumentosAPI } from '../../api/documentos';
 import { API_URL, CVLAC_URL_PLACEHOLDER, CVLAC_BASE_URL } from '../../api/config';
+import { resetOnboardingChecklist } from '../dashboard/OnboardingChecklist';
 import Button from '../ui/Button';
 import Card from '../ui/Card';
 import Input from '../ui/Input';
@@ -448,6 +449,27 @@ const PerfilModule = ({ currentUser, onUpdateUser, onNotify }) => {
                 {changingPass ? <Loader2 size={15} className="animate-spin" /> : 'Actualizar Contraseña'}
               </Button>
             </form>
+          </Card>
+
+          <Card className="p-4 border-slate-200 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Compass size={16} className="text-emerald-700 shrink-0" aria-hidden="true" />
+              <p className="text-xs text-slate-600">
+                ¿Necesitas ayuda inicial? Vuelve a mostrar la guía de primeros pasos en Inicio.
+              </p>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="shrink-0"
+              onClick={() => {
+                resetOnboardingChecklist(currentUser?.id);
+                notify('Guía de primeros pasos reactivada en Inicio');
+              }}
+            >
+              Mostrar guía
+            </Button>
           </Card>
         </div>
       </div>

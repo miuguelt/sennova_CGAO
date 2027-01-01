@@ -11,7 +11,13 @@ import { DocumentosAPI } from '../api/documentos';
 import { ProyectosAPI } from '../api/proyectos';
 import { AuthAPI } from '../api/auth';
 import { CVLACAPI } from '../api/cvlac';
+import { ReportesAPI } from '../api/reportes';
 
+vi.mock('../api/reportes', () => ({
+  ReportesAPI: {
+    descargarGthF074: vi.fn(),
+  },
+}));
 vi.mock('../api/dashboard', () => ({
   DashboardAPI: {
     getStats: vi.fn(),
@@ -125,9 +131,12 @@ describe('DashboardModule: acciones y paneles por rol', () => {
     const onNotify = vi.fn();
     const onOpenSearch = vi.fn();
     const onNewProject = vi.fn();
+    ReportesAPI.descargarGthF074.mockResolvedValue({ success: true, filename: 'borrador_GTH-F-074.docx' });
     render(<DashboardModule currentUser={{ id: 'staff-1', nombre: 'Ana Investigadora', rol: 'investigador' }} onModuleAction={onModuleAction} onNotify={onNotify} onOpenSearch={onOpenSearch} onNewProject={onNewProject} />);
 
     expect(await screen.findByText('Tareas pendientes')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Borrador GTH-F-074/i }));
+    await waitFor(() => expect(ReportesAPI.descargarGthF074).toHaveBeenCalledOnce());
     fireEvent.click(screen.getByRole('button', { name: /Imprimir resumen/i }));
     fireEvent.click(screen.getByRole('button', { name: /Nuevo proyecto/i }));
     fireEvent.click(screen.getByText('Entregar informe'));
@@ -206,7 +215,7 @@ describe('DocumentCenterModule: filtros, descargas y carga de evidencias', () =>
     expect(screen.queryByRole('button', { name: /Modelos de referencia/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/etapa productiva|bitácora/i)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Guías & Normatividad Minciencias/i }));
-    expect(screen.getByText('Criterios de Homologación y Tipologías Minciencias')).toBeInTheDocument();
+    expect(screen.getByText('Criterios de homologación y tipologías Minciencias')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Bóveda de Evidencias CGAO/i }));
     expect(screen.getByText('acta-inicio.pdf')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Informes' }));
@@ -391,6 +400,9 @@ describe('PerfilModule: edición, CVLAC y seguridad de cuenta', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Sincronizar' }));
     await waitFor(() => expect(CVLACAPI.importar).toHaveBeenCalledWith('https://scienti.minciencias.gov.co/cvlac/visualizador/actualizado'));
     expect(onNotify).toHaveBeenCalledWith('¡Éxito! Se importaron 3 productos desde tu CvLAC.', 'success');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Mostrar guía' }));
+    expect(onNotify).toHaveBeenCalledWith('Guía de primeros pasos reactivada en Inicio', 'success');
   });
 
   it('rechaza contraseñas inválidas, carga solo PDF de hasta 10 MB y permite eliminar el CV', async () => {

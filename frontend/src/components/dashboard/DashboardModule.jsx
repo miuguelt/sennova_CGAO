@@ -8,7 +8,7 @@ import {
   ChevronRight, Sparkles, Target, BarChart3, ArrowUpRight,
   FolderOpen, Award, BookOpen, Shield, Settings,
   Layers, Lightbulb, HelpCircle, FileSpreadsheet, FileCheck2,
-  Check, Lock, ExternalLink
+  Check, Lock, ExternalLink, Download
 } from 'lucide-react';
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid,
@@ -22,9 +22,11 @@ import ErrorBanner from '../ui/ErrorBanner';
 import EmptyState from '../ui/EmptyState';
 import StatCard from '../ui/StatCard';
 import { DashboardAPI } from '../../api/dashboard';
+import { ReportesAPI } from '../../api/reportes';
 import { PlantillasAPI } from '../../api/plantillas';
 import { PDFGenerator } from '../../utils/pdfGenerator';
 import UserInsightPanel from '../users/UserInsightPanel';
+import OnboardingChecklist from './OnboardingChecklist';
 
 const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, onModuleAction }) => {
   const [stats, setStats] = useState({
@@ -92,6 +94,19 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
       window.print();
     } catch (err) {
       onNotify?.('Error al generar reporte', 'error');
+    }
+  };
+
+  const handleDownloadGthF074 = async () => {
+    try {
+      const now = new Date();
+      const result = await ReportesAPI.descargarGthF074({
+        año: now.getFullYear(),
+        mes: now.getMonth() + 1,
+      });
+      onNotify?.(`Borrador descargado: ${result.filename}`, 'success');
+    } catch (err) {
+      onNotify?.(err.message || 'No se pudo descargar el borrador GTH-F-074', 'error');
     }
   };
 
@@ -633,8 +648,17 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
         <div className="flex flex-wrap items-center gap-2.5">
           <Button
             variant="outline"
+            onClick={handleDownloadGthF074}
+            title="Descarga un borrador editable (.docx) de tu informe mensual (referencia GTH-F-074)"
+            className="bg-white hover:bg-slate-50 border-slate-200 text-slate-700"
+          >
+            <Download size={16} className="mr-2" aria-hidden="true" />
+            <span>Borrador GTH-F-074 (.docx)</span>
+          </Button>
+          <Button
+            variant="outline"
             onClick={handleGenerateMonthlyReport}
-            title="Abre la vista de impresión del resumen (referencia GTH-F-074)"
+            title="Abre la vista de impresión del resumen"
             className="bg-white hover:bg-slate-50 border-slate-200 text-slate-700"
           >
             <FileText size={16} className="mr-2" aria-hidden="true" />
@@ -923,6 +947,7 @@ const DashboardModule = ({ currentUser, onOpenSearch, onNewProject, onNotify, on
           className="mb-4"
         />
       )}
+      <OnboardingChecklist currentUser={currentUser} onModuleAction={onModuleAction} />
       {isAprendiz ? <ApprenticeDashboard /> : isAdmin ? <AdminDashboard /> : <ResearcherDashboard />}
 
       <UserInsightPanel

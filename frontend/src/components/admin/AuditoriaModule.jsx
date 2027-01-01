@@ -105,54 +105,50 @@ const AuditoriaModule = ({ onNotify }) => {
     <div className="space-y-6 animate-fadeIn pb-20 px-4 md:px-0">
       
       {/* ── Dashboard Header ── */}
-      <div className="bg-slate-900 rounded-[1.5rem] md:rounded-[2.5rem] p-6 md:p-8 text-white relative overflow-hidden shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -mr-32 -mt-32 animate-pulse" />
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl -ml-32 -mb-32" />
-        
-        <div className="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
-          <div className="flex gap-4 md:gap-6 items-center">
-            <div className="shrink-0 w-12 h-12 md:w-16 md:h-16 bg-gradient-to-tr from-emerald-400 to-emerald-600 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/20 rotate-3">
-              <Shield size={24} className="text-slate-950 md:hidden" />
-              <Shield size={32} className="text-slate-950 hidden md:block" />
+      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5">
+          <div className="flex gap-4 items-center">
+            <div className="shrink-0 w-12 h-12 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl flex items-center justify-center">
+              <Shield size={24} aria-hidden="true" />
             </div>
             <div>
-              <h1 className="text-xl md:text-3xl font-semibold tracking-tight text-white">Centro de Control y Auditoría</h1>
-              <p className="text-slate-200 text-xs md:text-sm font-semibold flex items-center gap-2 mt-1">
-                <Terminal size={14} className="hidden sm:block text-emerald-400" /> Monitorización en tiempo real del ecosistema
+              <h1 className="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Centro de Control y Auditoría</h1>
+              <p className="text-slate-600 text-xs md:text-sm flex items-center gap-1.5 mt-0.5">
+                <Terminal size={14} className="hidden sm:block text-emerald-700" aria-hidden="true" /> Seguimiento de actividades y eventos del sistema
               </p>
             </div>
           </div>
-          
-          <div className="flex w-full lg:w-auto gap-3">
-            <Button variant="outline" onClick={handleCleanup} className="flex-1 lg:flex-none justify-center border-rose-500 bg-rose-950/60 text-rose-200 hover:bg-rose-900 hover:text-white font-bold">
-              <AlertTriangle size={18} className="mr-2" /> Depurar &gt;30d
+
+          <div className="flex flex-wrap w-full lg:w-auto gap-2.5">
+            <Button variant="outline" onClick={handleCleanup} className="flex-1 lg:flex-none justify-center border-rose-200 bg-rose-50 text-rose-800 hover:bg-rose-100">
+              <AlertTriangle size={16} className="mr-1.5" aria-hidden="true" /> Depurar &gt;30d
             </Button>
-            <Button variant="outline" onClick={loadData} aria-label="Refrescar" className="flex-1 lg:flex-none justify-center bg-slate-800 border-slate-700 text-white hover:bg-slate-700 font-bold">
-              <RefreshCw size={18} className={loading ? 'animate-spin' : ''} />
+            <Button variant="outline" onClick={loadData} aria-label="Refrescar" className="justify-center">
+              <RefreshCw size={16} className={loading ? 'animate-spin' : ''} aria-hidden="true" />
             </Button>
-            <Button variant="sena" onClick={handleExport} className="flex-1 lg:flex-none justify-center px-4 md:px-8">
-              <Download size={18} className="mr-2" /> Exportar {activeTab === 'actividades' ? 'Actividades' : 'Logs'}
+            <Button variant="sena" onClick={handleExport} className="flex-1 lg:flex-none justify-center">
+              <Download size={16} className="mr-1.5" aria-hidden="true" /> Exportar {activeTab === 'actividades' ? 'Actividades' : 'Logs'}
             </Button>
           </div>
         </div>
 
         {/* Mini Stats Bar */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-8 pt-8 border-t border-slate-800">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-5 border-t border-slate-100">
           {[
-            { label: 'Eventos Totales', value: stats?.total_logs || 0 },
+            { label: 'Eventos totales', value: stats?.total_logs || 0 },
             { label: 'Actividades', value: stats?.total_actividades || 0 },
-            { label: 'Tasa de Error', value: `${stats?.tasa_error !== undefined ? stats.tasa_error.toFixed(2) : '0.0'}%`, valueCls: stats?.tasa_error > 5 ? 'text-rose-300' : 'text-emerald-300' },
+            { label: 'Tasa de error', value: `${stats?.tasa_error !== undefined ? stats.tasa_error.toFixed(2) : '0.0'}%`, valueCls: stats?.tasa_error > 5 ? 'text-rose-700' : 'text-emerald-700' },
           ].map(s => (
-            <div key={s.label} className="space-y-1">
-              <p className="text-[9px] md:text-[10px] font-semibold uppercase tracking-wide text-slate-300">{s.label}</p>
-              <p className={`text-xl md:text-2xl font-semibold text-white ${s.valueCls || ''}`}>{s.value}</p>
+            <div key={s.label} className="space-y-0.5">
+              <p className="text-xs font-medium text-slate-600">{s.label}</p>
+              <p className={`text-xl font-semibold text-slate-900 tabular-nums ${s.valueCls || ''}`}>{s.value}</p>
             </div>
           ))}
-          <div className="space-y-1 col-span-1">
-            <p className="text-[9px] md:text-[10px] font-semibold uppercase tracking-wide text-slate-300">Sistema</p>
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <p className="text-sm font-semibold text-emerald-300 uppercase tracking-tighter">Operativo</p>
+          <div className="space-y-0.5 col-span-1">
+            <p className="text-xs font-medium text-slate-600">Sistema</p>
+            <div className="flex items-center gap-2 pt-1">
+              <div className="w-2 h-2 rounded-full bg-emerald-600" />
+              <p className="text-sm font-semibold text-emerald-700">Operativo</p>
             </div>
           </div>
         </div>
@@ -162,18 +158,20 @@ const AuditoriaModule = ({ onNotify }) => {
       <div className="flex flex-col lg:flex-row gap-6 items-start">
         <div className="flex-1 w-full space-y-6">
           <div className="flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
-            <div className="flex p-1 bg-slate-100 rounded-2xl w-full sm:w-auto border border-slate-200">
-              <button 
+            <div className="flex p-1 bg-slate-100 rounded-xl w-full sm:w-auto border border-slate-200">
+              <button
+                type="button"
                 onClick={() => setActiveTab('actividades')}
-                className={`flex-1 sm:px-6 flex items-center justify-center gap-2 py-2.5 rounded-xl text-[9px] md:text-[10px] font-semibold uppercase tracking-wide transition-all ${activeTab === 'actividades' ? 'bg-white text-emerald-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:text-slate-950'}`}
+                className={`flex-1 sm:px-5 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${activeTab === 'actividades' ? 'bg-white text-emerald-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:text-slate-900'}`}
               >
-                <Activity size={14} /> Actividades
+                <Activity size={14} aria-hidden="true" /> Actividades
               </button>
-              <button 
+              <button
+                type="button"
                 onClick={() => setActiveTab('técnicos')}
-                className={`flex-1 sm:px-6 flex items-center justify-center gap-2 py-2.5 rounded-xl text-[9px] md:text-[10px] font-semibold uppercase tracking-wide transition-all ${activeTab === 'técnicos' ? 'bg-white text-emerald-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:text-slate-950'}`}
+                className={`flex-1 sm:px-5 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${activeTab === 'técnicos' ? 'bg-white text-emerald-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:text-slate-900'}`}
               >
-                <Terminal size={14} /> Logs Técnicos
+                <Terminal size={14} aria-hidden="true" /> Logs Técnicos
               </button>
             </div>
 
@@ -193,7 +191,7 @@ const AuditoriaModule = ({ onNotify }) => {
           <div className="space-y-4">
             {/* Desktop Table View */}
             <div className="hidden md:block">
-              <Card className="border-0 shadow-xl shadow-slate-200/50 overflow-hidden bg-white/80 backdrop-blur-md">
+              <Card className="border border-slate-200 shadow-sm overflow-hidden bg-white">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>

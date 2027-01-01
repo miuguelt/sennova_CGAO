@@ -16,11 +16,27 @@ import {
 import { ReportesAPI } from '../../api/reportes';
 import { DashboardAPI } from '../../api/dashboard';
 import { ProyectosAPI } from '../../api/proyectos';
+import { UsuariosAPI } from '../../api/usuarios';
 import Button from '../ui/Button';
 import Card from '../ui/Card';
 import Badge from '../ui/Badge';
 import Select from '../ui/Select';
 import ErrorBanner from '../ui/ErrorBanner';
+
+const MONTH_OPTIONS = [
+  { value: '1', label: 'Enero' },
+  { value: '2', label: 'Febrero' },
+  { value: '3', label: 'Marzo' },
+  { value: '4', label: 'Abril' },
+  { value: '5', label: 'Mayo' },
+  { value: '6', label: 'Junio' },
+  { value: '7', label: 'Julio' },
+  { value: '8', label: 'Agosto' },
+  { value: '9', label: 'Septiembre' },
+  { value: '10', label: 'Octubre' },
+  { value: '11', label: 'Noviembre' },
+  { value: '12', label: 'Diciembre' },
+];
 
 // ─── Constants ─────────────────────────────────────────────────────────────
 const CATALOG = [
@@ -86,21 +102,20 @@ const COLORS = ['#10b981', '#6366f1', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4'
 // ─── Components ─────────────────────────────────────────────────────────────
 
 const MetricCard = ({ label, value, trend, icon: Icon, colorCls }) => (
-  <Card className="p-6 border border-slate-200 shadow-sm overflow-hidden relative group bg-white">
-    <div className={`absolute top-0 right-0 w-24 h-24 -mr-8 -mt-8 rounded-full opacity-5 group-hover:scale-110 transition-transform ${colorCls.replace('text', 'bg')}`} />
-    <div className="flex items-center justify-between relative z-10">
-      <div>
-        <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide mb-1">{label}</p>
-        <h3 className="text-3xl font-semibold text-slate-900 tracking-tighter tabular-nums">{value}</h3>
+  <Card className="p-5 border border-slate-200 shadow-sm bg-white">
+    <div className="flex items-center justify-between gap-3">
+      <div className="min-w-0">
+        <p className="text-xs font-medium text-slate-600 mb-1">{label}</p>
+        <h3 className="text-2xl font-semibold text-slate-900 tracking-tight tabular-nums">{value}</h3>
         {trend && (
-          <div className={`flex items-center mt-2 text-[10px] font-bold ${trend > 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
-            {trend > 0 ? <ArrowUpRight size={10} className="mr-1" /> : <ArrowDownRight size={10} className="mr-1" />}
+          <div className={`flex items-center mt-1.5 text-xs font-medium ${trend > 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+            {trend > 0 ? <ArrowUpRight size={12} className="mr-1" aria-hidden="true" /> : <ArrowDownRight size={12} className="mr-1" aria-hidden="true" />}
             <span>{Math.abs(trend)}% vs mes anterior</span>
           </div>
         )}
       </div>
-      <div className={`p-3 rounded-2xl ${colorCls.replace('text', 'bg')} ${colorCls} shadow-sm transform group-hover:rotate-12 transition-transform`}>
-        <Icon size={24} />
+      <div className={`p-2.5 rounded-xl bg-slate-50 border border-slate-200 shrink-0 ${colorCls}`}>
+        <Icon size={20} aria-hidden="true" />
       </div>
     </div>
   </Card>
@@ -113,12 +128,16 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [año, setAño] = useState(new Date().getFullYear());
+  const [mes, setMes] = useState(new Date().getMonth() + 1);
+  const [selectedUserId, setSelectedUserId] = useState('');
+  const [users, setUsers] = useState([]);
   const [stats, setStats] = useState(null);
   const [analytics, setAnalytics] = useState(null);
   const [formato, setFormato] = useState('excel');
   const [projectsData, setProjectsData] = useState([]);
   const [isSigned, setIsSigned] = useState(false);
   const [signatureHash, setSignatureHash] = useState('');
+  const isAdmin = currentUser?.rol === 'admin';
 
   useEffect(() => { loadData(); }, []);
 
@@ -126,14 +145,16 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
     setLoading(true);
     setError(null);
     try {
-      const [s, a, p] = await Promise.all([
+      const [s, a, p, u] = await Promise.all([
         ReportesAPI.getEstadisticasResumen(),
         DashboardAPI.getAnalyticsEvolucion(12),
-        ProyectosAPI.list()
+        ProyectosAPI.list(),
+        isAdmin ? UsuariosAPI.list().catch(() => []) : Promise.resolve([]),
       ]);
       setStats(s);
       setAnalytics(a);
       setProjectsData(p || []);
+      setUsers(Array.isArray(u) ? u : []);
     } catch (err) {
       console.error('Error cargando analíticas:', err);
       setError('No fue posible cargar las analíticas consolidadas del centro.');
@@ -146,6 +167,7 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
     try {
       let result;
       switch (tipo) {
+        case 'gthF074':    result = await ReportesAPI.descargarGthF074({ año: params.año || año, mes: params.mes || mes, userId: params.userId || null }); break;
         case 'indicadoresMinciencias': result = await ReportesAPI.descargarIndicadoresMinciencias(params.año || null); break;
         case 'proyectos':  result = await ReportesAPI.descargarConsolidadoProyectos(params.año || null, formato); break;
         case 'grupos':     result = await ReportesAPI.descargarConsolidadoGrupos(formato); break;
@@ -201,37 +223,39 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
     <div className="space-y-8 animate-fadeIn pb-24">
 
       {/* ── Header ── */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 bg-white/40 backdrop-blur-md p-8 rounded-[2.5rem] border border-white shadow-sm no-print">
-        <div className="flex items-center gap-5">
-          <div className="p-4 bg-emerald-600 text-white rounded-2xl shadow-xl shadow-emerald-100 ring-1 ring-white/20">
-            <BarChart3 size={32} />
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm no-print">
+        <div className="flex items-center gap-4">
+          <div className="p-3 bg-emerald-50 text-emerald-700 rounded-xl border border-emerald-200">
+            <BarChart3 size={24} aria-hidden="true" />
           </div>
           <div>
-            <h1 className="text-3xl font-semibold text-slate-900 tracking-tight">Centro de Reportes & Analítica</h1>
-            <p className="text-sm text-slate-500 font-medium">Consolidación de indicadores de impacto nacional SENNOVA</p>
+            <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">Reportes y analítica</h1>
+            <p className="text-sm text-slate-600">Consolidación de indicadores, reportes Excel/CSV y borrador GTH-F-074</p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-           <div className="flex bg-slate-100 p-1 rounded-2xl border border-slate-200">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200">
             <button
+              type="button"
               onClick={() => setActiveTab('analytics')}
-              className={`px-4 py-2 text-[10px] font-semibold uppercase tracking-wide rounded-xl transition-all ${activeTab === 'analytics' ? 'bg-white text-emerald-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:text-slate-900 font-bold'}`}
+              className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors ${activeTab === 'analytics' ? 'bg-white text-emerald-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:text-slate-900'}`}
             >
-              <PieIcon size={14} className="inline mr-2" /> Analítica
+              <PieIcon size={14} className="inline mr-1.5" aria-hidden="true" /> Analítica
             </button>
             <button
+              type="button"
               onClick={() => setActiveTab('catalog')}
-              className={`px-4 py-2 text-[10px] font-semibold uppercase tracking-wide rounded-xl transition-all ${activeTab === 'catalog' ? 'bg-white text-indigo-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:text-slate-900 font-bold'}`}
+              className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors ${activeTab === 'catalog' ? 'bg-white text-emerald-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:text-slate-900'}`}
             >
-              <FileSpreadsheet size={14} className="inline mr-2" /> Consolidados
+              <FileSpreadsheet size={14} className="inline mr-1.5" aria-hidden="true" /> Consolidados
             </button>
           </div>
-          <Button variant="outline" onClick={handlePrint} className="bg-white border-slate-300 text-slate-800" title="Imprimir Reporte">
-            <Printer size={16} />
+          <Button variant="outline" onClick={handlePrint} className="bg-white border-slate-200 text-slate-700" title="Imprimir reporte">
+            <Printer size={16} aria-hidden="true" />
           </Button>
-          <Button variant="sena" onClick={handleSign} title="Firma Electrónica" disabled={isSigned}>
-            <Zap size={16} className={isSigned ? 'text-emerald-400' : ''} />
+          <Button variant="sena" onClick={handleSign} title="Firma electrónica" disabled={isSigned}>
+            <Zap size={16} aria-hidden="true" />
             {isSigned ? 'Firmado' : 'Firmar'}
           </Button>
         </div>
@@ -350,32 +374,96 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
           </Card>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-fadeIn">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-fadeIn">
           {/* Catalog */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card className="p-6 border border-emerald-200 bg-white shadow-sm">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
+                <div className="flex items-start gap-3">
+                  <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                    <FileText size={20} aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-slate-900 text-base">Informe mensual de actividades (.docx)</h4>
+                    <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                      Borrador editable con tus proyectos, entregables del periodo y productos. Confirma la versión vigente de <span className="font-medium text-slate-800">GTH-F-074</span> con Talento Humano antes de radicar.
+                    </p>
+                  </div>
+                </div>
+                <Badge variant="emerald" className="shrink-0 self-start">GTH-F-074</Badge>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 mb-1" htmlFor="gth-month">Mes</label>
+                  <Select
+                    id="gth-month"
+                    options={MONTH_OPTIONS}
+                    value={String(mes)}
+                    onChange={(e) => setMes(Number(e.target.value))}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 mb-1" htmlFor="gth-year">Año</label>
+                  <Select
+                    id="gth-year"
+                    options={[0, 1, 2].map((offset) => {
+                      const yr = new Date().getFullYear() - offset;
+                      return { value: String(yr), label: String(yr) };
+                    })}
+                    value={String(año)}
+                    onChange={(e) => setAño(Number(e.target.value))}
+                  />
+                </div>
+                {isAdmin && (
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1" htmlFor="gth-user">Usuario</label>
+                    <Select
+                      id="gth-user"
+                      options={[
+                        { value: '', label: 'Mi usuario actual' },
+                        ...users.map((u) => ({ value: String(u.id), label: u.nombre || u.email })),
+                      ]}
+                      value={selectedUserId}
+                      onChange={(e) => setSelectedUserId(e.target.value)}
+                    />
+                  </div>
+                )}
+              </div>
+              <div className="mt-4 flex justify-end">
+                <Button
+                  variant="sena"
+                  onClick={() => descargarReporte('gthF074', { año, mes, userId: selectedUserId || null })}
+                  disabled={loading}
+                >
+                  <CloudDownload size={15} className="mr-2" aria-hidden="true" />
+                  Descargar borrador (.docx)
+                </Button>
+              </div>
+            </Card>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {CATALOG.map(rep => (
-                <Card key={rep.id} className="group hover:shadow-xl transition-all border-0 ring-1 ring-slate-200/60 hover:ring-emerald-400 p-6 bg-white">
+                <Card key={rep.id} className="hover:border-emerald-300 transition-colors border border-slate-200 shadow-sm p-5 bg-white">
                   <div className="flex flex-col h-full">
-                    <div className="flex items-start justify-between mb-6">
-                      <div className={`p-4 rounded-2xl ${rep.bg} ${rep.color} shadow-lg transition-transform group-hover:scale-110`}>
-                        <rep.icon size={24} />
+                    <div className="flex items-start justify-between mb-4">
+                      <div className={`p-3 rounded-xl ${rep.bg} ${rep.color}`}>
+                        <rep.icon size={20} aria-hidden="true" />
                       </div>
-                      <Badge variant="default" className="text-[9px] font-semibold uppercase tracking-normal">{rep.impact}</Badge>
+                      <Badge variant="default" className="text-[11px] font-medium">{rep.impact}</Badge>
                     </div>
-                    <h4 className="font-semibold text-slate-900 text-lg mb-2">{rep.title}</h4>
-                    <p className="text-xs text-slate-500 font-medium leading-relaxed mb-8 flex-1">{rep.desc}</p>
+                    <h4 className="font-semibold text-slate-900 text-base mb-1.5">{rep.title}</h4>
+                    <p className="text-xs text-slate-600 leading-relaxed mb-5 flex-1">{rep.desc}</p>
                     <div className="flex gap-2">
                       {!rep.excelOnly && (
                         <Select
-                          className="flex-1 text-[10px] font-semibold uppercase"
-                          options={[{ value: 'excel', label: 'EXCEL' }, { value: 'csv', label: 'CSV' }]}
+                          className="flex-1 text-xs"
+                          options={[{ value: 'excel', label: 'Excel' }, { value: 'csv', label: 'CSV' }]}
                           value={formato}
                           onChange={(e) => setFormato(e.target.value)}
                         />
                       )}
-                      <Button variant="sena" className="flex-1" onClick={() => descargarReporte(rep.id, { año })} disabled={loading}>
-                        <CloudDownload size={14} className="mr-2" /> GENERAR
+                      <Button variant="outline" className="flex-1" onClick={() => descargarReporte(rep.id, { año })} disabled={loading}>
+                        <CloudDownload size={14} className="mr-1.5" aria-hidden="true" /> Generar
                       </Button>
                     </div>
                   </div>
@@ -385,32 +473,31 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
           </div>
 
           {/* Sidebar Insights */}
-          <div className="space-y-8">
-            <Card className="p-8 border-0 bg-slate-900 text-white shadow-2xl relative overflow-hidden group">
-              <div className="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl group-hover:bg-emerald-500/20 transition-colors" />
-              <div className="relative z-10 space-y-8">
-                <div className="flex items-center justify-between">
+          <div className="space-y-6">
+            <Card className="p-6 border border-slate-200 bg-white shadow-sm">
+              <div className="space-y-5">
+                <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-[10px] font-semibold text-emerald-400 uppercase tracking-[0.2em] mb-1">Impacto Técnico</p>
-                    <h4 className="text-xl font-semibold">Core de Producción</h4>
+                    <p className="text-xs font-medium text-emerald-700 mb-0.5">Estado de calidad</p>
+                    <h4 className="text-base font-semibold text-slate-900">Verificación de producción</h4>
                   </div>
-                  <PieIcon size={28} className="text-emerald-400" />
-                </div>
-                <div className="space-y-6">
-                  <div className="space-y-3">
-                    <div className="flex justify-between items-end">
-                      <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-300">Verificación de Activos</span>
-                      <span className="text-lg font-semibold tabular-nums text-emerald-400">{stats?.productos_verificacion?.tasa_verificacion || 0}%</span>
-                    </div>
-                    <div className="h-2 bg-white/10 rounded-full overflow-hidden p-0.5 ring-1 ring-white/10">
-                      <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${stats?.productos_verificacion?.tasa_verificacion || 0}%` }} />
-                    </div>
+                  <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <PieIcon size={20} aria-hidden="true" />
                   </div>
                 </div>
-                <div className="pt-8 border-t border-white/10 flex items-start gap-4">
-                  <Info size={16} className="text-emerald-400 shrink-0" />
-                  <p className="text-[10px] text-slate-300 leading-relaxed italic font-medium">
-                    Los consolidados SIGP son compatibles con los formatos de auditoría institucional del SENA.
+                <div className="space-y-2">
+                  <div className="flex justify-between items-baseline text-xs">
+                    <span className="text-slate-600">Productos verificados</span>
+                    <span className="text-base font-semibold tabular-nums text-emerald-800">{stats?.productos_verificacion?.tasa_verificacion || 0}%</span>
+                  </div>
+                  <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div className="h-full bg-emerald-600 rounded-full" style={{ width: `${stats?.productos_verificacion?.tasa_verificacion || 0}%` }} />
+                  </div>
+                </div>
+                <div className="pt-4 border-t border-slate-100 flex items-start gap-2.5">
+                  <Info size={16} className="text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Los consolidados en Excel y CSV organizan los datos registrados en la plataforma para seguimiento y auditoría interna.
                   </p>
                 </div>
               </div>

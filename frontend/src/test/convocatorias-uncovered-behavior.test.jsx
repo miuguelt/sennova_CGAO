@@ -159,7 +159,7 @@ describe('comportamientos pendientes de ConvocatoriasModule', () => {
 
     fireEvent.change(screen.getByLabelText('Descripción y Alcance'), { target: { value: 'Investigación de semillas nativas' } });
     fireEvent.change(screen.getByLabelText('Fuente / Entidad'), { target: { value: 'Minciencias' } });
-    fireEvent.change(screen.getByLabelText('Año'), { target: { value: '2027' } });
+    fireEvent.change(screen.getByLabelText('Año'), { target: { value: '2028' } });
     fireEvent.change(screen.getByLabelText('Número OE (Opcional)'), { target: { value: 'OE-27-04' } });
     fireEvent.change(screen.getByLabelText('Estado Actual'), { target: { value: 'en_evaluacion' } });
     fireEvent.change(screen.getByPlaceholderText('Ej: Convocatoria Nacional de Proyectos I+D+i 2026'), { target: { value: 'Semillas para el futuro' } });
@@ -168,7 +168,7 @@ describe('comportamientos pendientes de ConvocatoriasModule', () => {
       nombre: 'Semillas para el futuro',
       descripcion: 'Investigación de semillas nativas',
       fuente: 'Minciencias',
-      año: '2027',
+      año: '2028',
       numero_oe: 'OE-27-04',
       estado: 'en_evaluacion',
     })));

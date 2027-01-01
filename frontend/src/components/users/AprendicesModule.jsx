@@ -598,54 +598,43 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
     <div className="space-y-8 animate-fadeIn pb-20">
       
       {/* ── BANNER PRINCIPAL SENNOVA CGAO ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-8 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 p-8 sm:p-10 rounded-[2.5rem] text-white shadow-2xl relative overflow-hidden border border-slate-800">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/15 rounded-full -translate-y-1/3 translate-x-1/3 blur-3xl pointer-events-none" />
-          <div className="relative z-10">
-            <div className="flex items-center gap-2 mb-4">
-              <Badge className="bg-indigo-500/25 text-indigo-200 border-indigo-500/40 text-[10px] font-semibold uppercase tracking-[0.25em] px-3 py-1">
-                SENNOVA • Regional Santander
-              </Badge>
-              <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/30 text-[10px] font-semibold uppercase tracking-normal px-3 py-1">
-                Centro de Gestión Empresarial del Oriente
-              </Badge>
-            </div>
-            
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight mb-4">
-              Semilleros de <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-indigo-100">Talento</span> CGAO
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="lg:col-span-8 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div className="space-y-3">
+            <p className="text-xs font-medium text-emerald-800">
+              SENNOVA · Regional Santander · Centro de Gestión Empresarial del Oriente
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 leading-tight">
+              Semilleros de Talento CGAO
             </h1>
-            <p className="text-slate-300 font-normal text-sm sm:text-base leading-relaxed mb-8">
+            <p className="text-slate-600 text-sm leading-relaxed max-w-2xl">
               Gestión formativa y seguimiento integral a los aprendices semilleristas vinculados a los proyectos I+D+i en las sedes Vélez, Barbosa y provincia de Vélez.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5">
-              <Button 
-                variant="sena" 
-                className="h-12 px-6 shadow-xl shadow-emerald-900/30 text-sm font-bold" 
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              <Button
+                variant="sena"
                 onClick={handleOpenCreate}
               >
-                <UserPlus size={18} className="mr-2" /> Registrar Aprendiz
+                <UserPlus size={16} className="mr-1.5" aria-hidden="true" /> Registrar Aprendiz
               </Button>
-              
-              <button
-                onClick={() => setIsPoolVisible(!isPoolVisible)}
-                className={`h-12 px-5 rounded-xl font-bold text-xs uppercase tracking-normal transition-all flex items-center gap-2 border ${
-                  isPoolVisible 
-                    ? 'bg-indigo-600 text-white border-indigo-400 shadow-lg shadow-indigo-600/30 ring-2 ring-indigo-400/40' 
-                    : 'bg-white/10 text-slate-200 hover:bg-white/20 hover:text-white border-white/20'
-                }`}
-              >
-                <Zap size={16} className={isPoolVisible ? 'text-amber-300 animate-pulse' : 'text-slate-400'} />
-                {isPoolVisible ? 'Ocultar Semilleros' : 'Pool de Semilleros'}
-              </button>
 
-              <button
+              <Button
+                variant="outline"
+                onClick={() => setIsPoolVisible(!isPoolVisible)}
+                className={isPoolVisible ? 'bg-indigo-50 text-indigo-800 border-indigo-200' : ''}
+              >
+                <Zap size={15} className="mr-1.5" aria-hidden="true" />
+                {isPoolVisible ? 'Ocultar Semilleros' : 'Pool de Semilleros'}
+              </Button>
+
+              <Button
+                variant="outline"
                 onClick={handleExportCSV}
-                className="h-12 px-4 rounded-xl font-bold text-xs uppercase tracking-normal bg-slate-800/80 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 transition-all flex items-center gap-2"
                 title="Exportar listado a Excel/CSV"
               >
-                <Download size={16} className="text-emerald-400" /> Exportar Reporte
-              </button>
+                <Download size={15} className="mr-1.5" aria-hidden="true" /> Exportar Reporte
+              </Button>
             </div>
           </div>
         </div>
@@ -699,16 +688,16 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
             </div>
           </Card>
 
-          <Card className="p-5 bg-gradient-to-br from-indigo-900 to-slate-900 text-white border-0 shadow-md rounded-[2rem] flex flex-col justify-between">
+          <Card className="p-5 bg-white border border-emerald-200 shadow-sm rounded-2xl flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <div className="p-2.5 bg-white/10 text-indigo-300 rounded-2xl">
-                <BookOpen size={22} />
+              <div className="p-2.5 bg-emerald-50 text-emerald-700 rounded-xl">
+                <BookOpen size={20} aria-hidden="true" />
               </div>
-              <Badge className="bg-white/20 text-white border-0 text-[10px] font-semibold">CGAO</Badge>
+              <Badge variant="emerald" className="text-[11px] font-medium">CGAO</Badge>
             </div>
             <div className="mt-3">
-              <p className="text-3xl font-semibold text-white tracking-tight tabular-nums">{stats.semillerosCount}</p>
-              <p className="text-[10px] font-bold text-indigo-200 uppercase tracking-normal mt-0.5">Semilleros Activos</p>
+              <p className="text-3xl font-semibold text-slate-900 tracking-tight tabular-nums">{stats.semillerosCount}</p>
+              <p className="text-xs font-medium text-slate-600 mt-0.5">Semilleros activos</p>
             </div>
           </Card>
         </div>
@@ -716,30 +705,29 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
 
       {/* ── POOL DE SEMILLEROS CGAO (Panel desplegable y arrastrable) ── */}
       {isPoolVisible && (
-        <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-6 sm:p-8 rounded-[2.5rem] shadow-xl border border-indigo-900/50 text-white relative overflow-hidden animate-fadeIn">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 relative z-10">
+        <div className="bg-slate-50 p-6 rounded-2xl shadow-sm border border-slate-200 animate-fadeIn">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
             <div>
-              <h3 className="text-lg sm:text-xl font-semibold text-white flex items-center gap-2.5">
-                <BookOpen size={22} className="text-indigo-400" />
+              <h3 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
+                <BookOpen size={20} className="text-emerald-700" aria-hidden="true" />
                 Semilleros de Investigación del Centro CGAO
               </h3>
-              <p className="text-indigo-200 text-xs sm:text-sm mt-1 font-medium">
+              <p className="text-slate-600 text-xs sm:text-sm mt-1">
                 Arrastra una tarjeta hacia un aprendiz abajo para vincularlo de inmediato, o haz clic para filtrar.
               </p>
             </div>
             <div className="flex items-center gap-2">
               {selectedSemilleroFilter !== 'ALL' && (
-                <button
+                <Button
+                  variant="outline"
+                  size="sm"
                   onClick={() => setSelectedSemilleroFilter('ALL')}
-                  className="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-indigo-200 text-xs font-bold rounded-xl border border-white/10 transition-colors"
                 >
                   Mostrar Todos
-                </button>
+                </Button>
               )}
-              <Badge className="bg-indigo-500/30 text-indigo-200 border-indigo-400/30 uppercase font-semibold text-[9px] tracking-wide px-3 py-1">
-                Catálogo Activo
+              <Badge variant="emerald" className="text-[11px] font-medium">
+                Catálogo activo
               </Badge>
             </div>
           </div>
@@ -759,35 +747,35 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
                     e.dataTransfer.effectAllowed = 'copy';
                   }}
                   onClick={() => setSelectedSemilleroFilter(isFilterSelected ? 'ALL' : s.id)}
-                  className={`p-5 rounded-2xl cursor-grab active:cursor-grabbing transition-all border group relative ${
-                    isFilterSelected 
-                      ? 'bg-indigo-600/90 border-indigo-300 ring-2 ring-indigo-400 shadow-lg' 
-                      : 'bg-white/10 border-white/15 hover:bg-white/15 hover:border-indigo-400'
+                  className={`p-4 rounded-xl cursor-grab active:cursor-grabbing transition-colors border group relative ${
+                    isFilterSelected
+                      ? 'bg-emerald-50 border-emerald-400 ring-2 ring-emerald-200 shadow-sm'
+                      : 'bg-white border-slate-200 hover:border-emerald-300 shadow-sm'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-semibold uppercase font-mono bg-indigo-500 text-white px-2.5 py-0.5 rounded-lg">
+                    <span className="text-[11px] font-semibold font-mono bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-md">
                       {s.sigla || s.nombre.substring(0, 8)}
                     </span>
-                    <span className="text-[10px] font-bold text-indigo-200 bg-white/10 px-2 py-0.5 rounded-md flex items-center gap-1">
-                      <Users size={11} /> {semAprendices.length}
+                    <span className="text-[11px] font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md flex items-center gap-1 tabular-nums">
+                      <Users size={11} aria-hidden="true" /> {semAprendices.length}
                     </span>
                   </div>
 
-                  <h4 className="text-sm font-semibold text-white leading-snug group-hover:text-indigo-200 transition-colors mb-2">
+                  <h4 className="text-sm font-semibold text-slate-900 leading-snug mb-1.5">
                     {s.nombre}
                   </h4>
 
                   {s.linea_investigacion && (
-                    <p className="text-[11px] text-slate-300 font-medium flex items-start gap-1 leading-relaxed">
-                      <Target size={12} className="text-indigo-400 shrink-0 mt-0.5" />
+                    <p className="text-xs text-slate-600 flex items-start gap-1 leading-relaxed">
+                      <Target size={12} className="text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
                       {s.linea_investigacion}
                     </p>
                   )}
 
                   {s.lider_nombre && (
-                    <p className="text-[10px] text-indigo-300/90 font-bold mt-3 border-t border-white/10 pt-2">
-                      Líder: <span className="text-white">{s.lider_nombre}</span>
+                    <p className="text-xs text-slate-600 mt-2.5 border-t border-slate-100 pt-2">
+                      Líder: <span className="font-medium text-slate-900">{s.lider_nombre}</span>
                     </p>
                   )}
                 </div>

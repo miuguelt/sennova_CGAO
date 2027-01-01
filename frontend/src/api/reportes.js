@@ -228,5 +228,31 @@ export const ReportesAPI = {
     
     downloadBlob(blob, filename);
     return { success: true, filename };
+  },
+
+  /**
+   * Descarga el borrador editable (.docx) del informe mensual de actividades (referencia GTH-F-074)
+   */
+  async descargarGthF074({ año = null, mes = null, userId = null } = {}) {
+    const params = new URLSearchParams();
+    if (año) params.append('año', año);
+    if (mes) params.append('mes', mes);
+    if (userId) params.append('user_id', userId);
+    const query = params.toString();
+    const response = await fetch(`${API_URL}${API_BASE}/gth-f-074${query ? `?${query}` : ''}`, {
+      headers: getAuthHeaders()
+    });
+
+    if (!response.ok) {
+      throw new Error('Error generando el borrador GTH-F-074');
+    }
+
+    const blob = await response.blob();
+    const header = response.headers.get('content-disposition') || '';
+    const match = header.match(/filename="?([^";]+)"?/i);
+    const filename = match?.[1] || `borrador_GTH-F-074${año ? `_${año}` : ''}${mes ? `_${String(mes).padStart(2, '0')}` : ''}.docx`;
+
+    downloadBlob(blob, filename);
+    return { success: true, filename };
   }
 };

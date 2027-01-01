@@ -4,7 +4,8 @@ Generación de reportes consolidados (Excel / CSV) para seguimiento instituciona
 """
 
 from io import BytesIO, StringIO
-from datetime import datetime, timezone
+from datetime import datetime, timezone, date
+import calendar
 import uuid
 from typing import Optional, Literal
 
@@ -12,12 +13,13 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import OperationalError, SQLAlchemyError
-from sqlalchemy import func
+from sqlalchemy import func, or_
 
 from app.database import get_db
 from app.auth import get_current_staff
-from app.models import User, Proyecto, Grupo, Semillero, Producto
+from app.models import User, Proyecto, Grupo, Semillero, Producto, Entregable, proyecto_equipo
 from app.services.minciencias_indicator_workbook import build_minciencias_indicator_workbook
+from app.services.gth_f_074_report import build_gth_f_074_document, safe_filename_slug
 
 # Importar librerías de Excel
 try:
@@ -1016,3 +1018,97 @@ def generar_certificado_investigador(
         if isinstance(e, HTTPException):
             raise e
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# ─── 8. Borrador Informe Mensual de Actividades (Referencia GTH-F-074) ───────
+
+@router.get("/gth-f-074")
+def generar_borrador_gth_f_074(
+    año: Optional[int] = Query(None, ge=2000, le=2100, description="Año del informe"),
+    mes: Optional[int] = Query(None, ge=1, le=12, description="Mes del informe (1-12)"),
+    user_id: Optional[str] = Query(None, description="ID del usuario; solo admin puede consultar otro usuario"),
+    current_user: User = Depends(get_current_staff),
+    db: Session = Depends(get_db),
+):
+    """Genera un borrador editable (.docx) de informe mensual de actividades (referencia GTH-F-074)."""
+    target_id = str(user_id or current_user.id)
+    if current_user.rol != "admin" and target_id != str(current_user.id):
+        raise HTTPException(
+            status_code=403,
+            detail="Solo administración puede descargar el borrador de otro usuario",
+        )
+
+    target_user = db.query(User).filter(User.id == target_id).first()
+    if not target_user:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+
+    now_utc = datetime.now(timezone.utc)
+    report_year = año or now_utc.year
+    report_month = mes or now_utc.month
+    first_day = date(report_year, report_month, 1)
+    last_day = date(report_year, report_month, calendar.monthrange(report_year, report_month)[1])
+
+    team_project_ids = [
+        row[0]
+        for row in db.query(proyecto_equipo.c.proyecto_id)
+        .filter(proyecto_equipo.c.user_id == target_user.id)
+        .all()
+    ]
+    project_filters = [Proyecto.owner_id == target_user.id]
+    if team_project_ids:
+        project_filters.append(Proyecto.id.in_(team_project_ids))
+
+    proyectos = (
+        db.query(Proyecto)
+        .filter(or_(*project_filters))
+        .order_by(Proyecto.created_at.desc())
+        .all()
+    )
+    project_ids = [p.id for p in proyectos]
+
+    entregable_filters = [Entregable.responsable_id == target_user.id]
+    if project_ids:
+        entregable_filters.append(Entregable.proyecto_id.in_(project_ids))
+
+    entregables = (
+        db.query(Entregable)
+        .filter(
+            or_(*entregable_filters),
+            Entregable.fecha_entrega >= first_day,
+            Entregable.fecha_entrega <= last_day,
+        )
+        .order_by(Entregable.fecha_entrega.asc())
+        .all()
+    )
+
+    year_start = date(report_year, 1, 1)
+    year_end = date(report_year, 12, 31)
+    productos = (
+        db.query(Producto)
+        .filter(
+            Producto.owner_id == target_user.id,
+            or_(
+                Producto.año_reporte == report_year,
+                (Producto.fecha_publicacion >= year_start) & (Producto.fecha_publicacion <= year_end),
+            ),
+        )
+        .order_by(Producto.created_at.desc())
+        .all()
+    )
+
+    output = build_gth_f_074_document(
+        user=target_user,
+        proyectos=proyectos,
+        entregables=entregables,
+        productos=productos,
+        year=report_year,
+        month=report_month,
+    )
+    slug = safe_filename_slug(target_user.nombre or target_user.email)
+    filename = f"borrador_GTH-F-074_{slug}_{report_year}_{report_month:02d}.docx"
+    return StreamingResponse(
+        output,
+        media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+

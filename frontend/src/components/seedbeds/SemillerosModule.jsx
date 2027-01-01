@@ -493,30 +493,29 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
       )}
       
       {/* ── Header ── */}
-      <div className="bg-white/40 backdrop-blur-md p-8 rounded-3xl border border-white shadow-sm overflow-hidden relative">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="flex gap-5 items-center">
-            <div className="w-16 h-16 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-emerald-500/20">
-              <GraduationCap size={32} />
+      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="flex gap-4 items-center">
+            <div className="w-12 h-12 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl flex items-center justify-center shrink-0">
+              <GraduationCap size={24} aria-hidden="true" />
             </div>
             <div>
-              <h1 className="text-3xl font-semibold text-slate-900 tracking-tight">Semilleros de Investigación</h1>
-              <p className="text-slate-500 font-medium mt-1">Dinamizando el relevo generacional de la ciencia CGAO.</p>
+              <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">Semilleros de Investigación</h1>
+              <p className="text-sm text-slate-600 mt-0.5">Grupos formativos y relevo generacional de la investigación CGAO.</p>
             </div>
           </div>
           {currentUser?.rol !== 'aprendiz' && (
-            <div className="flex gap-2">
-              <Button 
-                variant="ghost" 
-                size="sm" 
-                className={`text-[10px] font-semibold uppercase tracking-wide ${isGroupPoolVisible ? 'bg-indigo-100 text-indigo-700' : 'text-slate-400'}`}
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                className={isGroupPoolVisible ? 'bg-indigo-50 text-indigo-800 border-indigo-200' : ''}
                 onClick={() => setIsGroupPoolVisible(!isGroupPoolVisible)}
               >
-                <Layers size={14} className="mr-1.5" /> Pool Grupos
+                <Layers size={14} className="mr-1.5" aria-hidden="true" /> Pool Grupos
               </Button>
-              <Button onClick={handleOpenCreate} variant="sena" className="h-12 px-8 shadow-xl shadow-emerald-500/30">
-                <Plus size={20} className="mr-2" /> Crear Semillero
+              <Button onClick={handleOpenCreate} variant="sena">
+                <Plus size={16} className="mr-1.5" aria-hidden="true" /> Crear Semillero
               </Button>
             </div>
           )}

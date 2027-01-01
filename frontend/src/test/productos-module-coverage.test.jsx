@@ -177,7 +177,7 @@ describe('catálogo de productos de investigación', () => {
     const onNotify = vi.fn();
     render(<ProductosModule currentUser={{ id: 'investigator', rol: 'investigador' }} onNotify={onNotify} />);
     await screen.findByRole('heading', { name: 'Productos e Innovación' });
-    fireEvent.click(screen.getByRole('button', { name: 'Importar CVLAC' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Importar CvLAC' }));
     fireEvent.change(screen.getByLabelText('URL de CVLAC'), { target: { value: 'https://cvlac.example/perfil' } });
     fireEvent.click(screen.getByRole('button', { name: 'Iniciar Sincronización' }));
     await waitFor(() => expect(ProductosAPI.importCVLaC).toHaveBeenCalledWith('https://cvlac.example/perfil'));

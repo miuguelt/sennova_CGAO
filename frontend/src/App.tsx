@@ -24,7 +24,6 @@ import NotificacionesModule from './components/notifications/NotificacionesModul
 import AprendicesModule from './components/users/AprendicesModule';
 import MensajeriaModule from './components/messages/MensajeriaModule';
 import GlobalSearch from './components/common/GlobalSearch';
-import QuickActionHub from './components/common/QuickActionHub';
 import { Toaster, toast } from 'react-hot-toast';
 import { subscribeToDataRefresh } from './utils/dataRefresh';
 import { canAccessModule, canStartModuleAction, canUseGlobalSearch, getHomeModule, resolveAccessibleModule } from './lib/roleAccess';
@@ -34,7 +33,6 @@ function AppContent() {
   const guard = useUnsavedChangesGuard();
   const [currentView, setCurrentView] = useState(() => getHomeModule(currentUser?.rol));
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isQuickActionsOpen, setIsQuickActionsOpen] = useState(false);
   const [pendingAction, setPendingAction] = useState(null);
   const [dataVersion, setDataVersion] = useState(0);
 
@@ -52,16 +50,16 @@ function AppContent() {
     const onKeydown = (event) => {
       if (!(event.ctrlKey || event.metaKey)) return;
       const key = event.key.toLowerCase();
+      const canOpenPalette = canUseGlobalSearch(currentUser?.rol) || currentUser?.rol === 'aprendiz';
 
       if (key === 'k' && canUseGlobalSearch(currentUser?.rol)) {
         event.preventDefault();
         setIsSearchOpen(true);
       }
 
-      if (key === 'j') {
+      if (key === 'j' && canOpenPalette) {
         event.preventDefault();
-        if (canUseGlobalSearch(currentUser?.rol)) setIsSearchOpen(true);
-        else setIsQuickActionsOpen(true);
+        setIsSearchOpen(true);
       }
     };
 
@@ -189,7 +187,7 @@ function AppContent() {
         onModuleAction={handleModuleAction}
         onLogout={() => guard.requestLeave(logout)}
         onOpenSearch={() => setIsSearchOpen(true)}
-        onOpenQuickActions={() => setIsQuickActionsOpen(true)}
+        onOpenQuickActions={() => setIsSearchOpen(true)}
       />
       <main id="main-content" tabIndex={-1} className="w-full max-w-none mx-0 px-4 sm:px-6 lg:px-8 pt-6 pb-12 print:max-w-none print:p-0 print:m-0 print:pt-0">
         <SectionTabs currentView={currentView} role={currentUser?.rol} onNavigate={navigateTo} />
@@ -197,7 +195,7 @@ function AppContent() {
           {renderView()}
         </React.Fragment>
       </main>
-      {canUseGlobalSearch(currentUser?.rol) && (
+      {(canUseGlobalSearch(currentUser?.rol) || currentUser?.rol === 'aprendiz') && (
         <GlobalSearch
           isOpen={isSearchOpen}
           currentUser={currentUser}
@@ -206,12 +204,6 @@ function AppContent() {
           onAction={handleModuleAction}
         />
       )}
-      <QuickActionHub
-        isOpen={isQuickActionsOpen}
-        currentUser={currentUser}
-        onClose={() => setIsQuickActionsOpen(false)}
-        onAction={handleModuleAction}
-      />
     </div>
   );
 }

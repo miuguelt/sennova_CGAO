@@ -36,6 +36,7 @@ vi.mock('../api/reportes', () => ({
     descargarConsolidadoProductos: vi.fn(), descargarConsolidadoSemilleros: vi.fn(),
     descargarConsolidadoTalento: vi.fn(),
     descargarIndicadoresMinciencias: vi.fn(),
+    descargarGthF074: vi.fn(),
   },
 }));
 vi.mock('../api/auth', () => ({
@@ -284,13 +285,13 @@ describe('analítica institucional y reportes', () => {
   it('firma el informe y genera cada consolidado desde el catálogo', async () => {
     const onNotify = vi.fn();
     render(<ReportesModule currentUser={{ id: 'investigator-123', rol: 'investigador' }} onNotify={onNotify} />);
-    expect(await screen.findByRole('heading', { name: 'Centro de Reportes & Analítica' })).toBeVisible();
+    expect(await screen.findByRole('heading', { name: 'Reportes y analítica' })).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: /Firmar/i }));
     expect(onNotify).toHaveBeenCalledWith(expect.stringMatching(/SENN-INVESTIG/), 'success');
     fireEvent.click(screen.getByRole('button', { name: /Consolidados/i }));
 
-    expect(screen.getAllByRole('combobox')).toHaveLength(5);
-    const generateButtons = screen.getAllByRole('button', { name: /GENERAR/i });
+    expect(screen.getAllByRole('combobox')).toHaveLength(7);
+    const generateButtons = screen.getAllByRole('button', { name: /Generar/i });
     expect(generateButtons).toHaveLength(6);
     for (const button of generateButtons) {
       await act(async () => {
@@ -310,18 +311,45 @@ describe('analítica institucional y reportes', () => {
   it('imprime, cambia entre vistas y aplica el formato CSV a los consolidados', async () => {
     const onNotify = vi.fn();
     render(<ReportesModule currentUser={{ id: 'user-1', rol: 'investigador' }} onNotify={onNotify} />);
-    await screen.findByRole('heading', { name: 'Centro de Reportes & Analítica' });
-    fireEvent.click(screen.getByTitle('Imprimir Reporte'));
+    await screen.findByRole('heading', { name: 'Reportes y analítica' });
+    fireEvent.click(screen.getByTitle('Imprimir reporte'));
     expect(window.print).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole('button', { name: /Consolidados/i }));
     const selects = screen.getAllByRole('combobox');
-    fireEvent.change(selects[0], { target: { value: 'csv' } });
-    fireEvent.click(screen.getAllByRole('button', { name: /GENERAR/i })[0]);
+    fireEvent.change(selects[2], { target: { value: 'csv' } });
+    fireEvent.click(screen.getAllByRole('button', { name: /Generar/i })[0]);
     await waitFor(() => expect(ReportesAPI.descargarConsolidadoProyectos).toHaveBeenCalledWith(
       new Date().getFullYear(), 'csv',
     ));
     fireEvent.click(screen.getByRole('button', { name: /Analítica/i }));
     expect(screen.getByText('Estado de la Cartera')).toBeVisible();
+  });
+
+  it('permite a admin elegir mes, año y usuario para descargar el borrador GTH-F-074 (.docx)', async () => {
+    const onNotify = vi.fn();
+    ReportesAPI.descargarGthF074.mockResolvedValue({ success: true, filename: 'borrador_GTH-F-074_ana_2026_04.docx' });
+    const { UsuariosAPI } = await import('../api/usuarios');
+    UsuariosAPI.list.mockResolvedValue([{ id: 'inv-9', nombre: 'Ana Gómez', email: 'ana@sena.edu.co' }]);
+
+    render(<ReportesModule currentUser={{ id: 'admin-1', rol: 'admin' }} onNotify={onNotify} />);
+    await screen.findByRole('heading', { name: 'Reportes y analítica' });
+    fireEvent.click(screen.getByRole('button', { name: /Consolidados/i }));
+
+    fireEvent.change(screen.getByLabelText('Mes'), { target: { value: '4' } });
+    fireEvent.change(screen.getByLabelText('Año'), { target: { value: String(new Date().getFullYear()) } });
+    fireEvent.change(screen.getByLabelText('Usuario'), { target: { value: 'inv-9' } });
+    fireEvent.click(screen.getByRole('button', { name: /Descargar borrador \(\.docx\)/i }));
+
+    await waitFor(() => expect(ReportesAPI.descargarGthF074).toHaveBeenCalledWith({
+      año: new Date().getFullYear(),
+      mes: 4,
+      userId: 'inv-9',
+    }));
+
+    cleanup();
+    UsuariosAPI.list.mockRejectedValueOnce(new Error('sin acceso'));
+    render(<ReportesModule currentUser={{ id: 'admin-1', rol: 'admin' }} onNotify={onNotify} />);
+    await screen.findByRole('heading', { name: 'Reportes y analítica' });
   });
 
   it('formatea valores monetarios con separadores colombianos', () => {

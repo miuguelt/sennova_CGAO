@@ -1124,7 +1124,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                     </h3>
                     <p className="text-[11px] text-slate-400 font-medium">Artículos, Software, Prototipos y Libros</p>
                   </div>
-                  <Button size="xs" variant="outline" onClick={() => setShowProductosModal(true)}>
+                  <Button size="sm" variant="outline" onClick={() => setShowProductosModal(true)}>
                     Gestionar Productos
                   </Button>
                 </div>
@@ -1150,7 +1150,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                     <div className="h-full flex flex-col items-center justify-center text-slate-400 text-xs font-medium">
                       <Award size={32} className="text-slate-300 mb-2" />
                       Sin productos registrados todavía
-                      <Button size="xs" variant="sena" className="mt-3" onClick={handleOpenCreateProducto}>
+                      <Button size="sm" variant="sena" className="mt-3" onClick={handleOpenCreateProducto}>
                         + Registrar Primer Producto
                       </Button>
                     </div>
@@ -1167,7 +1167,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                     </h3>
                     <p className="text-[11px] text-slate-400 font-medium">Ciclo de vida de los proyectos del grupo</p>
                   </div>
-                  <Button size="xs" variant="outline" onClick={() => setActiveTab('proyectos')}>
+                  <Button size="sm" variant="outline" onClick={() => setActiveTab('proyectos')}>
                     Ver Proyectos
                   </Button>
                 </div>

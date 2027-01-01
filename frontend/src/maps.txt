@@ -12,7 +12,6 @@ components\calls\ConvocatoriasModule.jsx:133:  const years = [...new Set(convoca
 components\calls\ConvocatoriasModule.jsx:190:          {filteredConvocatorias.map((c) => (
 components\common\GlobalSearch.jsx:161:              {results.map((result, index) => {
 components\common\GlobalSearch.jsx:201:                {HINT_ITEMS.map(({ type, label, iconCls, Icon }) => (
-components\common\QuickActionHub.jsx:75:          {ACTIONS.map(({ id, label, desc, Icon, iconCls, module: mod, form }, idx) => (
 components\dashboard\DashboardModule.jsx:79:          {[1,2,3,4].map(i => <div key={i} className="h-32 bg-slate-100 rounded-3xl"></div>)}
 components\dashboard\DashboardModule.jsx:242:                  stats.tareas_criticas.vencidas.map(task => (
 components\dashboard\DashboardModule.jsx:269:                  stats.tareas_criticas.proximas.map(task => (

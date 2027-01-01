@@ -212,66 +212,59 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
   return (
     <div className="space-y-8 animate-in fade-in zoom-in-95 duration-500 pb-20">
       
-      {/* ── Banner Principal Institucional CGAO (SSoT) ── */}
-      <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 p-8 sm:p-10 rounded-[3rem] text-white relative overflow-hidden shadow-2xl border border-emerald-500/20">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
-        <div className="absolute bottom-0 left-0 w-72 h-72 bg-teal-500/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4 pointer-events-none"></div>
-        
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative z-10">
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
-              <ShieldCheck size={14} className="text-emerald-400" />
-              <span>SENA CGAO • Repositorio Institucional & Normatividad CTeI</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+      {/* ── Banner Principal Institucional CGAO ── */}
+      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-1.5 min-w-0">
+            <p className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800">
+              <ShieldCheck size={14} className="text-emerald-700" aria-hidden="true" />
+              <span>SENA CGAO · Repositorio institucional</span>
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
               Repositorio documental SENNOVA
             </h1>
-            <p className="text-slate-300 text-sm sm:text-base font-normal leading-relaxed">
+            <p className="text-slate-600 text-sm leading-relaxed max-w-2xl">
               Gestione evidencias y soportes institucionales. La documentación de cada proyecto se construye desde su espacio documental.
             </p>
           </div>
 
-          {/* Métricas Reales SSoT */}
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <div className="flex items-center gap-4 px-6 py-3.5 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10 shadow-inner">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex items-center gap-5 px-4 py-2.5 bg-slate-50 rounded-xl border border-slate-200">
               <div className="text-center">
-                <p className="text-[10px] font-semibold text-emerald-300 uppercase tracking-wide">Evidencias</p>
-                <p className="text-2xl font-semibold text-white">{stats.totalDocs}</p>
+                <p className="text-[11px] font-medium text-slate-600">Evidencias</p>
+                <p className="text-xl font-semibold text-slate-900 tabular-nums">{stats.totalDocs}</p>
               </div>
-              <div className="w-px h-8 bg-white/15" />
+              <div className="w-px h-8 bg-slate-200" />
               <div className="text-center">
-                <p className="text-[10px] font-semibold text-emerald-300 uppercase tracking-wide">Proyectos</p>
-                <p className="text-2xl font-semibold text-white">{proyectos.length}</p>
+                <p className="text-[11px] font-medium text-slate-600">Proyectos</p>
+                <p className="text-xl font-semibold text-slate-900 tabular-nums">{proyectos.length}</p>
               </div>
             </div>
-            
-            <div className="flex flex-col sm:flex-row gap-2.5">
-              <Button 
-                variant="sena" 
-                onClick={() => setIsUploadModalOpen(true)}
-                className="shadow-xl shadow-emerald-500/20 font-bold px-5 py-3.5 rounded-2xl flex items-center gap-2 justify-center"
-              >
-                <Plus size={18} strokeWidth={2.5} />
-                <span>Subir Evidencia</span>
-              </Button>
-            </div>
+
+            <Button
+              variant="sena"
+              onClick={() => setIsUploadModalOpen(true)}
+            >
+              <Plus size={16} className="mr-1.5" aria-hidden="true" />
+              <span>Subir Evidencia</span>
+            </Button>
           </div>
         </div>
       </div>
 
       {/* ── Navegación por Pestañas ── */}
-      <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-200/70 backdrop-blur-md rounded-2xl border border-slate-300/50 max-w-fit">
+      <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200 max-w-fit">
         <button
           onClick={() => { setActiveTab('boveda'); setSearchTerm(''); }}
-          className={`flex items-center gap-2.5 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
             activeTab === 'boveda'
-              ? 'bg-slate-900 text-white shadow-md shadow-slate-900/20'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+              ? 'bg-white text-emerald-800 shadow-sm border border-slate-200'
+              : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          <ShieldCheck size={16} />
+          <ShieldCheck size={15} aria-hidden="true" />
           <span>Bóveda de Evidencias CGAO</span>
-          <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${activeTab === 'boveda' ? 'bg-emerald-500 text-white' : 'bg-slate-300 text-slate-700'}`}>
+          <span className={`text-[11px] font-medium px-1.5 py-0.5 rounded-full tabular-nums ${activeTab === 'boveda' ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-200 text-slate-700'}`}>
             {documents.length}
           </span>
         </button>
@@ -527,15 +520,15 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
       ─────────────────────────────────────────────────────────────── */}
       {activeTab === 'minciencias' && (
         <div className="space-y-8">
-          <div className="bg-gradient-to-r from-teal-900 to-slate-900 p-8 rounded-3xl text-white shadow-xl">
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
             <div className="max-w-3xl space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wide text-teal-300 bg-teal-500/20 px-3 py-1 rounded-full border border-teal-400/30">
-                Modelo de Reconocimiento y Medición de Grupos de CTeI
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-semibold">
-                Criterios de Homologación y Tipologías Minciencias
+              <p className="text-xs font-medium text-emerald-800">
+                Modelo de reconocimiento y medición de grupos de CTeI
+              </p>
+              <h2 className="text-2xl font-semibold text-slate-900">
+                Criterios de homologación y tipologías Minciencias
               </h2>
-              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+              <p className="text-slate-600 text-sm leading-relaxed">
                 Referencia oficial para categorizar la producción científica del Grupo de Innovación CGAO y sus investigadores en las plataformas CvLAC y GrupLAC.
               </p>
             </div>

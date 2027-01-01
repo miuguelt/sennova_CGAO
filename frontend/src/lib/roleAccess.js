@@ -37,7 +37,7 @@ export function filterMenuGroups(role, groups) {
 
 export function canUseQuickAction(role, actionId) {
   if (actionId === 'new-log') return false;
-  if (actionId === 'my-projects') return role === 'aprendiz';
+  if (['my-projects', 'my-schedule', 'open-challenges'].includes(actionId)) return role === 'aprendiz';
   if (role === 'aprendiz') return false;
   return STAFF_ROLES.has(role);
 }

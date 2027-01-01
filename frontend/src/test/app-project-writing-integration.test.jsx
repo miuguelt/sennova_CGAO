@@ -17,7 +17,6 @@ vi.mock('../components/layout/Navbar', () => ({
   ),
 }));
 vi.mock('../components/common/GlobalSearch', () => ({ default: () => null }));
-vi.mock('../components/common/QuickActionHub', () => ({ default: () => null }));
 vi.mock('react-hot-toast', () => ({ Toaster: () => null, toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('recharts', () => {
   const Container = ({ children }) => <div>{children}</div>;

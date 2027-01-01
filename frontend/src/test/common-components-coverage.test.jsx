@@ -99,7 +99,7 @@ describe('búsqueda global', () => {
         { id: 'i1', type: 'persona', title: 'Investigadora sin icono', subtitle: 'CGAO' },
       ],
     });
-    render(<GlobalSearch isOpen onClose={onClose} onNavigate={onNavigate} />);
+    render(<GlobalSearch isOpen currentUser={{ rol: 'investigador' }} onClose={onClose} onNavigate={onNavigate} />);
     const input = screen.getByRole('combobox');
 
     fireEvent.change(input, { target: { value: 'riego' } });
@@ -125,7 +125,7 @@ describe('búsqueda global', () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
     DashboardAPI.globalSearch.mockRejectedValueOnce(new Error('servidor fuera de línea'));
     DashboardAPI.globalSearch.mockResolvedValueOnce({ results: [] });
-    render(<GlobalSearch isOpen onClose={onClose} />);
+    render(<GlobalSearch isOpen currentUser={{ rol: 'investigador' }} onClose={onClose} />);
     const input = screen.getByRole('combobox');
 
     expect(screen.getByText(/Escribe al menos 2 caracteres/)).toBeVisible();

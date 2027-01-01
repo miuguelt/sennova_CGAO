@@ -100,18 +100,11 @@ vi.mock('../components/notifications/NotificacionesModule', () => ({ default: ()
 vi.mock('../components/users/AprendicesModule', () => ({ default: () => null }));
 vi.mock('../components/messages/MensajeriaModule', () => ({ default: () => null }));
 vi.mock('../components/common/GlobalSearch', () => ({
-  default: ({ onClose, onNavigate }) => (
-    <div data-testid="busqueda-global">
+  default: ({ isOpen, onClose, onNavigate }) => (
+    <div data-testid="busqueda-global" data-open={String(isOpen)}>
       <button onClick={() => onNavigate({ type: 'grupo' })}>Abrir grupo desde búsqueda</button>
       <button onClick={() => onNavigate({ type: 'proyecto' })}>Abrir proyecto desde búsqueda</button>
       <button onClick={onClose}>Cerrar búsqueda</button>
-    </div>
-  ),
-}));
-vi.mock('../components/common/QuickActionHub', () => ({
-  default: ({ isOpen, onClose }) => (
-    <div data-testid="acciones-rapidas" data-open={String(isOpen)}>
-      {isOpen && <button onClick={onClose}>Cerrar acciones rápidas</button>}
     </div>
   ),
 }));
@@ -219,7 +212,7 @@ describe('Acceso a vistas desde la aplicación', () => {
   it('redirige al aprendiz desde una vista de gestión y le permite abrir sus proyectos', () => {
     render(<App />);
     expect(screen.getByTestId('vista-dashboard')).toBeInTheDocument();
-    expect(screen.queryByTestId('busqueda-global')).not.toBeInTheDocument();
+    expect(screen.getByTestId('busqueda-global')).toHaveAttribute('data-open', 'false');
 
     fireEvent.click(screen.getByRole('button', { name: 'Abrir investigadores' }));
     expect(screen.getByTestId('vista-dashboard')).toBeInTheDocument();
@@ -259,15 +252,15 @@ describe('Acceso a vistas desde la aplicación', () => {
   it('limita la búsqueda por teclado del aprendiz y permite sus acciones rápidas', () => {
     render(<App />);
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
-    expect(screen.queryByTestId('busqueda-global')).not.toBeInTheDocument();
+    expect(screen.getByTestId('busqueda-global')).toHaveAttribute('data-open', 'false');
 
     fireEvent.keyDown(window, { key: 'j', ctrlKey: true });
-    expect(screen.getByTestId('acciones-rapidas')).toHaveAttribute('data-open', 'true');
-    fireEvent.click(screen.getByRole('button', { name: 'Cerrar acciones rápidas' }));
-    expect(screen.getByTestId('acciones-rapidas')).toHaveAttribute('data-open', 'false');
+    expect(screen.getByTestId('busqueda-global')).toHaveAttribute('data-open', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Cerrar búsqueda' }));
+    expect(screen.getByTestId('busqueda-global')).toHaveAttribute('data-open', 'false');
 
     fireEvent.click(screen.getByRole('button', { name: 'Abrir acciones rápidas desde menú' }));
-    expect(screen.getByTestId('acciones-rapidas')).toHaveAttribute('data-open', 'true');
+    expect(screen.getByTestId('busqueda-global')).toHaveAttribute('data-open', 'true');
   });
 
   it('conserva la búsqueda y la navegación del personal cuando la vista actual queda restringida', () => {

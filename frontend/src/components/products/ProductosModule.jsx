@@ -399,27 +399,27 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
     <div className="space-y-6 animate-fadeIn pb-20">
 
       {/* ── Header ── */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white/40 backdrop-blur-md p-6 rounded-3xl border border-white shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-indigo-600 text-white rounded-2xl shadow-lg shadow-indigo-200">
-            <Award size={28} />
+          <div className="p-3 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl">
+            <Award size={24} aria-hidden="true" />
           </div>
           <div>
             <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">Productos e Innovación</h1>
-            <p className="text-sm text-slate-500 font-medium">Activos de conocimiento y propiedad intelectual</p>
+            <p className="text-sm text-slate-600">Activos de conocimiento y propiedad intelectual</p>
           </div>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {proyectoFilter && filtered.length === 0 && (
-            <Button onClick={handleGenerateTemplate} variant="outline" className="border-indigo-200 text-indigo-700 bg-indigo-50/50 hover:bg-indigo-100 transition-all">
-              <Zap size={18} className="mr-2" /> Auto-Proyectar Resultados
+            <Button onClick={handleGenerateTemplate} variant="outline" className="border-indigo-200 text-indigo-700 bg-indigo-50/50 hover:bg-indigo-100">
+              <Zap size={16} className="mr-1.5" aria-hidden="true" /> Auto-Proyectar Resultados
             </Button>
           )}
-          <Button onClick={() => setShowImportModal(true)} variant="outline" className="border-indigo-200 text-indigo-700 bg-white/50">
-            <Globe size={18} className="mr-2" /> Importar CVLAC
+          <Button onClick={() => setShowImportModal(true)} variant="outline" title="Sincroniza productos desde tu hoja de vida pública CvLAC (MinCiencias)">
+            <Globe size={16} className="mr-1.5" aria-hidden="true" /> Importar CvLAC
           </Button>
-          <Button onClick={handleOpenCreate} variant="sena" className="shadow-lg shadow-emerald-200/50">
-            <Plus size={18} className="mr-2" /> Reportar Producto
+          <Button onClick={handleOpenCreate} variant="sena">
+            <Plus size={16} className="mr-1.5" aria-hidden="true" /> Reportar Producto
           </Button>
         </div>
       </div>
@@ -442,7 +442,7 @@ const ProductosModule = ({ currentUser, onNotify, initialAction, onActionHandled
 
       {/* ── Filters & Tools ── */}
       <div className="flex flex-col gap-4">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 bg-white/40 backdrop-blur-md p-4 rounded-2xl border border-white shadow-sm">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
           <div className="flex items-center gap-3 w-full md:w-auto">
             <Search size={18} className="text-slate-400" />
             <input 
