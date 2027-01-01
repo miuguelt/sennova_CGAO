@@ -201,7 +201,7 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
   if (loading) {
     return (
       <div className="space-y-8 animate-pulse pb-16">
-        <div className="h-56 bg-slate-200/60 rounded-[3rem]"></div>
+        <div className="h-40 bg-slate-200/60 rounded-2xl"></div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[1,2,3,4,5,6].map(i => <div key={i} className="h-48 bg-slate-100 rounded-3xl"></div>)}
         </div>

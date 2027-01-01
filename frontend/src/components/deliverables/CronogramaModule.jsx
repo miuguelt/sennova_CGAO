@@ -379,7 +379,7 @@ const CronogramaModule = ({ currentUser, onNotify, initialAction, onActionHandle
           </div>
         )
       ) : (
-        <div className="py-20 text-center bg-white/50 rounded-3xl border border-dashed border-slate-200">
+        <div className="py-16 text-center bg-white rounded-2xl border border-dashed border-slate-200">
           <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <Calendar size={32} className="text-slate-300" />
           </div>

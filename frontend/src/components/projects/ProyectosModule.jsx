@@ -751,7 +751,7 @@ const ProyectosModule = ({ currentUser, onNotify, initialAction, onActionHandled
       )}
 
       {/* ── Year Folders ── */}
-      <div className="bg-white/60 rounded-2xl border border-slate-200/60 p-1 shadow-xs">
+      <div className="bg-white rounded-2xl border border-slate-200 p-1 shadow-xs">
         <ScrollableTabs
           tabs={[
             { id: 'todos', label: `Todos (${proyectos.length})`, icon: FolderOpen },

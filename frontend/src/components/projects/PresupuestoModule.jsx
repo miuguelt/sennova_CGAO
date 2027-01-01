@@ -158,7 +158,7 @@ const PresupuestoModule = ({ currentUser, onNotify, initialAction, onActionHandl
     <div className="space-y-6 animate-fadeIn pb-20">
       
       {/* ── Header ── */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white/40 backdrop-blur-md p-6 rounded-3xl border border-white shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div className="flex items-center gap-4">
           <div className="p-3 bg-emerald-600 text-white rounded-2xl shadow-lg shadow-emerald-200">
             <DollarSign size={28} />

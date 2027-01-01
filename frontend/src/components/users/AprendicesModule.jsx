@@ -929,7 +929,7 @@ const AprendicesModule = ({ onNotify, currentUser }) => {
           ))}
         </div>
       ) : (
-        <div className="py-20 text-center bg-white rounded-[2.5rem] shadow-sm border border-dashed border-slate-200">
+        <div className="py-16 text-center bg-white rounded-2xl shadow-sm border border-dashed border-slate-200">
           <div className="w-18 h-18 bg-indigo-50 text-indigo-500 rounded-3xl flex items-center justify-center mx-auto mb-4">
             <Users size={36} />
           </div>
