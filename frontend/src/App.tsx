@@ -189,7 +189,7 @@ function AppContent() {
         onOpenSearch={() => setIsSearchOpen(true)}
         onOpenQuickActions={() => setIsSearchOpen(true)}
       />
-      <main id="main-content" tabIndex={-1} className="w-full max-w-none mx-0 px-4 sm:px-6 lg:px-8 pt-6 pb-12 print:max-w-none print:p-0 print:m-0 print:pt-0">
+      <main id="main-content" tabIndex={-1} className="w-full max-w-none mx-0 px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-20 lg:pb-12 print:max-w-none print:p-0 print:m-0 print:pt-0">
         <SectionTabs currentView={currentView} role={currentUser?.rol} onNavigate={navigateTo} />
         <React.Fragment key={`view-${currentView}-${['grupos', 'proyectos', 'mis-proyectos'].includes(currentView) ? 'persistente' : dataVersion}`}>
           {renderView()}

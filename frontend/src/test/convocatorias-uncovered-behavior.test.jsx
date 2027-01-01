@@ -89,9 +89,9 @@ describe('comportamientos pendientes de ConvocatoriasModule', () => {
 
     const pool = container.querySelector('[class*="group/pool"]');
     fireEvent.dragOver(pool, { dataTransfer: { types: ['proyectoId'] } });
-    expect(screen.getByText('Soltar aquí para Desvincular de la Convocatoria')).toBeVisible();
+    expect(screen.getByText('Soltar aquí para desvincular de la convocatoria')).toBeVisible();
     fireEvent.dragLeave(pool);
-    expect(screen.queryByText('Soltar aquí para Desvincular de la Convocatoria')).not.toBeInTheDocument();
+    expect(screen.queryByText('Soltar aquí para desvincular de la convocatoria')).not.toBeInTheDocument();
   });
 
   it('cubre el arrastre desde una tarjeta, salida del destino y postulación directa desde la tarjeta', async () => {

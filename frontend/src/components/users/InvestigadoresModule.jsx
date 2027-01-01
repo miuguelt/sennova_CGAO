@@ -232,19 +232,18 @@ const InvestigadoresModule = ({ onNotify }) => {
 
       {/* ── Welcome & Stats ── */}
       <div className="flex flex-col lg:flex-row gap-6">
-        <div className="lg:w-2/3 bg-white/40 backdrop-blur-md p-10 rounded-3xl border border-white shadow-sm flex flex-col justify-center relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
-          <div className="relative z-10">
-            <h1 className="text-4xl font-semibold text-slate-900 tracking-tight leading-none mb-4">Talento SENNOVA</h1>
-            <p className="text-slate-500 font-medium leading-relaxed">
+        <div className="lg:w-2/3 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-center">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight mb-2">Talento SENNOVA</h1>
+            <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">
               Gestione el capital intelectual del Centro. Supervise los perfiles de investigadores, asigne roles y audite su impacto formativo y científico.
             </p>
-            <div className="flex flex-wrap gap-3 mt-8">
-              <Button variant="sena" className="h-12 px-8 shadow-xl shadow-emerald-500/30" onClick={handleOpenCreate}>
-                <UserPlus size={20} className="mr-2" /> Nuevo Investigador / Docente
+            <div className="flex flex-wrap gap-2.5 mt-5">
+              <Button variant="sena" onClick={handleOpenCreate}>
+                <UserPlus size={16} className="mr-1.5" aria-hidden="true" /> Nuevo Investigador / Docente
               </Button>
-              <Button variant="outline" className="h-12 px-6 border-slate-200 bg-white" onClick={() => setShowAuditModal(true)}>
-                <ShieldCheck size={20} className="mr-2" /> Auditoría de Roles
+              <Button variant="outline" className="border-slate-200 bg-white" onClick={() => setShowAuditModal(true)}>
+                <ShieldCheck size={16} className="mr-1.5" aria-hidden="true" /> Auditoría de Roles
               </Button>
             </div>
           </div>

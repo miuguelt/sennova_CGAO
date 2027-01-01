@@ -669,48 +669,46 @@ const ConvocatoriasModule = ({ currentUser, onNotify, onModuleAction, onNavigate
 
       {/* ── POOL DE PROYECTOS DISPONIBLES (Zona de Arrastre/Desvinculación) ── */}
       {isPoolVisible && (
-        <div 
+        <div
           onDragOver={handlePoolDragOver}
           onDragLeave={() => setIsPoolDragOver(false)}
           onDrop={handlePoolDrop}
-          className={`p-6 rounded-[2rem] transition-all duration-300 relative overflow-hidden group/pool mb-6 border ${
+          className={`p-6 rounded-2xl transition-all duration-200 relative overflow-hidden group/pool mb-6 border ${
             isPoolDragOver
-              ? 'bg-slate-900 ring-4 ring-rose-500/30 border-rose-500 scale-[1.01]'
-              : 'bg-slate-900 border-slate-800 shadow-2xl'
+              ? 'bg-rose-50 ring-2 ring-rose-300 border-rose-400'
+              : 'bg-slate-50 border-slate-200 shadow-sm'
           }`}
         >
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl -mr-32 -mt-32" />
-          
           {isPoolDragOver && (
-            <div className="absolute inset-0 bg-rose-900/30 backdrop-blur-[2px] flex items-center justify-center z-20 pointer-events-none">
-              <div className="bg-rose-600 text-white px-6 py-3 rounded-2xl shadow-2xl animate-bounce flex items-center gap-3">
-                <Unlink size={22} />
-                <span className="font-semibold text-sm">Soltar aquí para Desvincular de la Convocatoria</span>
+            <div className="absolute inset-0 bg-rose-50/90 flex items-center justify-center z-20 pointer-events-none">
+              <div className="bg-rose-600 text-white px-5 py-2.5 rounded-xl shadow-md flex items-center gap-2.5">
+                <Unlink size={18} aria-hidden="true" />
+                <span className="font-semibold text-sm">Soltar aquí para desvincular de la convocatoria</span>
               </div>
             </div>
           )}
 
-          <div className="flex items-center justify-between mb-4 relative z-10">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <h3 className="text-white font-semibold text-base flex items-center gap-2.5">
-                <div className="p-2 bg-emerald-500/20 rounded-xl text-emerald-400">
-                  <Layers size={18} />
+              <h3 className="text-slate-900 font-semibold text-base flex items-center gap-2">
+                <div className="p-2 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-700">
+                  <Layers size={16} aria-hidden="true" />
                 </div>
                 Pool de Proyectos Disponibles ({proyectosPool.length})
               </h3>
-              <p className="text-slate-400 text-xs mt-1 font-medium">
-                Arrastra un proyecto hacia una convocatoria para vincularlo. O arrastra un proyecto de una convocatoria aquí para desvincularlo.
+              <p className="text-slate-600 text-xs mt-1">
+                Arrastra un proyecto hacia una convocatoria para vincularlo, o suéltalo aquí para desvincularlo.
               </p>
             </div>
-            <Badge className="bg-white/10 text-white border-white/20 uppercase font-semibold text-[9px] tracking-wide px-3 py-1">
-              Recursos de Investigación CGAO
+            <Badge variant="emerald" className="text-[11px] font-medium">
+              Recursos de investigación CGAO
             </Badge>
           </div>
 
-          <div className="flex gap-4 overflow-x-auto pb-3 scrollbar-thin scrollbar-thumb-emerald-500/50 scrollbar-track-transparent">
+          <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-thin">
             {proyectosPool.length > 0 ? (
               proyectosPool.map(p => (
-                <div 
+                <div
                   key={p.id}
                   draggable
                   onDragStart={(e) => {
@@ -718,26 +716,26 @@ const ConvocatoriasModule = ({ currentUser, onNotify, onModuleAction, onNavigate
                     e.dataTransfer.setData('sourceConvocatoriaId', '');
                     e.dataTransfer.effectAllowed = 'copy';
                   }}
-                  className="flex-shrink-0 w-64 p-4 bg-white/5 border border-white/10 rounded-2xl cursor-grab active:cursor-grabbing hover:bg-white/10 hover:border-emerald-400 transition-all group"
+                  className="flex-shrink-0 w-64 p-4 bg-white border border-slate-200 rounded-xl cursor-grab active:cursor-grabbing hover:border-emerald-300 transition-colors shadow-sm"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <Badge variant="indigo" className="text-[8px] font-semibold uppercase border-0">
+                    <Badge variant="indigo" className="text-[10px] font-medium">
                       {p.codigo_sgps || 'SIN CÓDIGO'}
                     </Badge>
-                    <Target size={13} className="text-emerald-400" />
+                    <Target size={13} className="text-emerald-700" aria-hidden="true" />
                   </div>
-                  <p className="text-xs font-semibold text-white leading-snug group-hover:text-emerald-300 transition-colors">
+                  <p className="text-xs font-semibold text-slate-900 leading-snug">
                     {p.nombre}
                   </p>
-                  <div className="text-[9px] text-slate-400 mt-2 flex items-center justify-between font-medium">
-                    <span className="max-w-[120px]">{p.linea_investigacion || 'Investigación Aplicada'}</span>
-                    <span className="text-emerald-400 font-bold">{formatCurrency(p.presupuesto_total)}</span>
+                  <div className="text-[11px] text-slate-600 mt-2 flex items-center justify-between">
+                    <span className="max-w-[120px] truncate">{p.linea_investigacion || 'Investigación Aplicada'}</span>
+                    <span className="text-emerald-800 font-semibold tabular-nums">{formatCurrency(p.presupuesto_total)}</span>
                   </div>
                 </div>
               ))
             ) : (
-              <div className="w-full py-6 text-center border border-dashed border-white/10 rounded-2xl">
-                <p className="text-slate-400 text-xs font-bold">Todos los proyectos están postulados actualmente a convocatorias.</p>
+              <div className="w-full py-6 text-center border border-dashed border-slate-300 bg-white rounded-xl">
+                <p className="text-slate-600 text-xs font-medium text-center">Todos los proyectos están postulados actualmente a convocatorias.</p>
               </div>
             )}
           </div>

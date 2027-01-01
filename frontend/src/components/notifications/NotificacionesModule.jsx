@@ -207,40 +207,40 @@ const NotificacionesModule = ({ currentUser, onNotify, onNavigate, onModuleActio
     <div className="space-y-6 animate-fadeIn pb-20">
       
       {/* ── Header ── */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white/60 backdrop-blur-md p-6 rounded-3xl border border-slate-200/80 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div className="flex items-center gap-4">
-          <div className="p-3.5 bg-gradient-to-br from-emerald-600 to-emerald-800 text-white rounded-2xl shadow-lg shadow-emerald-600/20">
-            <Bell size={28} />
+          <div className="p-3 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl">
+            <Bell size={24} aria-hidden="true" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">Centro de Notificaciones</h1>
               {stats.noLeidas > 0 && (
-                <span className="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-medium px-2.5 py-0.5 rounded-full">
                   {stats.noLeidas} pendientes
                 </span>
               )}
             </div>
-            <p className="text-sm text-slate-500 font-medium">Alertas, convocatorias, entregables y eventos de tu ecosistema</p>
+            <p className="text-sm text-slate-600">Alertas, convocatorias, entregables y eventos de tu ecosistema</p>
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
           {stats.noLeidas > 0 && (
-            <Button onClick={handleMarcarTodasLeidas} variant="outline" className="bg-white text-xs font-bold">
-              <CheckCheck size={16} className="mr-1.5 text-emerald-600" /> Marcar todas leídas
+            <Button onClick={handleMarcarTodasLeidas} variant="outline" size="sm" className="bg-white">
+              <CheckCheck size={15} className="mr-1.5 text-emerald-700" aria-hidden="true" /> Marcar todas leídas
             </Button>
           )}
-          <Button onClick={handleLimpiarLeidas} variant="outline" className="bg-white text-xs font-bold text-slate-600 hover:text-rose-600">
-            <Trash2 size={16} className="mr-1.5" /> Limpiar leídas
+          <Button onClick={handleLimpiarLeidas} variant="outline" size="sm" className="bg-white text-slate-600 hover:text-rose-700">
+            <Trash2 size={15} className="mr-1.5" aria-hidden="true" /> Limpiar leídas
           </Button>
-          <Button onClick={loadNotificaciones} variant="secondary" className="text-xs font-bold">
-            <RefreshCw size={16} className="mr-1.5" /> Actualizar
+          <Button onClick={loadNotificaciones} variant="secondary" size="sm">
+            <RefreshCw size={15} className="mr-1.5" aria-hidden="true" /> Actualizar
           </Button>
         </div>
       </div>
 
       {/* ── Filter Bar ── */}
-      <div className="flex flex-col lg:flex-row gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col lg:flex-row gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
           <input
@@ -262,10 +262,10 @@ const NotificacionesModule = ({ currentUser, onNotify, onNavigate, onModuleActio
             <button
               key={f.id}
               onClick={() => setFilter(f.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 filter === f.id 
                 ? 'bg-white text-emerald-800 shadow-xs' 
-                : 'text-slate-500 hover:text-slate-900'
+                : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               {f.label}
@@ -279,10 +279,10 @@ const NotificacionesModule = ({ currentUser, onNotify, onNavigate, onModuleActio
             <button
               key={p}
               onClick={() => setPriorityFilter(p)}
-              className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-normal transition-all whitespace-nowrap ${
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors whitespace-nowrap ${
                 priorityFilter === p
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+                  ? 'bg-emerald-700 text-white shadow-xs'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
               {p}

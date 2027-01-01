@@ -188,24 +188,24 @@ const CronogramaModule = ({ currentUser, onNotify, initialAction, onActionHandle
     <div className="space-y-6 animate-fadeIn pb-20">
       
       {/* ── Header ── */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white/40 backdrop-blur-md p-6 rounded-3xl border border-white shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-emerald-600 text-white rounded-2xl shadow-lg shadow-emerald-200">
-            <CalendarDays size={28} />
+          <div className="p-3 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl">
+            <CalendarDays size={24} aria-hidden="true" />
           </div>
           <div>
             <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">Cronograma de Entregables</h1>
-            <p className="text-sm text-slate-500 font-medium">Seguimiento de hitos y compromisos de investigación</p>
+            <p className="text-sm text-slate-600">Seguimiento de hitos y compromisos de investigación</p>
           </div>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {filterProyecto && filtered.length === 0 && (
-            <Button onClick={handleGenerateTemplate} variant="outline" className="border-indigo-200 text-indigo-700 bg-indigo-50/50 hover:bg-indigo-100 transition-all">
-              <Zap size={18} className="mr-2" /> Auto-Generar Hitos
+            <Button onClick={handleGenerateTemplate} variant="outline" className="border-indigo-200 text-indigo-700 bg-indigo-50/50 hover:bg-indigo-100">
+              <Zap size={16} className="mr-1.5" aria-hidden="true" /> Auto-Generar Hitos
             </Button>
           )}
-          <Button onClick={handleCreate} variant="sena" className="shadow-lg shadow-emerald-200/50">
-            <Plus size={18} className="mr-2" /> Programar Entregable
+          <Button onClick={handleCreate} variant="sena">
+            <Plus size={16} className="mr-1.5" aria-hidden="true" /> Programar Entregable
           </Button>
         </div>
       </div>
@@ -342,7 +342,7 @@ const CronogramaModule = ({ currentUser, onNotify, initialAction, onActionHandle
             })}
           </div>
         ) : (
-          <div className="bg-white/50 backdrop-blur-md rounded-3xl border border-white p-8">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
              {/* Simple Timeline View */}
              <div className="space-y-12">
                {['Fase I', 'Fase II', 'Fase III', 'Fase Final'].map(fase => {
