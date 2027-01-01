@@ -136,7 +136,10 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
   const [formato, setFormato] = useState('excel');
   const [projectsData, setProjectsData] = useState([]);
   const [isSigned, setIsSigned] = useState(false);
+  const [signing, setSigning] = useState(false);
   const [signatureHash, setSignatureHash] = useState('');
+  const [signatureMeta, setSignatureMeta] = useState(null);
+  const [recentSeals, setRecentSeals] = useState([]);
   const isAdmin = currentUser?.rol === 'admin';
 
   useEffect(() => { loadData(); }, []);
@@ -145,16 +148,18 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
     setLoading(true);
     setError(null);
     try {
-      const [s, a, p, u] = await Promise.all([
+      const [s, a, p, u, sellos] = await Promise.all([
         ReportesAPI.getEstadisticasResumen(),
         DashboardAPI.getAnalyticsEvolucion(12),
         ProyectosAPI.list(),
         isAdmin ? UsuariosAPI.list().catch(() => []) : Promise.resolve([]),
+        ReportesAPI.listarSellosRecientes(5).catch(() => []),
       ]);
       setStats(s);
       setAnalytics(a);
       setProjectsData(p || []);
       setUsers(Array.isArray(u) ? u : []);
+      setRecentSeals(Array.isArray(sellos) ? sellos : []);
     } catch (err) {
       console.error('Error cargando analíticas:', err);
       setError('No fue posible cargar las analíticas consolidadas del centro.');
@@ -184,13 +189,23 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
     }
   };
 
-  const handleSign = () => {
-    const userPart = currentUser?.id ? String(currentUser.id).substring(0, 8).toUpperCase() : 'AUTH';
-    const timePart = Date.now().toString(36).toUpperCase();
-    const hash = `SENN-${userPart}-${timePart}`;
-    setSignatureHash(hash);
-    setIsSigned(true);
-    onNotify?.(`Sello local agregado para impresión (no se almacena en el servidor): ${hash}`, 'info');
+  const handleSign = async () => {
+    setSigning(true);
+    try {
+      const sello = await ReportesAPI.registrarSello({
+        tipo_reporte: activeTab === 'catalog' ? 'Consolidados institucionales' : 'Reporte ejecutivo de analítica',
+        detalle: `Vigencia ${año}`,
+      });
+      setSignatureHash(sello.code);
+      setSignatureMeta(sello);
+      setIsSigned(true);
+      setRecentSeals((prev) => [sello, ...prev].slice(0, 5));
+      onNotify?.(`Sello registrado en auditoría: ${sello.code}`, 'success');
+    } catch (err) {
+      onNotify?.('No se pudo registrar el sello: ' + err.message, 'error');
+    } finally {
+      setSigning(false);
+    }
   };
 
   const handlePrint = () => window.print();
@@ -231,6 +246,13 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
           <div>
             <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">Reportes y analítica</h1>
             <p className="text-sm text-slate-600">Consolidación de indicadores, reportes Excel/CSV y borrador GTH-F-074</p>
+            {recentSeals.length > 0 && (
+              <p className="text-xs text-emerald-700 mt-1 flex items-center gap-1.5">
+                <ShieldCheck size={13} aria-hidden="true" />
+                <span className="tabular-nums">Último sello: {recentSeals[0].code}</span>
+                {recentSeals[0].firmado_por && <span className="text-slate-500">· {recentSeals[0].firmado_por}</span>}
+              </p>
+            )}
           </div>
         </div>
 
@@ -254,9 +276,9 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
           <Button variant="outline" onClick={handlePrint} className="bg-white border-slate-200 text-slate-700" title="Imprimir reporte">
             <Printer size={16} aria-hidden="true" />
           </Button>
-          <Button variant="sena" onClick={handleSign} title="Agregar sello local para impresión (no se almacena en el servidor)" disabled={isSigned}>
-            <Zap size={16} aria-hidden="true" />
-            {isSigned ? 'Sello agregado' : 'Sello local'}
+          <Button variant="sena" onClick={handleSign} title="Registrar sello de revisión en el historial de auditoría" disabled={isSigned || signing}>
+            {signing ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Zap size={16} aria-hidden="true" />}
+            {isSigned ? 'Sello registrado' : 'Registrar sello'}
           </Button>
         </div>
       </div>
@@ -287,8 +309,11 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
               <div className="bg-emerald-50 border-2 border-emerald-500 p-2 rounded-lg flex items-center gap-2">
                 <ShieldCheck size={24} className="text-emerald-600" />
                 <div className="text-left">
-                  <p className="text-[8px] font-semibold text-emerald-700 uppercase leading-none">Sello de revisión local</p>
+                  <p className="text-[8px] font-semibold text-emerald-700 uppercase leading-none">Sello registrado en auditoría</p>
                   <p className="text-[10px] font-semibold text-slate-900 tabular-nums">{signatureHash}</p>
+                  {signatureMeta?.firmado_por && (
+                    <p className="text-[8px] text-slate-600">{signatureMeta.firmado_por}</p>
+                  )}
                 </div>
               </div>
             )}

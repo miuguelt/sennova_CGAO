@@ -36,6 +36,8 @@ vi.mock('../api/reportes', () => ({
     descargarConsolidadoTalento: vi.fn(),
     descargarIndicadoresMinciencias: vi.fn(),
     descargarGthF074: vi.fn(),
+    registrarSello: vi.fn(),
+    listarSellosRecientes: vi.fn(),
   },
 }));
 vi.mock('../api/auth', () => ({
@@ -95,6 +97,13 @@ beforeEach(() => {
     ReportesAPI.descargarConsolidadoTalento,
     ReportesAPI.descargarIndicadoresMinciencias,
   ]) fn.mockResolvedValue({ filename: 'reporte.xlsx' });
+  ReportesAPI.registrarSello.mockResolvedValue({
+    code: 'SENN-2027-INVESTIG-ABCD1234',
+    firmado_por: 'Investigadora Prueba',
+    timestamp: '2027-01-01T00:00:00Z',
+    tipo_reporte: 'Reporte ejecutivo de analítica',
+  });
+  ReportesAPI.listarSellosRecientes.mockResolvedValue([]);
   AuthAPI.updateMe.mockResolvedValue({ nombre: 'Laura Actualizada' });
   AuthAPI.logout.mockResolvedValue({});
   SystemAPI.getHealth.mockResolvedValue({ status: 'healthy' });
@@ -251,8 +260,10 @@ describe('analítica institucional y reportes', () => {
     const onNotify = vi.fn();
     render(<ReportesModule currentUser={{ id: 'investigator-123', rol: 'investigador' }} onNotify={onNotify} />);
     expect(await screen.findByRole('heading', { name: 'Reportes y analítica' })).toBeVisible();
-    fireEvent.click(screen.getByRole('button', { name: /Sello local/i }));
-    expect(onNotify).toHaveBeenCalledWith(expect.stringMatching(/Sello local.*SENN-INVESTIG/), 'info');
+    fireEvent.click(screen.getByRole('button', { name: /Registrar sello/i }));
+    await waitFor(() => expect(ReportesAPI.registrarSello).toHaveBeenCalled());
+    expect(onNotify).toHaveBeenCalledWith(expect.stringMatching(/Sello registrado en auditoría: SENN-2027-INVESTIG-ABCD1234/), 'success');
+    expect(screen.getByText(/Último sello: SENN-2027-INVESTIG-ABCD1234/)).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: /Consolidados/i }));
 
     expect(screen.getAllByRole('combobox')).toHaveLength(7);
@@ -313,8 +324,12 @@ describe('analítica institucional y reportes', () => {
 
     cleanup();
     UsuariosAPI.list.mockRejectedValueOnce(new Error('sin acceso'));
+    ReportesAPI.listarSellosRecientes.mockRejectedValueOnce(new Error('sin sellos'));
+    ReportesAPI.registrarSello.mockRejectedValueOnce(new Error('sin conexión'));
     render(<ReportesModule currentUser={{ id: 'admin-1', rol: 'admin' }} onNotify={onNotify} />);
     await screen.findByRole('heading', { name: 'Reportes y analítica' });
+    fireEvent.click(screen.getByRole('button', { name: /Registrar sello/i }));
+    await waitFor(() => expect(onNotify).toHaveBeenCalledWith('No se pudo registrar el sello: sin conexión', 'error'));
   });
 
   it('formatea valores monetarios con separadores colombianos', () => {

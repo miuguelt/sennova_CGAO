@@ -52,6 +52,56 @@ def create_access_token(user_id: UUID, email: str, rol: str) -> str:
     return jwt.encode(to_encode, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)
 
 
+def _password_fingerprint(password_hash: str) -> str:
+    import hashlib
+    return hashlib.sha256((password_hash or "").encode("utf-8")).hexdigest()[:16]
+
+
+def create_password_reset_token(user: User, expires_minutes: int = 30) -> str:
+    """Crea un token JWT temporal y de un solo uso para restablecer la contraseña."""
+    now = datetime.now(timezone.utc)
+    to_encode = {
+        "sub": str(user.id),
+        "email": user.email,
+        "purpose": "password_reset",
+        "pwd_fp": _password_fingerprint(user.password_hash),
+        "exp": now + timedelta(minutes=expires_minutes),
+        "iat": now,
+    }
+    return jwt.encode(to_encode, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)
+
+
+def verify_password_reset_token(token: str, db: Session) -> User:
+    """Valida un token de recuperación y verifica que la contraseña no haya cambiado."""
+    import hmac
+    invalid_error = HTTPException(
+        status_code=status.HTTP_400_BAD_REQUEST,
+        detail="El enlace o código de recuperación es inválido o ha expirado.",
+    )
+    try:
+        payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM])
+    except JWTError:
+        raise invalid_error
+
+    if payload.get("purpose") != "password_reset":
+        raise invalid_error
+
+    user_id = payload.get("sub")
+    pwd_fp = payload.get("pwd_fp")
+    if not user_id or not pwd_fp:
+        raise invalid_error
+
+    user = db.query(User).filter(User.id == str(user_id)).first()
+    if user is None or not user.is_active:
+        raise invalid_error
+
+    expected_fp = _password_fingerprint(user.password_hash)
+    if not hmac.compare_digest(str(pwd_fp), expected_fp):
+        raise invalid_error
+
+    return user
+
+
 def decode_token(token: str) -> dict:
     """Decodifica y valida un token JWT."""
     try:
@@ -90,6 +140,13 @@ def get_current_user(
         )
         
     payload = decode_token(token_str)
+
+    if payload.get("purpose") == "password_reset":
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Token inválido para esta operación",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
     
     user_id = payload.get("sub")
     if user_id is None:

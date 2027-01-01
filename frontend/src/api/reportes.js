@@ -254,5 +254,22 @@ export const ReportesAPI = {
 
     downloadBlob(blob, filename);
     return { success: true, filename };
+  },
+
+  /**
+   * Registra un sello de revisión trazable en el historial de auditoría del servidor
+   */
+  async registrarSello({ tipo_reporte = 'Reporte ejecutivo', detalle = null } = {}) {
+    return fetchAPI(`${API_BASE}/sello-revision`, {
+      method: 'POST',
+      body: JSON.stringify({ tipo_reporte, detalle }),
+    });
+  },
+
+  /**
+   * Obtiene los sellos de revisión más recientes persistidos en el servidor
+   */
+  async listarSellosRecientes(limit = 5) {
+    return fetchAPI(`${API_BASE}/sellos-recientes?limit=${encodeURIComponent(limit)}`);
   }
 };

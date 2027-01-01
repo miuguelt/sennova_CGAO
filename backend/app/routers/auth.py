@@ -1,17 +1,21 @@
 from typing import List, Optional
-from fastapi import APIRouter, Depends, HTTPException, status
+from urllib.parse import quote
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.auth import (
-    AuthService, create_access_token, get_current_user,
-    get_current_admin, get_password_hash, verify_password
+    AuthService, create_access_token, create_password_reset_token,
+    get_current_user, get_current_admin, get_password_hash,
+    verify_password, verify_password_reset_token
 )
+from app.config import get_settings
 from app.database import get_db, safe_commit
 from app.models import User
 from app.schemas import (
     LoginRequest, Token, UserCreate, UserResponse, UserUpdate,
-    PasswordChange
+    PasswordChange, ForgotPasswordRequest, ResetPasswordRequest
 )
+from app.services.email_service import EmailService
 from app.utils import log_actividad
 
 router = APIRouter(prefix="/auth", tags=["Autenticación"])
@@ -121,6 +125,71 @@ def change_password(
         entidad_id=str(current_user.id)
     )
     return {"message": "Contraseña actualizada correctamente"}
+
+
+@router.post("/forgot-password")
+def forgot_password(
+    data: ForgotPasswordRequest,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
+):
+    """Solicita un enlace temporal para restablecer la contraseña sin revelar si el correo existe."""
+    user = db.query(User).filter(User.email == str(data.email).strip()).first()
+    if user and user.is_active:
+        token = create_password_reset_token(user, expires_minutes=30)
+        settings = get_settings()
+        base_url = settings.FRONTEND_URL.rstrip("/")
+        reset_link = f"{base_url}/#/restablecer?token={quote(token, safe='')}"
+        import html
+        safe_nombre = html.escape(user.nombre or "usuario")
+        body_html = (
+            f"<h2>Recuperación de contraseña - SENNOVA CGAO</h2>"
+            f"<p>Hola {safe_nombre},</p>"
+            f"<p>Recibimos una solicitud para restablecer tu contraseña. Este enlace vence en 30 minutos y solo puede usarse una vez:</p>"
+            f"<p><a href=\"{reset_link}\">Restablecer contraseña</a></p>"
+            f"<p>Si prefieres pegarlo manualmente en la pantalla de ingreso, usa este código:</p>"
+            f"<pre>{token}</pre>"
+            f"<p>Si no solicitaste este cambio, ignora este mensaje.</p>"
+        )
+        EmailService.send_email_async(
+            user.email,
+            "Recuperación de contraseña - SENNOVA CGAO",
+            body_html,
+            background_tasks,
+        )
+        log_actividad(
+            db,
+            user.id,
+            "forgot_password",
+            "Solicitó recuperación de contraseña",
+            entidad_tipo="usuario",
+            entidad_id=str(user.id),
+        )
+
+    return {
+        "message": "Si el correo está registrado, recibirás instrucciones para restablecer tu contraseña."
+    }
+
+
+@router.post("/reset-password")
+def reset_password_with_token(
+    data: ResetPasswordRequest,
+    db: Session = Depends(get_db),
+):
+    """Restablece la contraseña utilizando un token temporal válido."""
+    user = verify_password_reset_token(data.token.strip(), db)
+    user.password_hash = get_password_hash(data.new_password)
+    safe_commit(db)
+
+    log_actividad(
+        db,
+        user.id,
+        "reset_password",
+        "Restableció su contraseña mediante enlace de recuperación",
+        entidad_tipo="usuario",
+        entidad_id=str(user.id),
+    )
+    return {"message": "Contraseña restablecida correctamente"}
 
 
 # ==========================================

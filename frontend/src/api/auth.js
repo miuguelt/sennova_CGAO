@@ -38,6 +38,16 @@ export const AuthAPI = {
     body: JSON.stringify({ old_password: oldPassword, new_password: newPassword }),
   }),
 
+  forgotPassword: (email) => fetchAPI('/auth/forgot-password', {
+    method: 'POST',
+    body: JSON.stringify({ email }),
+  }),
+
+  resetPassword: (token, newPassword) => fetchAPI('/auth/reset-password', {
+    method: 'POST',
+    body: JSON.stringify({ token, new_password: newPassword }),
+  }),
+
   listarUsuarios: () => fetchAPI('/usuarios/'),
 
   getToken: () => localStorage.getItem('token'),

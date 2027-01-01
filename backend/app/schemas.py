@@ -71,6 +71,15 @@ class PasswordChange(BaseModel):
     new_password: str = Field(..., min_length=6)
 
 
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+
+class ResetPasswordRequest(BaseModel):
+    token: str = Field(..., min_length=10)
+    new_password: str = Field(..., min_length=6)
+
+
 class UserResponse(UserBase):
     id: UUID
     rol_sennova: Optional[str] = None

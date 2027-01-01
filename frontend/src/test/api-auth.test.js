@@ -82,4 +82,23 @@ describe('AuthAPI', () => {
       expect(localStorage.getItem('token')).toBeNull();
     });
   });
+
+  describe('password recovery', () => {
+    it('calls forgotPassword and resetPassword endpoints', async () => {
+      const { fetchAPI } = await import('../api/config');
+      fetchAPI.mockResolvedValue({ message: 'ok' });
+
+      await AuthAPI.forgotPassword('user@sena.edu.co');
+      expect(fetchAPI).toHaveBeenCalledWith('/auth/forgot-password', {
+        method: 'POST',
+        body: JSON.stringify({ email: 'user@sena.edu.co' }),
+      });
+
+      await AuthAPI.resetPassword('tok-1234567890', 'newpass123');
+      expect(fetchAPI).toHaveBeenCalledWith('/auth/reset-password', {
+        method: 'POST',
+        body: JSON.stringify({ token: 'tok-1234567890', new_password: 'newpass123' }),
+      });
+    });
+  });
 });

@@ -89,4 +89,18 @@ describe('API de reportes consolidados', () => {
     fetch.mockResolvedValueOnce(response({ ok: false }));
     await expect(ReportesAPI.getEstadisticasResumen()).rejects.toThrow('Error obteniendo estadísticas');
   });
+
+  it('registra y lista sellos de revisión de reportes', async () => {
+    mockFetchAPI.mockResolvedValueOnce({ code: 'SENN-2027-ABCD1234-11223344' });
+    mockFetchAPI.mockResolvedValueOnce([{ code: 'SENN-2027-ABCD1234-11223344' }]);
+
+    await ReportesAPI.registrarSello({ tipo_reporte: 'Reporte ejecutivo', detalle: 'Vigencia 2027' });
+    expect(mockFetchAPI).toHaveBeenCalledWith('/reportes/sello-revision', {
+      method: 'POST',
+      body: JSON.stringify({ tipo_reporte: 'Reporte ejecutivo', detalle: 'Vigencia 2027' }),
+    });
+
+    await ReportesAPI.listarSellosRecientes(3);
+    expect(mockFetchAPI).toHaveBeenCalledWith('/reportes/sellos-recientes?limit=3');
+  });
 });

@@ -6,20 +6,24 @@ Generación de reportes consolidados (Excel / CSV) para seguimiento instituciona
 from io import BytesIO, StringIO
 from datetime import datetime, timezone, date
 import calendar
+import hashlib
+import re
 import uuid
 from typing import Optional, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import OperationalError, SQLAlchemyError
 from sqlalchemy import func, or_
 
 from app.database import get_db
 from app.auth import get_current_staff
-from app.models import User, Proyecto, Grupo, Semillero, Producto, Entregable, proyecto_equipo
+from app.models import User, Proyecto, Grupo, Semillero, Producto, Entregable, Actividad, proyecto_equipo
 from app.services.minciencias_indicator_workbook import build_minciencias_indicator_workbook
 from app.services.gth_f_074_report import build_gth_f_074_document, safe_filename_slug
+from app.utils import log_actividad
 
 # Importar librerías de Excel
 try:
@@ -1111,4 +1115,82 @@ def generar_borrador_gth_f_074(
         media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
+
+
+class ReportSealRequest(BaseModel):
+    tipo_reporte: str = Field(default="Reporte ejecutivo", min_length=1, max_length=120)
+    detalle: Optional[str] = Field(default=None, max_length=240)
+
+
+_SEAL_CODE_RE = re.compile(r"\[(SENN-\d{4}-[A-Z0-9]{4,12}-[A-F0-9]{8})\]")
+
+
+@router.post("/sello-revision")
+def registrar_sello_revision(
+    payload: ReportSealRequest,
+    current_user: User = Depends(get_current_staff),
+    db: Session = Depends(get_db),
+):
+    """Registra un sello trazable de revisión de reporte en el historial de auditoría."""
+    now = datetime.now(timezone.utc)
+    user_part = str(current_user.id).replace("-", "")[:8].upper()
+    tipo = payload.tipo_reporte.strip()
+    detalle = (payload.detalle or "").strip()
+    raw = f"{current_user.id}|{now.isoformat()}|{tipo}|{detalle}"
+    digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:8].upper()
+    code = f"SENN-{now.year}-{user_part}-{digest}"
+
+    desc = f"Sello de revisión [{code}] · {tipo}"
+    if detalle:
+        desc = f"{desc} ({detalle})"
+
+    log_actividad(
+        db,
+        current_user.id,
+        "sello_reporte",
+        desc,
+        entidad_tipo="reporte",
+        entidad_id=str(uuid.uuid4()),
+    )
+
+    return {
+        "code": code,
+        "firmado_por": current_user.nombre or current_user.email,
+        "firmado_por_email": current_user.email,
+        "timestamp": now.isoformat(),
+        "tipo_reporte": tipo,
+        "detalle": detalle or None,
+    }
+
+
+@router.get("/sellos-recientes")
+def listar_sellos_recientes(
+    limit: int = Query(5, ge=1, le=50),
+    current_user: User = Depends(get_current_staff),
+    db: Session = Depends(get_db),
+):
+    """Lista los sellos de revisión de reportes registrados recientemente."""
+    rows = (
+        db.query(Actividad, User)
+        .join(User, Actividad.user_id == User.id)
+        .filter(Actividad.tipo_accion == "sello_reporte")
+        .order_by(Actividad.created_at.desc())
+        .limit(limit)
+        .all()
+    )
+    results = []
+    for actividad, user in rows:
+        match = _SEAL_CODE_RE.search(actividad.descripcion or "")
+        code = match.group(1) if match else str(actividad.id)[:12].upper()
+        parts = (actividad.descripcion or "").split("·", 1)
+        tipo_reporte = parts[1].strip() if len(parts) > 1 else "Reporte ejecutivo"
+        results.append({
+            "code": code,
+            "firmado_por": user.nombre or user.email,
+            "firmado_por_email": user.email,
+            "timestamp": actividad.created_at.isoformat() if actividad.created_at else None,
+            "tipo_reporte": tipo_reporte,
+            "descripcion": actividad.descripcion,
+        })
+    return results
 
