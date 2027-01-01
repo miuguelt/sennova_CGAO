@@ -370,23 +370,23 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                  <p className="text-[10px] font-bold text-slate-400 uppercase mb-1">Presupuesto Asignado</p>
+                  <p className="text-[10px] font-bold text-slate-400 mb-1">Presupuesto Asignado</p>
                   {isEditingNested ? <Input type="number" value={editBuffer.presupuesto} onChange={e => setEditBuffer({...editBuffer, presupuesto: e.target.value})} /> : <p className="text-lg font-semibold text-slate-900">{formatCurrency(data.presupuesto)}</p>}
                 </div>
                 <div className="p-4 bg-emerald-50/50 rounded-2xl border border-emerald-100">
-                  <p className="text-[10px] font-bold text-emerald-600 uppercase mb-1">Ejecución Real</p>
+                  <p className="text-[10px] font-bold text-emerald-600 mb-1">Ejecución Real</p>
                   {isEditingNested ? <Input type="number" value={editBuffer.ejecutado} onChange={e => setEditBuffer({...editBuffer, ejecutado: e.target.value})} /> : <p className="text-lg font-semibold text-emerald-700">{formatCurrency(data.ejecutado)}</p>}
                 </div>
               </div>
               <section>
-                <h4 className="text-xs font-bold text-slate-500 uppercase tracking-normal flex items-center gap-2 mb-2"><Target size={14} /> Objetivo del Proyecto</h4>
+                <h4 className="text-xs font-bold text-slate-500 flex items-center gap-2 mb-2"><Target size={14} /> Objetivo del Proyecto</h4>
                 {isEditingNested ? <TextArea value={editBuffer.objetivo} onChange={e => setEditBuffer({...editBuffer, objetivo: e.target.value})} rows={3} /> : <p className="text-sm text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-100">{data.objetivo}</p>}
               </section>
               {!isEditingNested && (
                 <div className="grid grid-cols-3 gap-3">
-                  <div className="text-center p-3 bg-slate-50 rounded-2xl"><p className="text-[10px] text-slate-400 font-bold uppercase">Estado</p><Badge variant="indigo" className="mt-1">{data.estado}</Badge></div>
-                  <div className="text-center p-3 bg-slate-50 rounded-2xl"><p className="text-[10px] text-slate-400 font-bold uppercase">Equipo</p><p className="text-sm font-bold text-slate-800 mt-1">{data.equipo} Personas</p></div>
-                  <div className="text-center p-3 bg-slate-50 rounded-2xl"><p className="text-[10px] text-slate-400 font-bold uppercase">Avance</p><p className="text-sm font-bold text-emerald-600 mt-1">{data.progreso}%</p></div>
+                  <div className="text-center p-3 bg-slate-50 rounded-2xl"><p className="text-[10px] text-slate-400 font-bold">Estado</p><Badge variant="indigo" className="mt-1">{data.estado}</Badge></div>
+                  <div className="text-center p-3 bg-slate-50 rounded-2xl"><p className="text-[10px] text-slate-400 font-bold">Equipo</p><p className="text-sm font-bold text-slate-800 mt-1">{data.equipo} Personas</p></div>
+                  <div className="text-center p-3 bg-slate-50 rounded-2xl"><p className="text-[10px] text-slate-400 font-bold">Avance</p><p className="text-sm font-bold text-emerald-600 mt-1">{data.progreso}%</p></div>
                 </div>
               )}
             </>
@@ -395,7 +395,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
           {type === 'producto' && (
             <div className="space-y-4">
               <div className="p-4 bg-blue-50 border border-blue-100 rounded-2xl">
-                <p className="text-[10px] font-bold text-blue-600 uppercase mb-2">Descripción Técnica</p>
+                <p className="text-[10px] font-bold text-blue-600 mb-2">Descripción Técnica</p>
                 {isEditingNested ? <TextArea value={editBuffer.descripcion} onChange={e => setEditBuffer({...editBuffer, descripcion: e.target.value})} /> : <p className="text-sm text-slate-700 leading-relaxed">{data.descripcion}</p>}
               </div>
               <Input label="Tipo MinCiencias" value={isEditingNested ? editBuffer.tipo : data.tipo} onChange={e => setEditBuffer({...editBuffer, tipo: e.target.value})} readOnly={!isEditingNested} />
@@ -407,16 +407,16 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex-1 p-4 bg-slate-50 rounded-2xl">
-                  <p className="text-[10px] font-bold text-slate-400 uppercase mb-1">Aprendices Activos</p>
+                  <p className="text-[10px] font-bold text-slate-400 mb-1">Aprendices Activos</p>
                   {isEditingNested ? <Input type="number" value={editBuffer.estudiantes} onChange={e => setEditBuffer({...editBuffer, estudiantes: e.target.value})} /> : <p className="text-2xl font-semibold text-slate-900">{data.estudiantes}</p>}
                 </div>
                 <div className="flex-1 p-4 bg-slate-50 rounded-2xl text-right">
-                  <p className="text-[10px] text-slate-400 font-bold uppercase mb-1">Sede / Centro</p>
+                  <p className="text-[10px] text-slate-400 font-bold mb-1">Sede / Centro</p>
                   {isEditingNested ? <Input value={editBuffer.sede} onChange={e => setEditBuffer({...editBuffer, sede: e.target.value})} /> : <Badge variant="indigo">{data.sede}</Badge>}
                 </div>
               </div>
               <section>
-                <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-3">Líneas de Investigación</h4>
+                <h4 className="text-xs font-bold text-slate-500 mb-3">Líneas de Investigación</h4>
                 <div className="flex flex-wrap gap-2">{(data.lineas || []).map((l, i) => (<span key={i} className="px-3 py-1.5 bg-violet-50 text-violet-700 rounded-xl text-xs font-bold border border-violet-100">{l}</span>))}</div>
               </section>
             </div>
@@ -1021,7 +1021,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
             {activeTab === 'overview' && stats && (
               <div className="space-y-8 animate-fadeIn">
                 <section>
-                  <h3 className="text-xs font-bold text-slate-600 uppercase tracking-wide mb-3">Estado del Investigador / Aprendiz</h3>
+                  <h3 className="text-xs font-bold text-slate-600 mb-3">Estado del Investigador / Aprendiz</h3>
                   <div className="p-5 bg-gradient-to-r from-emerald-50/90 to-indigo-50/70 rounded-2xl border border-emerald-200 text-slate-800 leading-relaxed italic text-sm font-semibold shadow-sm">
                     "{stats?.resumen_perfil}"
                   </div>
@@ -1036,7 +1036,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                     { label: 'Cumplimiento', val: `${stats?.cumplimiento}%`, color: 'text-amber-800', bg: 'bg-amber-50 border-amber-200' },
                   ].map((kpi, i) => (
                     <div key={i} className={`p-5 rounded-3xl ${kpi.bg} border hover:border-slate-300 transition-all text-center shadow-sm`}>
-                      <p className="text-[10px] font-semibold uppercase text-slate-700 mb-1">{kpi.label}</p>
+                      <p className="text-[10px] font-semibold text-slate-700 mb-1">{kpi.label}</p>
                       <p className={`text-3xl font-semibold ${kpi.color}`}>{kpi.val}</p>
                     </div>
                   ))}
@@ -1155,7 +1155,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                       <span className="text-[10px] font-semibold text-slate-600 uppercase flex items-center gap-1.5 mb-1">
                         <Shield size={12} className="text-slate-500" /> Rol SENNOVA
                       </span>
-                      <p className="font-semibold text-emerald-800 text-sm uppercase">{user.rol_sennova || user.rol || 'Investigador'}</p>
+                      <p className="font-semibold text-emerald-800 text-sm">{user.rol_sennova || user.rol || 'Investigador'}</p>
                     </div>
 
                     <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200">
@@ -1381,7 +1381,7 @@ const UserInsightPanel = ({ user, isOpen, onClose, onNotify }) => {
                 {/* Semilleros Vinculados */}
                 <div className="space-y-4 pt-2">
                   <div className="flex justify-between items-center">
-                    <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wide flex items-center gap-2">
+                    <h4 className="text-xs font-semibold text-slate-500 flex items-center gap-2">
                       <BookOpen size={15} className="text-indigo-500" /> Semilleros Vinculados ({stats?.semilleros_lista?.length || 0})
                     </h4>
                     <Button variant="outline" size="sm" onClick={() => handleOpenLink('semillero')}>

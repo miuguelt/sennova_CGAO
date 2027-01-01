@@ -450,15 +450,17 @@ def test_audit_semilleros_and_aprendices(client, auth_tokens):
 # 4. TABLA: CONVOCATORIAS
 # ==============================================================================
 def test_audit_convocatorias(client, auth_tokens):
+    from datetime import date, timedelta
     headers = auth_tokens["admin"]["headers"]
+    today = date.today()
 
     # 4.1 Crear Convocatoria
     res = client.post("/convocatorias", json={
         "numero_oe": "OE-AUDIT-2026",
         "nombre": "Convocatoria Fomento a la Innovación 2026",
-        "año": 2026,
-        "fecha_apertura": "2026-01-15",
-        "fecha_cierre": "2026-11-30",
+        "año": today.year,
+        "fecha_apertura": (today - timedelta(days=10)).isoformat(),
+        "fecha_cierre": (today + timedelta(days=30)).isoformat(),
         "estado": "abierta",
         "fuente": "SENNOVA",
         "descripcion": "Financiación de prototipos y patentes."

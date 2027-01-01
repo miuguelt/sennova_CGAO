@@ -137,7 +137,7 @@ const InfoRow = ({ label, value, icon: Icon }) => (
       </div>
     )}
     <div className="flex-1 min-w-0">
-      <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide mb-0.5">{label}</p>
+      <p className="text-[10px] font-semibold text-slate-700 mb-0.5">{label}</p>
       <p className="text-sm font-bold text-slate-800 break-words">{value || <span className="text-slate-400 italic font-normal">No configurado</span>}</p>
     </div>
   </div>
@@ -884,7 +884,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
         <div className="p-4 bg-emerald-50 rounded-2xl animate-pulse">
           <Layers size={36} className="text-emerald-600 animate-spin" />
         </div>
-        <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide">
+        <p className="text-xs font-semibold text-slate-400 tracking-wide">
           Consultando Base de Datos CGAO...
         </p>
       </div>
@@ -895,7 +895,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
     return (
       <main className="space-y-6 pb-12" aria-label="Mi espacio de aprendizaje">
         <section className="rounded-3xl bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-900 p-6 sm:p-8 text-white shadow-lg">
-          <p className="text-xs font-semibold uppercase tracking-wide text-emerald-200">SENNOVA · Formación</p>
+          <p className="text-xs font-semibold text-emerald-200">SENNOVA · Formación</p>
           <h1 className="mt-2 text-2xl sm:text-3xl font-semibold">Mi espacio de aprendizaje</h1>
           <p className="mt-2 text-sm text-emerald-50">
             Consulta tus semilleros y proyectos formativos vinculados a tu usuario.
@@ -1119,7 +1119,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
               <div className="bg-slate-50/70 p-6 rounded-2xl border border-slate-200/80">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="text-xs font-semibold text-slate-800 uppercase tracking-normal flex items-center gap-2">
+                    <h3 className="text-xs font-semibold text-slate-800 flex items-center gap-2">
                       <BarChart3 size={15} className="text-emerald-600" /> Producción por Tipología Minciencias
                     </h3>
                     <p className="text-[11px] text-slate-400 font-medium">Artículos, Software, Prototipos y Libros</p>
@@ -1162,7 +1162,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
               <div className="bg-slate-50/70 p-6 rounded-2xl border border-slate-200/80">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="text-xs font-semibold text-slate-800 uppercase tracking-normal flex items-center gap-2">
+                    <h3 className="text-xs font-semibold text-slate-800 flex items-center gap-2">
                       <PieChart size={15} className="text-indigo-600" /> Proyectos I+D+i por Estado
                     </h3>
                     <p className="text-[11px] text-slate-400 font-medium">Ciclo de vida de los proyectos del grupo</p>
@@ -1219,7 +1219,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
             {/* Semilleros por Línea & CvLAC */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div className="lg:col-span-2 bg-slate-50/70 p-6 rounded-2xl border border-slate-200/80">
-                <h3 className="text-xs font-semibold text-slate-800 uppercase tracking-normal flex items-center gap-2 mb-4">
+                <h3 className="text-xs font-semibold text-slate-800 flex items-center gap-2 mb-4">
                   <Target size={15} className="text-amber-600" /> Semilleros por Línea de Investigación
                 </h3>
                 {lineas.length > 0 ? (
@@ -1255,7 +1255,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
 
               <div className="bg-slate-50/70 p-6 rounded-2xl border border-slate-200/80 flex flex-col justify-between">
                 <div>
-                  <h3 className="text-xs font-semibold text-slate-800 uppercase tracking-normal flex items-center gap-2 mb-2">
+                  <h3 className="text-xs font-semibold text-slate-800 flex items-center gap-2 mb-2">
                     <Shield size={15} className="text-indigo-600" /> Control CvLAC Investigadores
                   </h3>
                   <p className="text-[11px] text-slate-500 mb-5">Estado de las hojas de vida en Scienti Minciencias</p>
@@ -1295,7 +1295,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
           <div className="p-6 sm:p-8 animate-fadeIn space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <h2 className="text-sm font-semibold text-slate-800 uppercase tracking-normal flex items-center gap-2">
+                <h2 className="text-sm font-semibold text-slate-800 flex items-center gap-2">
                   <FolderOpen size={16} className="text-emerald-600" /> Proyectos de investigación y documentación
                 </h2>
                 <p className="text-xs text-slate-500 font-medium mt-0.5">
@@ -1348,25 +1348,25 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-white/10 text-center sm:text-left">
                   <div>
-                    <p className="text-[10px] font-bold text-slate-300 uppercase">Presupuesto Asignado</p>
+                    <p className="text-[10px] font-bold text-slate-300">Presupuesto Asignado</p>
                     <p className="text-sm sm:text-base font-semibold text-white mt-0.5">
                       ${(stats?.presupuesto_total || proyectosGrupo.reduce((a, p) => a + (Number(p.presupuesto_total) || 0), 0)).toLocaleString('es-CO')}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold text-slate-300 uppercase">Presupuesto Ejecutado</p>
+                    <p className="text-[10px] font-bold text-slate-300">Presupuesto Ejecutado</p>
                     <p className="text-sm sm:text-base font-semibold text-emerald-400 mt-0.5">
                       ${(stats?.presupuesto_ejecutado || 0).toLocaleString('es-CO')}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold text-slate-300 uppercase">En Ejecución</p>
+                    <p className="text-[10px] font-bold text-slate-300">En Ejecución</p>
                     <p className="text-sm sm:text-base font-semibold text-indigo-300 mt-0.5">
                       {proyectosGrupo.filter(p => (p.estado || '').toLowerCase().includes('ejecuc') || p.estado === 'Activo').length} activos
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold text-slate-300 uppercase">Productos I+D</p>
+                    <p className="text-[10px] font-bold text-slate-300">Productos I+D</p>
                     <p className="text-sm sm:text-base font-semibold text-amber-300 mt-0.5">
                       {stats?.total_productos || productosGrupo.length} categorizados
                     </p>
@@ -1502,7 +1502,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
           <div className="p-6 sm:p-8 animate-fadeIn space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <h2 className="text-sm font-semibold text-slate-800 uppercase tracking-normal flex items-center gap-2">
+                <h2 className="text-sm font-semibold text-slate-800 flex items-center gap-2">
                   <GraduationCap size={16} className="text-emerald-600" /> Semilleros de Investigación Adscritos
                 </h2>
                 <p className="text-xs text-slate-500 font-medium mt-0.5">
@@ -1641,7 +1641,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
           <div className="p-6 sm:p-8 animate-fadeIn space-y-6">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-sm font-semibold text-slate-800 uppercase tracking-normal flex items-center gap-2">
+                <h2 className="text-sm font-semibold text-slate-800 flex items-center gap-2">
                   <Target size={16} className="text-emerald-600" /> Líneas de Investigación del Grupo CGAO
                 </h2>
                 <p className="text-xs text-slate-500 font-medium mt-0.5">
@@ -1703,7 +1703,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
           <div className="p-6 sm:p-8 space-y-6 animate-fadeIn">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-sm font-semibold text-slate-800 uppercase tracking-normal flex items-center gap-2">
+                <h2 className="text-sm font-semibold text-slate-800 flex items-center gap-2">
                   <Building2 size={16} className="text-emerald-600" /> Ficha Institucional del Grupo
                 </h2>
                 <p className="text-xs text-slate-500 font-medium mt-0.5">
@@ -1738,19 +1738,19 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
               <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-4">
                 {grupo?.descripcion_grupo && (
                   <div>
-                    <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">Descripción Institucional</p>
+                    <p className="text-[10px] font-semibold text-slate-400 mb-1.5">Descripción Institucional</p>
                     <p className="text-xs text-slate-700 leading-relaxed">{grupo.descripcion_grupo}</p>
                   </div>
                 )}
                 {grupo?.mision && (
                   <div>
-                    <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">Misión</p>
+                    <p className="text-[10px] font-semibold text-slate-400 mb-1.5">Misión</p>
                     <p className="text-xs text-slate-700 leading-relaxed">{grupo.mision}</p>
                   </div>
                 )}
                 {grupo?.vision && (
                   <div>
-                    <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">Visión</p>
+                    <p className="text-[10px] font-semibold text-slate-400 mb-1.5">Visión</p>
                     <p className="text-xs text-slate-700 leading-relaxed">{grupo.vision}</p>
                   </div>
                 )}
@@ -1763,7 +1763,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
         {activeTab === 'plan' && (
           <div className="p-6 sm:p-8 animate-fadeIn space-y-6">
             <div>
-              <h2 className="text-sm font-semibold text-slate-800 uppercase tracking-normal flex items-center gap-2">
+              <h2 className="text-sm font-semibold text-slate-800 flex items-center gap-2">
                 <FolderOpen size={16} className="text-emerald-600" /> Plan Operativo del Grupo
               </h2>
               <p className="text-xs text-slate-500 font-medium mt-0.5">
@@ -1843,7 +1843,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
           <div className="p-6 sm:p-8 animate-fadeIn space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-sm font-semibold text-slate-800 uppercase tracking-normal flex items-center gap-2">
+                <h2 className="text-sm font-semibold text-slate-800 flex items-center gap-2">
                   <Globe size={16} className="text-emerald-600" /> Monitoreo y Control GrupLAC — Scienti Minciencias
                 </h2>
                 <p className="text-xs text-slate-500 font-medium mt-0.5">
@@ -1871,7 +1871,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                     <Award size={24} />
                   </div>
                   <div>
-                    <p className="text-[10px] font-semibold text-emerald-700 uppercase tracking-wide">Reconocimiento Scienti</p>
+                    <p className="text-[10px] font-semibold text-emerald-700 tracking-wide">Reconocimiento Scienti</p>
                     <h3 className="text-lg font-semibold text-slate-900">
                       {grupo?.clasificacion ? `Categoría ${grupo.clasificacion}` : 'Clasificación no registrada'}
                     </h3>
@@ -1899,7 +1899,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
               <div className="p-4 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Users size={16} className="text-slate-600" />
-                  <h3 className="text-xs font-semibold text-slate-800 uppercase tracking-normal">
+                  <h3 className="text-xs font-semibold text-slate-800 tracking-normal">
                     Grupo de investigadores CGAO ({investigadores.length})
                   </h3>
                 </div>
@@ -1976,7 +1976,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
             {projectDrawerTab === 'summary' && (
               <div className="space-y-6 animate-fadeIn">
                 <section>
-                  <h3 className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide mb-3 flex items-center gap-2">
+                  <h3 className="text-[10px] font-semibold text-slate-400 mb-3 flex items-center gap-2">
                     <DollarSign size={13} /> Ejecución Presupuestal por Rubros
                   </h3>
 
@@ -2004,7 +2004,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                     </div>
 
                     <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col justify-center items-center text-center">
-                      <p className="text-[10px] font-bold text-slate-400 uppercase">Presupuesto Total del Proyecto</p>
+                      <p className="text-[10px] font-bold text-slate-400">Presupuesto Total del Proyecto</p>
                       <p className="text-2xl font-semibold text-emerald-700 mt-1">
                         ${(selectedProyecto.presupuesto_total || 0).toLocaleString('es-CO')}
                       </p>
@@ -2024,12 +2024,12 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
-                    <p className="text-[10px] font-semibold text-slate-400 uppercase">Línea de Investigación</p>
+                    <p className="text-[10px] font-semibold text-slate-400">Línea de Investigación</p>
                     <p className="text-xs font-bold text-slate-800 mt-0.5">{selectedProyecto.linea_investigacion || 'No definida'}</p>
                   </div>
                   <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-100 flex flex-col justify-between">
                     <div>
-                      <p className="text-[10px] font-semibold text-slate-400 uppercase">Semillero Vinculado</p>
+                      <p className="text-[10px] font-semibold text-slate-400">Semillero Vinculado</p>
                       <p className="text-xs font-bold text-slate-800 mt-0.5">{selectedProyecto.semillero_nombre || selectedProyecto.semillero?.nombre || 'Pendiente de vincular a un semillero'}</p>
                     </div>
                     {canManageProject && (
@@ -2049,14 +2049,14 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
 
                 {selectedProyecto.objetivo_general && (
                   <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                    <p className="text-[10px] font-semibold text-slate-400 uppercase mb-1">Objetivo General</p>
+                    <p className="text-[10px] font-semibold text-slate-400 mb-1">Objetivo General</p>
                     <p className="text-xs text-slate-700 leading-relaxed font-medium">{selectedProyecto.objetivo_general}</p>
                   </div>
                 )}
 
                 {selectedProyecto.descripcion && (
                   <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                    <p className="text-[10px] font-semibold text-slate-400 uppercase mb-1">Descripción Técnica</p>
+                    <p className="text-[10px] font-semibold text-slate-400 mb-1">Descripción Técnica</p>
                     <p className="text-xs text-slate-700 leading-relaxed">{selectedProyecto.descripcion}</p>
                   </div>
                 )}
@@ -2158,7 +2158,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                 <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100 space-y-3">
                   {selectedSemillero.descripcion ? (
                     <div>
-                      <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide">Descripción</p>
+                      <p className="text-[10px] font-semibold text-slate-400 tracking-wide">Descripción</p>
                       <p className="text-xs text-slate-700 leading-relaxed mt-1">{selectedSemillero.descripcion}</p>
                     </div>
                   ) : (
@@ -2167,11 +2167,11 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
 
                   <div className="pt-3 border-t border-slate-200 grid grid-cols-2 gap-4">
                     <div>
-                      <p className="text-[10px] font-semibold text-slate-400 uppercase">Líder / Tutor Asignado</p>
+                      <p className="text-[10px] font-semibold text-slate-400">Líder / Tutor Asignado</p>
                       <p className="text-xs font-bold text-slate-800 mt-0.5">{selectedSemillero.lider_nombre || selectedSemillero.lider || 'Por asignar'}</p>
                     </div>
                     <div>
-                      <p className="text-[10px] font-semibold text-slate-400 uppercase">Dedicación Semanal</p>
+                      <p className="text-[10px] font-semibold text-slate-400">Dedicación Semanal</p>
                       <p className="text-xs font-bold text-emerald-700 mt-0.5">{selectedSemillero.horas_dedicadas || 40} horas</p>
                     </div>
                   </div>
@@ -2179,11 +2179,11 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="p-4 bg-emerald-50 rounded-xl border border-emerald-100 text-center">
-                    <p className="text-[10px] font-semibold text-emerald-700 uppercase">Aprendices Activos</p>
+                    <p className="text-[10px] font-semibold text-emerald-700">Aprendices Activos</p>
                     <p className="text-2xl font-semibold text-emerald-900 mt-1">{semilleroAprendices.length || selectedSemillero.total_aprendices || 0}</p>
                   </div>
                   <div className="p-4 bg-indigo-50 rounded-xl border border-indigo-100 text-center">
-                    <p className="text-[10px] font-semibold text-indigo-700 uppercase">Proyectos Vinculados</p>
+                    <p className="text-[10px] font-semibold text-indigo-700">Proyectos Vinculados</p>
                     <p className="text-2xl font-semibold text-indigo-900 mt-1">
                       {proyectosGrupo.filter(p => p.semillero_id === selectedSemillero.id || p.semillero_nombre === selectedSemillero.nombre).length}
                     </p>
@@ -2195,7 +2195,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
             {semilleroDrawerTab === 'aprendices' && (
               <div className="space-y-4 animate-fadeIn">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-semibold text-slate-800 uppercase tracking-normal">
+                  <h4 className="text-xs font-semibold text-slate-800 tracking-normal">
                     Aprendices en Formación ({semilleroAprendices.length})
                   </h4>
                   {canManageSemillero && (
@@ -2267,14 +2267,14 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
             {semilleroDrawerTab === 'proyectos' && (
               <div className="space-y-4 animate-fadeIn">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-semibold text-slate-800 uppercase tracking-normal">
+                  <h4 className="text-xs font-semibold text-slate-800 tracking-normal">
                     Proyectos Adscritos al Semillero ({proyectosGrupo.filter(p => String(p.semillero_id) === String(selectedSemillero.id) || p.semillero_nombre === selectedSemillero.nombre).length})
                   </h4>
                 </div>
 
                 {canManageSemillero && (
                   <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
-                    <p className="text-[10px] font-semibold text-slate-600 uppercase tracking-normal flex items-center gap-1.5">
+                    <p className="text-[10px] font-semibold text-slate-600 flex items-center gap-1.5">
                       <Target size={12} className="text-emerald-600" /> Vincular Proyecto del Grupo al Semillero
                     </p>
                     <div className="flex gap-2">
@@ -2368,7 +2368,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
 
             {semilleroDrawerTab === 'tutores' && (
               <div className="space-y-3 animate-fadeIn">
-                <h4 className="text-xs font-semibold text-slate-800 uppercase tracking-normal">
+                <h4 className="text-xs font-semibold text-slate-800 tracking-normal">
                   Líderes y Tutores Asignados
                 </h4>
                 <div className="p-4 bg-slate-50 rounded-xl border border-slate-100 flex items-center gap-3">
@@ -2433,21 +2433,21 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
           <div className="space-y-6">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-100 text-center">
-                <p className="text-[10px] font-semibold text-emerald-700 uppercase">Semilleros</p>
+                <p className="text-[10px] font-semibold text-emerald-700">Semilleros</p>
                 <p className="text-xl font-semibold text-emerald-900 mt-0.5">{selectedLineaDetail.semilleros.length}</p>
               </div>
               <div className="p-3 bg-indigo-50 rounded-xl border border-indigo-100 text-center">
-                <p className="text-[10px] font-semibold text-indigo-700 uppercase">Proyectos</p>
+                <p className="text-[10px] font-semibold text-indigo-700">Proyectos</p>
                 <p className="text-xl font-semibold text-indigo-900 mt-0.5">{selectedLineaDetail.proyectos.length}</p>
               </div>
               <div className="p-3 bg-amber-50 rounded-xl border border-amber-100 text-center col-span-2 sm:col-span-1">
-                <p className="text-[10px] font-semibold text-amber-700 uppercase">Presupuesto</p>
+                <p className="text-[10px] font-semibold text-amber-700">Presupuesto</p>
                 <p className="text-base font-semibold text-amber-900 mt-0.5">${(selectedLineaDetail.presupuestoTotal || 0).toLocaleString('es-CO')}</p>
               </div>
             </div>
 
             <div>
-              <h4 className="text-xs font-semibold text-slate-800 uppercase tracking-normal mb-2.5">
+              <h4 className="text-xs font-semibold text-slate-800 mb-2.5">
                 Semilleros en esta Línea ({selectedLineaDetail.semilleros.length})
               </h4>
               {selectedLineaDetail.semilleros.length > 0 ? (
@@ -2472,7 +2472,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
             </div>
 
             <div>
-              <h4 className="text-xs font-semibold text-slate-800 uppercase tracking-normal mb-2.5">
+              <h4 className="text-xs font-semibold text-slate-800 mb-2.5">
                 Proyectos en esta Línea ({selectedLineaDetail.proyectos.length})
               </h4>
               {selectedLineaDetail.proyectos.length > 0 ? (
