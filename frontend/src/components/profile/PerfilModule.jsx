@@ -116,7 +116,7 @@ const PerfilModule = ({ currentUser, onUpdateUser, onNotify }) => {
       await CVLACAPI.subirPDF(file, currentUser.id);
       await loadCVDocument();
       setUser({ ...user, estado_cv_lac: 'Actualizado' });
-      notify('CVLAC subido correctamente');
+      notify('CvLAC subido correctamente');
     } catch (err) {
       notify('Error al subir CV: ' + err.message, 'error');
     }
@@ -129,9 +129,9 @@ const PerfilModule = ({ currentUser, onUpdateUser, onNotify }) => {
     try {
       await DocumentosAPI.delete(cvDocument.id);
       setCvDocument(null);
-      setUser({ ...user, estado_cv_lac: 'sin CVLAC' });
+      setUser({ ...user, estado_cv_lac: 'Sin CVLAC' });
       setCvDeleteConfirm(false);
-      notify('CVLAC eliminado');
+      notify('CvLAC eliminado');
     } catch (err) {
       notify('Error al eliminar CV: ' + err.message, 'error');
     }
@@ -259,13 +259,13 @@ const PerfilModule = ({ currentUser, onUpdateUser, onNotify }) => {
 
           {/* ── CVLAC ── */}
           <Card className="p-5">
-            <h3 className="text-sm font-semibold text-slate-900 mb-4">CVLAC</h3>
+            <h3 className="text-sm font-semibold text-slate-900 mb-4">CvLAC</h3>
             <div className="space-y-4">
 
               {/* URL field */}
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <label className="text-sm font-medium text-slate-700" htmlFor="cvlac-url">URL CVLAC</label>
+                  <label className="text-sm font-medium text-slate-700" htmlFor="cvlac-url">URL CvLAC</label>
                   {validandoURL && <Loader2 size={13} className="animate-spin text-slate-400" aria-label="Validando URL" />}
                   {urlValida === true  && <CheckCircle  size={13} className="text-emerald-500" aria-label="URL válida" />}
                   {urlValida === false && <AlertCircle  size={13} className="text-rose-500"    aria-label="URL inválida" />}
@@ -306,7 +306,7 @@ const PerfilModule = ({ currentUser, onUpdateUser, onNotify }) => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="p-2 text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 border border-emerald-100"
-                        aria-label="Abrir CVLAC en nueva pestaña"
+                        aria-label="Abrir CvLAC en nueva pestaña"
                       >
                         <ExternalLink size={16} aria-hidden="true" />
                       </a>
@@ -322,7 +322,7 @@ const PerfilModule = ({ currentUser, onUpdateUser, onNotify }) => {
 
               {/* Estado badge */}
               <div>
-                <p className="text-sm font-medium text-slate-700 mb-2">Estado CVLAC</p>
+                <p className="text-sm font-medium text-slate-700 mb-2">Estado CvLAC</p>
                 <Badge variant={ESTADO_VARIANT[user.estado_cv_lac] || 'danger'} dot>
                   {user.estado_cv_lac || 'Sin CVLAC'}
                 </Badge>
@@ -339,7 +339,7 @@ const PerfilModule = ({ currentUser, onUpdateUser, onNotify }) => {
 
               {/* CV PDF */}
               <div>
-                <p className="text-sm font-medium text-slate-700 mb-2">Documento CVLAC (PDF)</p>
+                <p className="text-sm font-medium text-slate-700 mb-2">Documento CvLAC (PDF)</p>
                 {cvDocument ? (
                   <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-100">
                     <div className="flex items-center justify-between">
@@ -353,14 +353,14 @@ const PerfilModule = ({ currentUser, onUpdateUser, onNotify }) => {
                           target="_blank"
                           rel="noopener noreferrer"
                           className="p-2 text-emerald-600 hover:bg-emerald-100 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-                          aria-label="Ver documento CVLAC"
+                          aria-label="Ver documento CvLAC"
                         >
                           <Eye size={15} aria-hidden="true" />
                         </a>
                         <button
                           onClick={handleCVDelete}
                           className="p-2 text-rose-500 hover:bg-rose-50 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
-                          aria-label="Eliminar CVLAC"
+                          aria-label="Eliminar CvLAC"
                         >
                           <Trash2 size={15} aria-hidden="true" />
                         </button>
@@ -372,7 +372,7 @@ const PerfilModule = ({ currentUser, onUpdateUser, onNotify }) => {
                   </div>
                 ) : (
                   <div className="p-3 bg-slate-50 rounded-xl border border-dashed border-slate-300">
-                    <p className="text-sm text-slate-500 mb-3">No hay CVLAC subido</p>
+                    <p className="text-sm text-slate-500 mb-3">No hay CvLAC subido</p>
                     <label className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white text-sm font-medium rounded-lg hover:bg-emerald-700 cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-emerald-500 focus-within:ring-offset-2">
                       {uploadingCV ? <><Loader2 size={15} className="animate-spin" /> Subiendo...</> : <><Upload size={15} aria-hidden="true" /> Subir CV PDF</>}
                       <input
@@ -478,9 +478,9 @@ const PerfilModule = ({ currentUser, onUpdateUser, onNotify }) => {
         isOpen={cvDeleteConfirm}
         onClose={() => setCvDeleteConfirm(false)}
         onConfirm={confirmCVDelete}
-        title="¿Eliminar CVLAC?"
-        description="¿Estás seguro de que deseas eliminar el CVLAC subido? Esta acción no se puede deshacer."
-        confirmText="Eliminar CVLAC"
+        title="¿Eliminar CvLAC?"
+        description="¿Estás seguro de que deseas eliminar el CvLAC subido? Esta acción no se puede deshacer."
+        confirmText="Eliminar CvLAC"
         variant="danger"
       />
     </div>

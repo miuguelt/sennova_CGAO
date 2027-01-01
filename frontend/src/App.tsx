@@ -24,14 +24,44 @@ import NotificacionesModule from './components/notifications/NotificacionesModul
 import AprendicesModule from './components/users/AprendicesModule';
 import MensajeriaModule from './components/messages/MensajeriaModule';
 import GlobalSearch from './components/common/GlobalSearch';
+import ErrorBoundary from './components/common/ErrorBoundary';
 import { Toaster, toast } from 'react-hot-toast';
 import { subscribeToDataRefresh } from './utils/dataRefresh';
 import { canAccessModule, canStartModuleAction, canUseGlobalSearch, getHomeModule, resolveAccessibleModule } from './lib/roleAccess';
 
+const KNOWN_MODULES = new Set([
+  'dashboard', 'perfil', 'proyectos', 'mis-proyectos', 'investigadores',
+  'aprendices', 'productos', 'mis-productos', 'grupos', 'semilleros',
+  'convocatorias', 'reportes', 'configuracion', 'cronograma', 'presupuesto',
+  'retos', 'notificaciones', 'mensajes', 'cvlac_admin', 'cvlac-admin',
+  'auditoria', 'documentos', 'repositorio',
+]);
+
+function readModuleFromHash() {
+  const raw = window.location.hash.replace(/^#\/?/, '').split('?')[0].trim();
+  return KNOWN_MODULES.has(raw) ? raw : null;
+}
+
+function writeModuleHash(view, { replace = false } = {}) {
+  const nextHash = `#/${view}`;
+  if (window.location.hash === nextHash) return;
+  if (replace) {
+    window.history.replaceState(null, '', nextHash);
+  } else {
+    window.location.hash = nextHash;
+  }
+}
+
 function AppContent() {
   const { currentUser, loading, login, register, logout, updateUser, apiError } = useAuth();
   const guard = useUnsavedChangesGuard();
-  const [currentView, setCurrentView] = useState(() => getHomeModule(currentUser?.rol));
+  const [currentView, setCurrentView] = useState(() => {
+    const hashView = readModuleFromHash();
+    if (hashView && currentUser?.rol) {
+      return resolveAccessibleModule(currentUser.rol, hashView);
+    }
+    return getHomeModule(currentUser?.rol);
+  });
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [pendingAction, setPendingAction] = useState(null);
   const [dataVersion, setDataVersion] = useState(0);
@@ -39,6 +69,47 @@ function AppContent() {
   useEffect(() => subscribeToDataRefresh(() => {
     setDataVersion((version) => version + 1);
   }), []);
+
+  useEffect(() => {
+    if (!currentUser?.rol) return;
+    const hashView = readModuleFromHash();
+    if (hashView) {
+      const resolved = resolveAccessibleModule(currentUser.rol, hashView);
+      if (resolved !== currentView) {
+        setCurrentView(resolved);
+      }
+      if (resolved !== hashView) {
+        writeModuleHash(resolved, { replace: true });
+      }
+    } else if (!canAccessModule(currentUser.rol, currentView)) {
+      const home = getHomeModule(currentUser.rol);
+      setCurrentView(home);
+      writeModuleHash(home, { replace: true });
+    } else {
+      writeModuleHash(currentView, { replace: true });
+    }
+    // Sync only on user role/session changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser?.rol]);
+
+  useEffect(() => {
+    if (!currentUser?.rol) return;
+    const onHashChange = () => {
+      const hashView = readModuleFromHash();
+      if (!hashView) return;
+      const nextView = resolveAccessibleModule(currentUser.rol, hashView);
+      if (nextView === currentView) {
+        if (nextView !== hashView) writeModuleHash(nextView, { replace: true });
+        return;
+      }
+      guard.requestLeave(() => {
+        setCurrentView(nextView);
+        if (nextView !== hashView) writeModuleHash(nextView, { replace: true });
+      });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [currentUser?.rol, currentView, guard]);
 
   const onNotify = (message, type = 'success') => {
     if (type === 'success') toast.success(message);
@@ -86,16 +157,21 @@ function AppContent() {
     );
   }
 
+  const commitView = (nextView) => {
+    setCurrentView(nextView);
+    writeModuleHash(nextView);
+  };
+
   const navigateTo = (view) => {
     const nextView = resolveAccessibleModule(currentUser?.rol, view);
-    if (nextView !== currentView) guard.requestLeave(() => setCurrentView(nextView));
+    if (nextView !== currentView) guard.requestLeave(() => commitView(nextView));
   };
 
   const handleModuleAction = ({ module, form, initialData = null }) => {
     if (!canStartModuleAction(currentUser?.rol, module, form)) return;
     guard.requestLeave(() => {
       setPendingAction({ module, form, initialData });
-      setCurrentView(resolveAccessibleModule(currentUser?.rol, module));
+      commitView(resolveAccessibleModule(currentUser?.rol, module));
     });
   };
 
@@ -133,19 +209,22 @@ function AppContent() {
     const props = { currentUser, onNotify, onNavigate: navigateTo, onModuleAction: handleModuleAction };
     const actionFor = (module) => (pendingAction?.module === module ? { form: pendingAction.form, data: pendingAction.initialData } : undefined);
     const rol = currentUser?.rol;
-
-    if (!canAccessModule(rol, currentView)) {
-      return <DashboardModule
+    const renderDashboard = () => (
+      <DashboardModule
         {...props}
         onOpenSearch={canUseGlobalSearch(rol) ? () => setIsSearchOpen(true) : undefined}
         onNewProject={() => handleModuleAction({ module: 'proyectos', form: 'create' })}
         onModuleAction={handleModuleAction}
-      />;
+      />
+    );
+
+    if (!canAccessModule(rol, currentView)) {
+      return renderDashboard();
     }
     
     switch (currentView) {
       default:
-      case 'dashboard':      return <DashboardModule {...props} onOpenSearch={canUseGlobalSearch(rol) ? () => setIsSearchOpen(true) : undefined} onNewProject={() => handleModuleAction({ module: 'proyectos', form: 'create' })} onModuleAction={handleModuleAction} />;
+      case 'dashboard':      return renderDashboard();
       case 'perfil':         return <PerfilModule {...props} onUpdateUser={updateUser} />;
       case 'proyectos':      return <ProyectosModule {...props} refreshVersion={dataVersion} initialAction={actionFor('proyectos')} onActionHandled={handleActionHandled} />;
       case 'mis-proyectos':  return <ProyectosModule {...props} refreshVersion={dataVersion} initialAction={actionFor('mis-proyectos')} onActionHandled={handleActionHandled} />;
@@ -191,9 +270,13 @@ function AppContent() {
       />
       <main id="main-content" tabIndex={-1} className="w-full max-w-none mx-0 px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-20 lg:pb-12 print:max-w-none print:p-0 print:m-0 print:pt-0">
         <SectionTabs currentView={currentView} role={currentUser?.rol} onNavigate={navigateTo} />
-        <React.Fragment key={`view-${currentView}-${['grupos', 'proyectos', 'mis-proyectos'].includes(currentView) ? 'persistente' : dataVersion}`}>
+        <ErrorBoundary
+          key={`view-${currentView}-${['grupos', 'proyectos', 'mis-proyectos'].includes(currentView) ? 'persistente' : dataVersion}`}
+          compact
+          onGoHome={() => commitView(getHomeModule(currentUser?.rol))}
+        >
           {renderView()}
-        </React.Fragment>
+        </ErrorBoundary>
       </main>
       {(canUseGlobalSearch(currentUser?.rol) || currentUser?.rol === 'aprendiz') && (
         <GlobalSearch
@@ -210,9 +293,11 @@ function AppContent() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <Toaster position="top-right" />
-      <UnsavedChangesProvider><AppContent /></UnsavedChangesProvider>
-    </AuthProvider>
+    <ErrorBoundary>
+      <AuthProvider>
+        <Toaster position="top-right" />
+        <UnsavedChangesProvider><AppContent /></UnsavedChangesProvider>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }

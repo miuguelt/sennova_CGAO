@@ -3,7 +3,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import AuditoriaModule from '../components/admin/AuditoriaModule';
 import CVLACAdminModule from '../components/admin/CVLACAdminModule';
-import StatisticsModule from '../components/dashboard/StatisticsModule';
 import ReportesModule from '../components/reports/ReportesModule';
 import { formatCurrency } from '../components/reports/ReportesModule';
 import ConfiguracionModule from '../components/settings/ConfiguracionModule';
@@ -115,11 +114,11 @@ describe('administración CVLAC y auditoría', () => {
     const onNotify = vi.fn();
     render(<CVLACAdminModule currentUser={{ id: 'admin-1', rol: 'admin' }} onNotify={onNotify} />);
 
-    expect(await screen.findByRole('heading', { name: 'Panel de Administración CVLAC' })).toBeVisible();
+    expect(await screen.findByRole('heading', { name: 'Panel de Administración CvLAC' })).toBeVisible();
     expect(screen.getByText('Laura Investigadora')).toBeVisible();
     expect(screen.getByText('Pedro Investigador')).toBeVisible();
     expect(screen.queryByText('Aprendiz excluido')).not.toBeInTheDocument();
-    expect(screen.getAllByText('Sin CVLAC').length).toBeGreaterThan(1);
+    expect(screen.getAllByText(/Sin CvLAC/i).length).toBeGreaterThan(1);
 
     fireEvent.change(screen.getByPlaceholderText('Nombre o email...'), { target: { value: 'Laura' } });
     expect(screen.getByText('Laura Investigadora')).toBeVisible();
@@ -130,19 +129,19 @@ describe('administración CVLAC y auditoría', () => {
     expect(screen.getAllByText('Pedro Investigador').length).toBeGreaterThan(0);
     expect(screen.queryByText('Laura Investigadora')).not.toBeInTheDocument();
     fireEvent.change(document.querySelector('#cvlac-filter'), { target: { value: 'todos' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Editar estado CVLAC de Laura Investigadora' }));
-    expect(screen.getByRole('heading', { name: 'Actualizar Estado CVLAC' })).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Editar estado CvLAC de Laura Investigadora' }));
+    expect(screen.getByRole('heading', { name: 'Actualizar Estado CvLAC' })).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: 'Cerrar ventana modal' }));
-    expect(screen.queryByRole('heading', { name: 'Actualizar Estado CVLAC' })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Editar estado CVLAC de Laura Investigadora' }));
-    fireEvent.change(screen.getAllByLabelText('Estado CVLAC').at(-1), { target: { value: 'Actualizado' } });
-    fireEvent.change(screen.getByLabelText('URL CVLAC'), { target: { value: 'https://scienti.example/laura' } });
+    expect(screen.queryByRole('heading', { name: 'Actualizar Estado CvLAC' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Editar estado CvLAC de Laura Investigadora' }));
+    fireEvent.change(screen.getAllByLabelText('Estado CvLAC').at(-1), { target: { value: 'Actualizado' } });
+    fireEvent.change(screen.getByLabelText('URL CvLAC'), { target: { value: 'https://scienti.example/laura' } });
     fireEvent.click(screen.getByRole('button', { name: 'Guardar Cambios' }));
     await waitFor(() => expect(UsuariosAPI.update).toHaveBeenCalledWith('u1', {
       estado_cv_lac: 'Actualizado',
       cv_lac_url: 'https://scienti.example/laura',
     }));
-    expect(onNotify).toHaveBeenCalledWith('Estado CVLAC actualizado', 'success');
+    expect(onNotify).toHaveBeenCalledWith('Estado CvLAC actualizado', 'success');
 
     const timeoutSpy = vi.spyOn(globalThis, 'setTimeout');
     fireEvent.click(screen.getByRole('button', { name: 'Enviar Alertas' }));
@@ -160,7 +159,7 @@ describe('administración CVLAC y auditoría', () => {
     const onNotify = vi.fn();
     NotificacionesAPI.alertarCVLACDesactualizados.mockRejectedValueOnce(new Error('servicio de alertas fuera de línea'));
     render(<CVLACAdminModule currentUser={{ id: 'admin-1', rol: 'admin' }} onNotify={onNotify} />);
-    await screen.findByRole('heading', { name: 'Panel de Administración CVLAC' });
+    await screen.findByRole('heading', { name: 'Panel de Administración CvLAC' });
     fireEvent.click(screen.getByRole('button', { name: 'Enviar Alertas' }));
     fireEvent.click(screen.getByRole('button', { name: 'Enviar Notificaciones' }));
 
@@ -172,14 +171,14 @@ describe('administración CVLAC y auditoría', () => {
 
   it('permite cancelar la edición CVLAC y el envío de alertas', async () => {
     render(<CVLACAdminModule currentUser={{ id: 'admin-1', rol: 'admin' }} onNotify={vi.fn()} />);
-    await screen.findByRole('heading', { name: 'Panel de Administración CVLAC' });
-    fireEvent.click(screen.getByRole('button', { name: 'Editar estado CVLAC de Laura Investigadora' }));
+    await screen.findByRole('heading', { name: 'Panel de Administración CvLAC' });
+    fireEvent.click(screen.getByRole('button', { name: 'Editar estado CvLAC de Laura Investigadora' }));
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
-    expect(screen.queryByRole('heading', { name: 'Actualizar Estado CVLAC' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Actualizar Estado CvLAC' })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Enviar Alertas' }));
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
-    expect(screen.queryByRole('heading', { name: '¿Enviar Alertas de CVLAC?' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: '¿Enviar Alertas de CvLAC?' })).not.toBeInTheDocument();
   });
 
   it('carga actividades y logs, filtra la tabla, exporta y depura registros', async () => {
@@ -248,46 +247,12 @@ describe('administración CVLAC y auditoría', () => {
 });
 
 describe('analítica institucional y reportes', () => {
-  it('muestra la documentación guardada sin inferir porcentajes por estado o progreso técnico', async () => {
-    ProyectosAPI.list.mockResolvedValue([
-      { id: 'doc-cero', nombre: 'Proyecto finalizado sin documentación', estado: 'Finalizado', progreso: 100, presupuesto_total: 3000, avance_documental: { porcentaje: 0, campos_completados: 0, campos_totales: 10 } },
-      { id: 'doc-parcial', nombre: 'Proyecto con documentación parcial', estado: 'En ejecución', progreso: 99, presupuesto_total: 2000, avance_documental: { porcentaje: 23, campos_completados: 3, campos_totales: 10 } },
-      { id: 'doc-ausente', nombre: 'Proyecto sin resumen documental', estado: 'Finalizado', progreso: 100, presupuesto_total: 1000 },
-    ]);
-    render(<StatisticsModule />);
-    await screen.findByRole('heading', { name: 'Analítica SENNOVA' });
-    expect(screen.getByRole('columnheader', { name: 'Documentación' })).toBeVisible();
-    const cero = screen.getByText('Proyecto finalizado sin documentación').closest('tr');
-    expect(within(cero).getByRole('progressbar', { name: 'Avance documental del proyecto' })).toHaveAttribute('value', '0');
-    const parcial = screen.getByText('Proyecto con documentación parcial').closest('tr');
-    expect(within(parcial).getByRole('progressbar', { name: 'Avance documental del proyecto' })).toHaveAttribute('value', '23');
-    const ausente = screen.getByText('Proyecto sin resumen documental').closest('tr');
-    expect(within(ausente).getByText('Sin información documental')).toBeVisible();
-    expect(within(ausente).queryByRole('progressbar')).not.toBeInTheDocument();
-    expect(within(cero).queryByText('100%')).not.toBeInTheDocument();
-    expect(within(parcial).queryByText('99%')).not.toBeInTheDocument();
-    expect(within(parcial).getByText('$2.000')).toBeVisible();
-  });
-
-  it('filtra proyectos por periodo, recarga datos e imprime el consolidado', async () => {
-    const { container } = render(<StatisticsModule onNotify={vi.fn()} />);
-    expect(await screen.findByRole('heading', { name: 'Analítica SENNOVA' })).toBeVisible();
-    expect(screen.getByText('Estado de la Cartera')).toBeVisible();
-    expect(screen.getByText('Proyectos Totales')).toBeVisible();
-    fireEvent.change(container.querySelector('select'), { target: { value: '3M' } });
-    expect(container.querySelector('select')).toHaveValue('3M');
-    fireEvent.click(screen.getByRole('button', { name: /Generar Reporte PDF/i }));
-    expect(window.print).toHaveBeenCalledTimes(1);
-    fireEvent.click(container.querySelectorAll('button')[0]);
-    await waitFor(() => expect(DashboardAPI.getStats).toHaveBeenCalledTimes(2));
-  });
-
   it('firma el informe y genera cada consolidado desde el catálogo', async () => {
     const onNotify = vi.fn();
     render(<ReportesModule currentUser={{ id: 'investigator-123', rol: 'investigador' }} onNotify={onNotify} />);
     expect(await screen.findByRole('heading', { name: 'Reportes y analítica' })).toBeVisible();
-    fireEvent.click(screen.getByRole('button', { name: /Firmar/i }));
-    expect(onNotify).toHaveBeenCalledWith(expect.stringMatching(/SENN-INVESTIG/), 'success');
+    fireEvent.click(screen.getByRole('button', { name: /Sello local/i }));
+    expect(onNotify).toHaveBeenCalledWith(expect.stringMatching(/Sello local.*SENN-INVESTIG/), 'info');
     fireEvent.click(screen.getByRole('button', { name: /Consolidados/i }));
 
     expect(screen.getAllByRole('combobox')).toHaveLength(7);

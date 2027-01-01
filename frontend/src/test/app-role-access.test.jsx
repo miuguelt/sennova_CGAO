@@ -87,7 +87,12 @@ vi.mock('../components/groups/GrupoModule', () => ({
 }));
 vi.mock('../components/seedbeds/SemillerosModule', () => ({ default: () => null }));
 vi.mock('../components/calls/ConvocatoriasModule', () => ({ default: () => null }));
-vi.mock('../components/reports/ReportesModule', () => ({ default: () => null }));
+vi.mock('../components/reports/ReportesModule', () => ({
+  default: () => {
+    if (appViewState.crashReportes) throw new Error('Fallo simulado en reportes');
+    return null;
+  },
+}));
 vi.mock('../components/settings/ConfiguracionModule', () => ({ default: () => null }));
 vi.mock('../components/deliverables/CronogramaModule', () => ({ default: () => null }));
 vi.mock('../components/projects/PresupuestoModule', () => ({ default: () => null }));
@@ -137,11 +142,13 @@ describe('Acceso a vistas desde la aplicación', () => {
     expect(screen.getByTestId('expediente-abierto')).toHaveAttribute('data-revision', '1');
   });
   beforeEach(() => {
+    window.history.replaceState(null, '', '/');
     authState.currentUser = { id: 'learner-1', nombre: 'Aprendiz', rol: 'aprendiz' };
     authState.loading = false;
     authState.logout.mockReset();
     appViewState.save.mockReset().mockResolvedValue(true);
     appViewState.discard.mockReset();
+    appViewState.crashReportes = false;
   });
 
   function editGroupProject() {
@@ -339,5 +346,59 @@ describe('Acceso a vistas desde la aplicación', () => {
 
     expect(screen.getByTestId('vista-dashboard')).toBeInTheDocument();
     expect(screen.queryByTestId('vista-grupos')).not.toBeInTheDocument();
+  });
+
+  it('sincroniza la vista con el hash de la URL y protege rutas no permitidas', async () => {
+    window.history.replaceState(null, '', '/#/proyectos');
+    authState.currentUser = { id: 'admin-1', nombre: 'Administrador', rol: 'admin' };
+    render(<App />);
+    expect(screen.getByTestId('vista-proyectos')).toBeInTheDocument();
+
+    act(() => {
+      window.location.hash = '#/grupos';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    await waitFor(() => expect(screen.getByTestId('vista-grupos')).toBeInTheDocument());
+
+    act(() => {
+      window.location.hash = '#main-content';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    expect(screen.getByTestId('vista-grupos')).toBeInTheDocument();
+
+    act(() => {
+      window.location.hash = '#/grupos';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    expect(screen.getByTestId('vista-grupos')).toBeInTheDocument();
+
+    cleanup();
+    window.history.replaceState(null, '', '/#/auditoria');
+    authState.currentUser = { id: 'learner-1', nombre: 'Aprendiz', rol: 'aprendiz' };
+    render(<App />);
+    expect(screen.getByTestId('vista-dashboard')).toBeInTheDocument();
+    expect(window.location.hash).toBe('#/dashboard');
+
+    act(() => {
+      window.location.hash = '#/auditoria';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    await waitFor(() => expect(window.location.hash).toBe('#/dashboard'));
+  });
+
+  it('recupera la navegación al inicio si una vista falla inesperadamente', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      window.history.replaceState(null, '', '/#/reportes');
+      appViewState.crashReportes = true;
+      authState.currentUser = { id: 'admin-1', nombre: 'Administrador', rol: 'admin' };
+      render(<App />);
+      expect(await screen.findByRole('alert')).toBeVisible();
+      fireEvent.click(screen.getByRole('button', { name: 'Ir al inicio' }));
+      expect(await screen.findByTestId('vista-dashboard')).toBeInTheDocument();
+      expect(window.location.hash).toBe('#/dashboard');
+    } finally {
+      errorSpy.mockRestore();
+    }
   });
 });

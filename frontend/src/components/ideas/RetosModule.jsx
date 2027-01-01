@@ -389,7 +389,7 @@ const RetosModule = ({ currentUser, onNotify, onModuleAction, initialAction, onA
                     <Trash2 size={16} className="mr-1.5" /> Eliminar Reto
                   </Button>
                 )}
-                <Button variant="primary" className="bg-slate-900 hover:bg-black justify-center" onClick={() => window.print()}>
+                <Button variant="outline" className="justify-center" onClick={() => window.print()}>
                   <ExternalLink size={16} className="mr-1.5" /> PDF
                 </Button>
               </div>
@@ -450,7 +450,7 @@ const RetosModule = ({ currentUser, onNotify, onModuleAction, initialAction, onA
                 {currentUser?.rol !== 'admin' && currentUser?.rol !== 'aprendiz' && (
                   <Button 
                     variant="primary" 
-                    className="w-full py-3 bg-slate-900 hover:bg-black text-white shadow-xl flex items-center justify-center gap-2 text-xs font-bold"
+                    className="w-full py-3 shadow-sm flex items-center justify-center gap-2 text-xs font-bold"
                     onClick={() => {
                       onNotify('Iniciando formulación de proyecto de solución basada en este reto...', 'info');
                       onModuleAction?.({ 

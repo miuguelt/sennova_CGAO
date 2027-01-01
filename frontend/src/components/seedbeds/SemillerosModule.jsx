@@ -669,7 +669,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
           selectedSemillero && (
             <div className="flex flex-wrap gap-2">
               <Badge variant="emerald" className="font-bold">SEMILLERO ACTIVO</Badge>
-              <Badge variant="indigo" className="font-mono">{selectedSemillero.codigo || 'S-2026'}</Badge>
+              <Badge variant="indigo" className="font-mono">{selectedSemillero.codigo || 'Sin código'}</Badge>
             </div>
           )
         }
@@ -1105,7 +1105,7 @@ const SemillerosModule = ({ currentUser, onNotify, initialAction, onActionHandle
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Input 
             label="Código / Sigla" 
-            placeholder="Ej: SIA-2026" 
+            placeholder={`Ej: SIA-${new Date().getFullYear()}`} 
             value={formData.sigla || formData.codigo || ''} 
             onChange={e => setFormData({...formData, sigla: e.target.value, codigo: e.target.value})} 
           />

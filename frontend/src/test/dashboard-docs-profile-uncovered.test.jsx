@@ -377,7 +377,7 @@ describe('PerfilModule: edición, CVLAC y seguridad de cuenta', () => {
     fireEvent.change(screen.getByLabelText('Horas mensuales'), { target: { value: '96' } });
     fireEvent.change(screen.getByLabelText('Meses de vinculación'), { target: { value: '18' } });
     fireEvent.change(screen.getByLabelText('Nivel académico'), { target: { value: 'Doctorado' } });
-    fireEvent.change(screen.getByLabelText('URL CVLAC'), { target: { value: 'https://scienti.minciencias.gov.co/cvlac/visualizador/actualizado' } });
+    fireEvent.change(screen.getByLabelText('URL CvLAC'), { target: { value: 'https://scienti.minciencias.gov.co/cvlac/visualizador/actualizado' } });
     const profileSelects = document.querySelectorAll('select');
     fireEvent.change(profileSelects[2], { target: { value: 'Desactualizado' } });
     expect(screen.getByLabelText('Teléfono')).toHaveValue('3109876543');
@@ -412,7 +412,7 @@ describe('PerfilModule: edición, CVLAC y seguridad de cuenta', () => {
     DocumentosAPI.delete.mockResolvedValue({});
     CVLACAPI.subirPDF.mockResolvedValue({});
     render(<PerfilModule currentUser={currentUser} onNotify={onNotify} />);
-    expect(await screen.findByText('No hay CVLAC subido')).toBeInTheDocument();
+    expect(await screen.findByText('No hay CvLAC subido')).toBeInTheDocument();
 
     const passwordInputs = document.querySelectorAll('form input[type="password"]');
     fireEvent.change(passwordInputs[0], { target: { value: 'anterior' } });
@@ -439,16 +439,16 @@ describe('PerfilModule: edición, CVLAC y seguridad de cuenta', () => {
     const pdf = new File(['%PDF-1.7'], 'curriculum.pdf', { type: 'application/pdf' });
     fireEvent.change(fileInput, { target: { files: [pdf] } });
     await waitFor(() => expect(CVLACAPI.subirPDF).toHaveBeenCalledWith(pdf, 'staff-1'));
-    expect(onNotify).toHaveBeenCalledWith('CVLAC subido correctamente', 'success');
+    expect(onNotify).toHaveBeenCalledWith('CvLAC subido correctamente', 'success');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Eliminar CVLAC' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Eliminar CvLAC' }));
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancelar' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Eliminar CVLAC' }));
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Eliminar CVLAC' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Eliminar CvLAC' }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Eliminar CvLAC' }));
     await waitFor(() => expect(DocumentosAPI.delete).toHaveBeenCalledWith('cv-1'));
-    expect(onNotify).toHaveBeenCalledWith('CVLAC eliminado', 'success');
-    expect(screen.getByText('No hay CVLAC subido')).toBeInTheDocument();
+    expect(onNotify).toHaveBeenCalledWith('CvLAC eliminado', 'success');
+    expect(screen.getByText('No hay CvLAC subido')).toBeInTheDocument();
   });
 
   it('actualiza los campos formativos propios del perfil de aprendiz', async () => {
@@ -459,7 +459,7 @@ describe('PerfilModule: edición, CVLAC y seguridad de cuenta', () => {
     AuthAPI.getMe.mockResolvedValue(apprentice);
     CVLACAPI.estadoUsuario.mockResolvedValue({ tiene_pdf: false });
     render(<PerfilModule currentUser={apprentice} />);
-    await screen.findByText('No hay CVLAC subido');
+    await screen.findByText('No hay CvLAC subido');
 
     fireEvent.click(screen.getByRole('button', { name: 'Editar Perfil' }));
     fireEvent.change(screen.getByLabelText('Número de Documento'), { target: { value: '100200301' } });

@@ -1022,7 +1022,7 @@ const ConvocatoriasModule = ({ currentUser, onNotify, onModuleAction, onNavigate
         <div className="space-y-5">
           <Input 
             label="Nombre de la Convocatoria" 
-            placeholder="Ej: Convocatoria Nacional de Proyectos I+D+i 2026" 
+            placeholder={`Ej: Convocatoria Nacional de Proyectos I+D+i ${new Date().getFullYear()}`} 
             value={formData.nombre} 
             onChange={e => setFormData({...formData, nombre: e.target.value})} 
             required 
@@ -1060,7 +1060,7 @@ const ConvocatoriasModule = ({ currentUser, onNotify, onModuleAction, onNavigate
               label="Número OE (Opcional)" 
               value={formData.numero_oe}
               onChange={(e) => setFormData({...formData, numero_oe: e.target.value})}
-              placeholder="Ej. OE-2024-001"
+              placeholder={`Ej. OE-${new Date().getFullYear()}-001`}
             />
           </div>
 

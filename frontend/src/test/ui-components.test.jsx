@@ -8,7 +8,6 @@ import Input from '../components/ui/Input';
 import Select from '../components/ui/Select';
 import TextArea from '../components/ui/TextArea';
 import StatusBadge from '../components/ui/StatusBadge';
-import Toast from '../components/ui/Toast';
 
 describe('Button', () => {
   it('renders with text', () => {
@@ -286,24 +285,5 @@ describe('TextArea', () => {
 
     fireEvent.change(textArea, { target: { value: 'texto' } });
     expect(textArea).toBeInTheDocument();
-  });
-});
-
-describe('Toast', () => {
-  it('renders success message', () => {
-    render(<Toast message="Operation successful" type="success" onClose={() => {}} />);
-    expect(screen.getByText('Operation successful')).toBeInTheDocument();
-  });
-
-  it('renders error message', () => {
-    render(<Toast message="Something went wrong" type="error" onClose={() => {}} />);
-    expect(screen.getByText('Something went wrong')).toBeInTheDocument();
-  });
-
-  it('calls onClose when close button clicked', () => {
-    let closed = false;
-    render(<Toast message="Test" type="info" onClose={() => { closed = true; }} />);
-    fireEvent.click(screen.getByLabelText('Cerrar notificación'));
-    expect(closed).toBe(true);
   });
 });

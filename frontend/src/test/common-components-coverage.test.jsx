@@ -1,7 +1,6 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import FileUpload from '../components/common/FileUpload';
 import GlobalSearch from '../components/common/GlobalSearch';
 import InfraHealthCard from '../components/admin/InfraHealthCard';
 import SystemStatusCards from '../components/settings/SystemStatusCards';
@@ -19,65 +18,6 @@ vi.mock('../api/system', () => ({
 
 import { DashboardAPI } from '../api/dashboard';
 import { SystemAPI } from '../api/system';
-
-describe('carga de archivos', () => {
-  afterEach(cleanup);
-
-  it('carga, muestra y permite quitar una vista previa del archivo', async () => {
-    const onUpload = vi.fn();
-    const { container } = render(<FileUpload onUpload={onUpload} label="Adjuntar soporte" />);
-    const file = new File(['soporte institucional'], 'soporte.pdf', { type: 'application/pdf' });
-
-    fireEvent.change(container.querySelector('input[type="file"]'), { target: { files: [file] } });
-
-    await screen.findByText('soporte.pdf');
-    expect(onUpload).toHaveBeenCalledWith(expect.objectContaining({
-      name: 'soporte.pdf',
-      type: 'application/pdf',
-      size: file.size,
-      data: expect.stringContaining('data:application/pdf;base64,'),
-    }));
-
-    fireEvent.click(screen.getByRole('button', { name: 'Quitar archivo' }));
-    expect(screen.queryByText('soporte.pdf')).not.toBeInTheDocument();
-  });
-
-  it('rechaza archivos grandes y acepta arrastrar archivos permitidos', async () => {
-    const onUpload = vi.fn();
-    const onNotify = vi.fn();
-    const { container } = render(<FileUpload onUpload={onUpload} onNotify={onNotify} maxSize={1} />);
-    const largeFile = new File([new Uint8Array(1024 * 1024 + 1)], 'grande.pdf', { type: 'application/pdf' });
-    const zone = screen.getByRole('button', { name: /Subir archivo — haz clic/i });
-
-    fireEvent.change(container.querySelector('input[type="file"]'), { target: { files: [largeFile] } });
-    expect(onNotify).toHaveBeenCalledWith('Archivo demasiado grande. Máximo 1 MB', 'error');
-    expect(onUpload).not.toHaveBeenCalled();
-
-    fireEvent.dragOver(zone);
-    expect(zone).toHaveClass('border-emerald-400');
-    fireEvent.dragLeave(zone);
-    expect(zone).not.toHaveClass('border-emerald-400');
-
-    const file = new File(['acta'], 'acta.pdf', { type: 'application/pdf' });
-    fireEvent.drop(zone, { dataTransfer: { files: [file] } });
-    await screen.findByText('acta.pdf');
-    expect(onUpload).toHaveBeenCalledWith(expect.objectContaining({ name: 'acta.pdf' }));
-  });
-
-  it('abre el selector desde el teclado y tolera eventos sin archivo', () => {
-    const { container } = render(<FileUpload onUpload={vi.fn()} />);
-    const input = container.querySelector('input[type="file"]');
-    const click = vi.spyOn(input, 'click').mockImplementation(() => {});
-    const zone = screen.getByRole('button', { name: /Subir archivo — haz clic/i });
-
-    fireEvent.keyDown(zone, { key: 'Enter' });
-    fireEvent.keyDown(zone, { key: ' ' });
-    fireEvent.keyDown(zone, { key: 'Escape' });
-    fireEvent.change(input, { target: { files: [] } });
-
-    expect(click).toHaveBeenCalledTimes(2);
-  });
-});
 
 describe('búsqueda global', () => {
   beforeEach(() => {

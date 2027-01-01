@@ -2795,7 +2795,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
                           Cat. {prod.categoria_minciencias}
                         </span>
                       )}
-                      <span className="text-[10px] font-mono text-slate-400">{prod.año || 2026}</span>
+                      <span className="text-[10px] font-mono text-slate-400">{prod.año || '—'}</span>
                     </div>
                     <h5 className="text-xs font-bold text-slate-900">{prod.titulo}</h5>
                     {prod.autores && <p className="text-[11px] text-slate-500">Autores: {prod.autores}</p>}
@@ -3023,7 +3023,7 @@ const GrupoModule = ({ currentUser, onNotify, onNavigate, initialAction, onActio
               label="Código Interno"
               value={semilleroFormData.codigo || ''}
               onChange={(e) => setSemilleroFormData({ ...semilleroFormData, codigo: e.target.value })}
-              placeholder="SEM-2026-01"
+              placeholder={`SEM-${new Date().getFullYear()}-01`}
             />
           </div>
 

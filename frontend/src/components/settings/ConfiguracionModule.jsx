@@ -19,7 +19,7 @@ const SidebarItem = ({ id, label, icon: Icon, active, onClick }) => (
     onClick={() => onClick(id)}
     className={`w-full flex items-center gap-3 px-5 py-3.5 rounded-2xl text-sm font-bold transition-all duration-300 ${
       active 
-        ? 'bg-slate-900 text-white shadow-xl shadow-slate-200' 
+        ? 'bg-emerald-700 text-white shadow-sm shadow-emerald-900/15' 
         : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
     }`}
   >
@@ -199,7 +199,7 @@ const ConfiguracionModule = ({ currentUser, onUpdateUser, onNotify }) => {
                       </>
                     )}
                     <div className="space-y-2 md:col-span-2">
-                      <label className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide ml-1">URL CVLAC (Scienti)</label>
+                      <label className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide ml-1">URL CvLAC (Scienti)</label>
                       <div className="relative">
                         <input 
                           className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-bold text-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:bg-white outline-none transition-all"

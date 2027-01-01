@@ -273,7 +273,7 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
           onClick={() => { setActiveTab('minciencias'); setSearchTerm(''); }}
           className={`flex items-center gap-2.5 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all ${
             activeTab === 'minciencias'
-              ? 'bg-slate-900 text-white shadow-md shadow-slate-900/20'
+              ? 'bg-emerald-700 text-white shadow-sm'
               : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
           }`}
         >
@@ -304,7 +304,7 @@ const DocumentCenterModule = ({ currentUser, onNotify, onNavigate }) => {
                   onClick={() => setFilterType(type.id)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                     filterType === type.id 
-                      ? 'bg-slate-900 text-white shadow-sm' 
+                      ? 'bg-emerald-700 text-white shadow-sm' 
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >

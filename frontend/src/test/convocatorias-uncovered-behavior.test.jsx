@@ -162,7 +162,7 @@ describe('comportamientos pendientes de ConvocatoriasModule', () => {
     fireEvent.change(screen.getByLabelText('Año'), { target: { value: '2028' } });
     fireEvent.change(screen.getByLabelText('Número OE (Opcional)'), { target: { value: 'OE-27-04' } });
     fireEvent.change(screen.getByLabelText('Estado Actual'), { target: { value: 'en_evaluacion' } });
-    fireEvent.change(screen.getByPlaceholderText('Ej: Convocatoria Nacional de Proyectos I+D+i 2026'), { target: { value: 'Semillas para el futuro' } });
+    fireEvent.change(screen.getByPlaceholderText(`Ej: Convocatoria Nacional de Proyectos I+D+i ${new Date().getFullYear()}`), { target: { value: 'Semillas para el futuro' } });
     fireEvent.click(screen.getByRole('button', { name: 'Crear Convocatoria' }));
     await waitFor(() => expect(ConvocatoriasAPI.create).toHaveBeenCalledWith(expect.objectContaining({
       nombre: 'Semillas para el futuro',
@@ -196,7 +196,7 @@ describe('comportamientos pendientes de ConvocatoriasModule', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'Detalles' })[0]);
     fireEvent.click(screen.getByTitle('Editar convocatoria'));
     expect(screen.getByRole('dialog', { name: 'Actualizar Convocatoria' })).toBeVisible();
-    expect(screen.getByPlaceholderText('Ej: Convocatoria Nacional de Proyectos I+D+i 2026')).toHaveValue('Convocatoria Abierta');
+    expect(screen.getByPlaceholderText(`Ej: Convocatoria Nacional de Proyectos I+D+i ${new Date().getFullYear()}`)).toHaveValue('Convocatoria Abierta');
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
 
     fireEvent.click(screen.getAllByRole('button', { name: 'Detalles' })[0]);

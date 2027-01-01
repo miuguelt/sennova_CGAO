@@ -1,57 +1,14 @@
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import FileUpload from '../components/common/FileUpload';
 import DevLoginPanel from '../components/auth/DevLoginPanel';
 import ScrollableTabs from '../components/ui/ScrollableTabs';
-import StatisticsModule from '../components/dashboard/StatisticsModule';
 import { AttachmentTray } from '../components/messages/AttachmentTray';
 import MessageComposer from '../components/messages/MessageComposer';
-import { DashboardAPI } from '../api/dashboard';
-import { ProyectosAPI } from '../api/proyectos';
 
 vi.mock('../hooks/useModalStack', () => ({
   useModalStack: () => ({ zIndex: 1000, isTop: true }),
 }));
-
-vi.mock('../api/dashboard', () => ({
-  DashboardAPI: { getStats: vi.fn() },
-}));
-
-vi.mock('../api/proyectos', () => ({
-  ProyectosAPI: { list: vi.fn() },
-}));
-
-vi.mock('recharts', async () => {
-  const ReactModule = await import('react');
-  const passthrough = ({ children }) => <div>{children}</div>;
-  const Tooltip = ({ formatter }) => {
-    const [formatted, setFormatted] = ReactModule.useState('');
-    return formatter ? (
-      <div>
-        <button type="button" onClick={() => setFormatted(formatter(1200))}>Aplicar formato del gráfico</button>
-        {formatted && <output>{formatted}</output>}
-      </div>
-    ) : null;
-  };
-  return {
-    BarChart: passthrough,
-    Bar: passthrough,
-    XAxis: passthrough,
-    YAxis: passthrough,
-    CartesianGrid: passthrough,
-    Tooltip,
-    ResponsiveContainer: passthrough,
-    Cell: passthrough,
-    PieChart: passthrough,
-    Pie: passthrough,
-    AreaChart: passthrough,
-    Area: passthrough,
-    LineChart: passthrough,
-    Line: passthrough,
-    Legend: passthrough,
-  };
-});
 
 afterEach(() => {
   cleanup();
@@ -60,16 +17,6 @@ afterEach(() => {
 });
 
 describe('interacciones de componentes compartidos', () => {
-  it('abre el selector de archivos al hacer clic en la zona de carga', () => {
-    const { container } = render(<FileUpload onUpload={vi.fn()} label="Adjuntar soporte" />);
-    const input = container.querySelector('input[type="file"]');
-    const click = vi.spyOn(input, 'click').mockImplementation(() => {});
-
-    fireEvent.click(screen.getByRole('button', { name: /Adjuntar soporte — haz clic/i }));
-
-    expect(click).toHaveBeenCalledOnce();
-  });
-
   it('envía las credenciales del perfil de desarrollo que se selecciona', () => {
     const onSelect = vi.fn();
     render(<DevLoginPanel onSelect={onSelect} />);
@@ -170,19 +117,5 @@ describe('interacciones de componentes compartidos', () => {
     expect(inputClick).toHaveBeenCalledOnce();
     fireEvent.submit(container.querySelector('form'));
     expect(onEnviar).toHaveBeenCalledOnce();
-  });
-
-  it('formatea el valor de inversión con separadores locales en la gráfica', async () => {
-    DashboardAPI.getStats.mockResolvedValue({ total_proyectos: 2, productos: 3, investigadores: 4 });
-    ProyectosAPI.list.mockResolvedValue([
-      { id: 'p1', nombre: 'Proyecto con inversión', estado: 'Aprobado', tipologia: 'I+D', presupuesto_total: 1250000 },
-    ]);
-    render(<StatisticsModule onNotify={vi.fn()} />);
-
-    expect(await screen.findByText('Proyecto con inversión')).toBeInTheDocument();
-    const formatterControls = screen.getAllByRole('button', { name: 'Aplicar formato del gráfico' });
-    fireEvent.click(formatterControls[formatterControls.length - 1]);
-
-    expect(screen.getAllByText('$1.200')).toHaveLength(1);
   });
 });

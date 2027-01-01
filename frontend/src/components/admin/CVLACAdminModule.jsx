@@ -47,7 +47,7 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
       setUsuarios(todosUsuarios.filter(u => u.is_active !== false && u.rol !== 'aprendiz'));
       setResumen(resumenSistema);
     } catch (err) {
-      onNotify?.('Error al cargar datos CVLAC: ' + err.message, 'error');
+      onNotify?.('Error al cargar datos CvLAC: ' + err.message, 'error');
     }
     setLoading(false);
   };
@@ -66,7 +66,7 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
       await loadData();
       setShowEditModal(false);
       setSelectedUser(null);
-      onNotify?.('Estado CVLAC actualizado', 'success');
+      onNotify?.('Estado CvLAC actualizado', 'success');
     } catch (err) {
       onNotify?.('Error actualizando estado: ' + err.message, 'error');
     }
@@ -92,7 +92,7 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
   if (loading) return (
     <div className="p-12 text-center">
       <Loader2 size={36} className="animate-spin mx-auto text-emerald-600 mb-3" />
-      <p className="text-sm text-slate-500">Cargando panel CVLAC...</p>
+      <p className="text-sm text-slate-500">Cargando panel CvLAC...</p>
     </div>
   );
 
@@ -106,8 +106,8 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
             <FileText size={15} aria-hidden="true" />
             <span className="text-xs font-semibold uppercase tracking-wide">Administración</span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">Panel de Administración CVLAC</h1>
-          <p className="text-sm text-slate-500 mt-0.5">Gestión del estado de CVLAC de los investigadores</p>
+          <h1 className="text-2xl font-bold text-slate-900">Panel de Administración CvLAC</h1>
+          <p className="text-sm text-slate-500 mt-0.5">Gestión del estado de CvLAC de los investigadores</p>
         </div>
         <div className="flex items-center gap-2">
           {(usuariosSinCVLAC.length > 0 || usuariosDesactualizados.length > 0) && (
@@ -167,7 +167,7 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
             <div className="p-2 bg-rose-100 rounded-lg" aria-hidden="true"><XCircle className="text-rose-800" size={18} /></div>
             <div>
               <p className="text-2xl font-semibold text-rose-950 tabular-nums">{usuariosSinCVLAC.length}</p>
-              <p className="text-xs font-bold text-rose-900">Sin CVLAC</p>
+              <p className="text-xs font-bold text-rose-900">Sin CvLAC</p>
             </div>
           </div>
         </Card>
@@ -188,8 +188,8 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
           <div className="flex items-center gap-3">
             <AlertTriangle className="text-rose-700 flex-shrink-0" size={20} aria-hidden="true" />
             <div>
-              <p className="font-bold text-rose-950">{usuariosSinCVLAC.length} investigadores sin CVLAC actualizado</p>
-              <p className="text-sm text-rose-800 font-medium">Es importante mantener el CVLAC actualizado para reportes institucionales.</p>
+              <p className="font-bold text-rose-950">{usuariosSinCVLAC.length} investigadores sin CvLAC actualizado</p>
+              <p className="text-sm text-rose-800 font-medium">Es importante mantener el CvLAC actualizado para reportes institucionales.</p>
             </div>
           </div>
         </Card>
@@ -213,7 +213,7 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
             </div>
           </div>
           <div className="sm:w-48">
-            <label className="block text-sm font-bold text-slate-800 mb-1" htmlFor="cvlac-filter">Estado CVLAC</label>
+            <label className="block text-sm font-bold text-slate-800 mb-1" htmlFor="cvlac-filter">Estado CvLAC</label>
             <select
               id="cvlac-filter"
               value={estadoFilter}
@@ -221,7 +221,7 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
               className="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 bg-white"
             >
               <option value="todos">Todos</option>
-              <option value="sin">Sin CVLAC</option>
+              <option value="sin">Sin CvLAC</option>
               <option value="actualizado">Actualizado</option>
               <option value="desactualizado">Desactualizado</option>
             </select>
@@ -237,8 +237,8 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
               <tr>
                 <th className="text-left px-4 py-3 text-xs font-semibold text-slate-700 uppercase tracking-wide">Investigador</th>
                 <th className="text-left px-4 py-3 text-xs font-semibold text-slate-700 uppercase tracking-wide">Email</th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-slate-700 uppercase tracking-wide">Estado CVLAC</th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-slate-700 uppercase tracking-wide">URL CVLAC</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold text-slate-700 uppercase tracking-wide">Estado CvLAC</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold text-slate-700 uppercase tracking-wide">URL CvLAC</th>
                 <th className="text-center px-4 py-3 text-xs font-semibold text-slate-700 uppercase tracking-wide">Acciones</th>
               </tr>
             </thead>
@@ -275,9 +275,9 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-sm text-emerald-800 hover:text-emerald-950 font-bold flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 rounded"
-                        aria-label={`Ver CVLAC de ${u.nombre}`}
+                        aria-label={`Ver CvLAC de ${u.nombre}`}
                       >
-                        <ExternalLink size={13} aria-hidden="true" /> Ver CVLAC
+                        <ExternalLink size={13} aria-hidden="true" /> Ver CvLAC
                       </a>
                     ) : (
                       <span className="text-sm text-slate-600 font-medium">No registrada</span>
@@ -287,7 +287,7 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
                     <button
                       onClick={() => { setSelectedUser(u); setShowEditModal(true); }}
                       className="p-2 text-emerald-800 hover:bg-emerald-100/70 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
-                      aria-label={`Editar estado CVLAC de ${u.nombre}`}
+                      aria-label={`Editar estado CvLAC de ${u.nombre}`}
                     >
                       <Edit2 size={15} aria-hidden="true" />
                     </button>
@@ -306,7 +306,7 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
         size="md"
         variant="sena"
         icon={FileText}
-        title="Actualizar Estado CVLAC"
+        title="Actualizar Estado CvLAC"
         subtitle={selectedUser?.nombre}
         footer={
           <>
@@ -331,7 +331,7 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
               <p className="text-xs text-slate-500">{selectedUser.email}</p>
             </div>
             <Select
-              label="Estado CVLAC"
+              label="Estado CvLAC"
               value={selectedUser.estado_cv_lac || 'Sin CVLAC'}
               onChange={(val) => setSelectedUser({ ...selectedUser, estado_cv_lac: val?.target ? val.target.value : val })}
               options={[
@@ -341,7 +341,7 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
               ]}
             />
             <Input
-              label="URL CVLAC"
+              label="URL CvLAC"
               type="url"
               value={selectedUser.cv_lac_url || ''}
               onChange={(e) => setSelectedUser({ ...selectedUser, cv_lac_url: e.target.value })}
@@ -367,8 +367,8 @@ const CVLACAdminModule = ({ currentUser, onNotify }) => {
           }
           setEnviandoAlertas(false);
         }}
-        title="¿Enviar Alertas de CVLAC?"
-        description={`Se enviarán notificaciones automáticas a ${usuariosSinCVLAC.length + usuariosDesactualizados.length} investigadores con CVLAC pendiente o desactualizado.`}
+        title="¿Enviar Alertas de CvLAC?"
+        description={`Se enviarán notificaciones automáticas a ${usuariosSinCVLAC.length + usuariosDesactualizados.length} investigadores con CvLAC pendiente o desactualizado.`}
         confirmText="Enviar Notificaciones"
         variant="warning"
       />

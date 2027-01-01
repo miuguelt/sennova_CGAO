@@ -190,7 +190,7 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
     const hash = `SENN-${userPart}-${timePart}`;
     setSignatureHash(hash);
     setIsSigned(true);
-    onNotify?.('Reporte validado y firmado digitalmente: ' + hash, 'success');
+    onNotify?.(`Sello local agregado para impresión (no se almacena en el servidor): ${hash}`, 'info');
   };
 
   const handlePrint = () => window.print();
@@ -254,9 +254,9 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
           <Button variant="outline" onClick={handlePrint} className="bg-white border-slate-200 text-slate-700" title="Imprimir reporte">
             <Printer size={16} aria-hidden="true" />
           </Button>
-          <Button variant="sena" onClick={handleSign} title="Firma electrónica" disabled={isSigned}>
+          <Button variant="sena" onClick={handleSign} title="Agregar sello local para impresión (no se almacena en el servidor)" disabled={isSigned}>
             <Zap size={16} aria-hidden="true" />
-            {isSigned ? 'Firmado' : 'Firmar'}
+            {isSigned ? 'Sello agregado' : 'Sello local'}
           </Button>
         </div>
       </div>
@@ -287,7 +287,7 @@ const ReportesModule = ({ currentUser, onNotify, onNavigate }) => {
               <div className="bg-emerald-50 border-2 border-emerald-500 p-2 rounded-lg flex items-center gap-2">
                 <ShieldCheck size={24} className="text-emerald-600" />
                 <div className="text-left">
-                  <p className="text-[8px] font-semibold text-emerald-700 uppercase leading-none">Documento Validado</p>
+                  <p className="text-[8px] font-semibold text-emerald-700 uppercase leading-none">Sello de revisión local</p>
                   <p className="text-[10px] font-semibold text-slate-900 tabular-nums">{signatureHash}</p>
                 </div>
               </div>

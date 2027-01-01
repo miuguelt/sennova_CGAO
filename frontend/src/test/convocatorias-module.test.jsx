@@ -70,7 +70,7 @@ describe('gestión de convocatorias y postulaciones', () => {
     render(<ConvocatoriasModule currentUser={admin} onNotify={onNotify} />);
     await screen.findByRole('heading', { name: 'Convocatorias I+D+i SENNOVA' });
     fireEvent.click(screen.getByRole('button', { name: 'Nueva Convocatoria' }));
-    fireEvent.change(screen.getByPlaceholderText('Ej: Convocatoria Nacional de Proyectos I+D+i 2026'), { target: { value: 'Convocatoria Nueva' } });
+    fireEvent.change(screen.getByPlaceholderText(`Ej: Convocatoria Nacional de Proyectos I+D+i ${new Date().getFullYear()}`), { target: { value: 'Convocatoria Nueva' } });
     fireEvent.change(screen.getByLabelText('Fecha Inicio'), { target: { value: '2026-10-10' } });
     fireEvent.change(screen.getByLabelText('Fecha Cierre'), { target: { value: '2026-09-10' } });
     fireEvent.click(screen.getByRole('button', { name: 'Crear Convocatoria' }));
@@ -85,7 +85,7 @@ describe('gestión de convocatorias y postulaciones', () => {
     expect(onNotify).toHaveBeenCalledWith('Convocatoria creada exitosamente', 'success');
 
     fireEvent.click(screen.getAllByTitle('Editar Convocatoria')[0]);
-    fireEvent.change(screen.getByPlaceholderText('Ej: Convocatoria Nacional de Proyectos I+D+i 2026'), { target: { value: 'Convocatoria Actualizada' } });
+    fireEvent.change(screen.getByPlaceholderText(`Ej: Convocatoria Nacional de Proyectos I+D+i ${new Date().getFullYear()}`), { target: { value: 'Convocatoria Actualizada' } });
     fireEvent.click(screen.getByRole('button', { name: 'Guardar Cambios' }));
     await waitFor(() => expect(ConvocatoriasAPI.update).toHaveBeenCalledWith('c1', expect.objectContaining({ nombre: 'Convocatoria Actualizada' })));
   });
